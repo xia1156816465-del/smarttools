@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Allocation Calculator - Simple &amp; Free Online Portfolio Calculator</title>
+    <meta name="description" content="Asset Allocation Calculator helps you determine the optimal mix of stocks, bonds, and cash for your portfolio based on age and risk tolerance. Free and simple.">
+    <meta name="keywords" content="asset allocation calculator, portfolio allocation, investment allocation, stock bond mix calculator, portfolio rebalancing tool">
+    <link rel="canonical" href="https://smarttools.run/asset-allocation-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Asset Allocation Calculator",
+        "url": "https://smarttools.run/asset-allocation-calculator",
+        "description": "Free online asset allocation calculator to determine the optimal mix of stocks, bonds, and cash for your investment portfolio based on age and risk tolerance.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is asset allocation?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Asset allocation is the strategy of dividing your investment portfolio among different asset classes such as stocks, bonds, and cash. The goal is to balance risk and reward based on your age, risk tolerance, and financial goals. This asset allocation calculator provides a recommended allocation based on your inputs."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the 100 minus age rule?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The 100 minus age rule is a traditional guideline suggesting that the percentage of your portfolio invested in stocks should equal 100 minus your age. For example, a 30-year-old would allocate 70% to stocks and 30% to bonds. This asset allocation calculator uses this rule as a baseline."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How does risk tolerance affect asset allocation?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Risk tolerance determines how much volatility you can accept in your portfolio. Conservative investors prefer more bonds and cash for stability. Aggressive investors accept more stocks for higher potential returns. This asset allocation calculator adjusts the stock/bond ratio based on your selected risk tolerance."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How often should I rebalance my portfolio?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Most financial advisors recommend rebalancing your portfolio once or twice per year, or when your allocation drifts more than 5% from your target. The asset allocation calculator helps you determine your target allocation, which you can use as a benchmark for periodic rebalancing."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 42%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 58%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .calc-table .alloc-label {
+            font-size: 13px;
+            padding-left: 14px;
+        }
+
+        .calc-table .alloc-pct {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 13px;
+        }
+
+        .calc-table .alloc-amount {
+            color: #0066cc;
+            font-size: 13px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Asset Allocation Calculator
+    </div>
+
+    <h1>&#x1F4CA; Asset Allocation Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Your Profile</td>
+        </tr>
+        <tr>
+            <td class="label-col">Total Investment Amount ($)</td>
+            <td class="input-col">
+                <input type="number" id="amount" value="100000" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Your Age</td>
+            <td class="input-col">
+                <input type="number" id="age" value="35" min="18" max="100" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Risk Tolerance</td>
+            <td class="input-col">
+                <select id="riskTolerance" onchange="recalc()">
+                    <option value="conservative">Conservative - Lower risk, stable returns</option>
+                    <option value="moderate" selected>Moderate - Balanced risk and growth</option>
+                    <option value="aggressive">Aggressive - Higher risk, maximum growth</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate Allocation</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Recommended Asset Allocation</td>
+        </tr>
+        <tr>
+            <td class="alloc-label">US Stocks</td>
+            <td class="alloc-amount"><span id="outUSPct">--</span> &mdash; <span id="outUSAmt">--</span></td>
+        </tr>
+        <tr>
+            <td class="alloc-label">International Stocks</td>
+            <td class="alloc-amount"><span id="outIntlPct">--</span> &mdash; <span id="outIntlAmt">--</span></td>
+        </tr>
+        <tr>
+            <td class="alloc-label">Bonds</td>
+            <td class="alloc-amount"><span id="outBondsPct">--</span> &mdash; <span id="outBondsAmt">--</span></td>
+        </tr>
+        <tr>
+            <td class="alloc-label">Cash &amp; Equivalents</td>
+            <td class="alloc-amount"><span id="outCashPct">--</span> &mdash; <span id="outCashAmt">--</span></td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Portfolio Summary</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Stocks</td>
+            <td class="output-value" id="outTotalStocks">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Bonds &amp; Cash</td>
+            <td class="output-value" id="outTotalBonds">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Expected Annual Return</td>
+            <td class="output-value" id="outExpectedReturn">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is an Asset Allocation Calculator?</h2>
+        <p>
+            An asset allocation calculator is an investment tool that helps you determine the optimal mix of asset classes in your portfolio based on your age, risk tolerance, and total investment amount. It recommends how to divide your money among US stocks, international stocks, bonds, and cash equivalents. This asset allocation calculator follows established portfolio theory principles to balance risk and return for your specific situation.
+        </p>
+
+        <h2>How the Asset Allocation Calculator Works</h2>
+        <p>
+            The asset allocation calculator uses the age-based rule of thumb as a starting point, then adjusts for your risk tolerance. The international stock allocation is set as a percentage of the total equity portion.
+        </p>
+
+        <div class="formula-box">Step 1: Base Stock Allocation
+  Stock % = 110 - Age
+
+Step 2: Adjust for Risk Tolerance
+  Conservative: Stock % - 20
+  Moderate:    Stock % (no adjustment)
+  Aggressive:  Stock % + 15
+
+Step 3: Split Stocks
+  US Stocks = Total Stocks &times; 70%
+  International Stocks = Total Stocks &times; 30%
+
+Step 4: Remaining to Bonds &amp; Cash
+  Bond % = Remaining &times; 85%
+  Cash % = Remaining &times; 15%</div>
+
+        <p>
+            The asset allocation calculator then applies these percentages to your total investment amount to show the dollar value for each asset class. It also calculates the portfolio's expected annual return by blending the expected returns of each asset class weighted by their allocation percentages.
+        </p>
+
+        <h2>Key Factors in Asset Allocation</h2>
+
+        <h3>Age and Time Horizon</h3>
+        <p>
+            Your age is the most important factor in the asset allocation calculator. Younger investors have a longer time horizon and can take on more risk with higher stock allocations. As you approach retirement, the asset allocation calculator shifts your portfolio toward bonds and cash to preserve capital.
+        </p>
+
+        <h3>Risk Tolerance</h3>
+        <p>
+            Risk tolerance reflects your comfort with market volatility. Conservative investors in the asset allocation calculator receive a higher bond allocation for stability. Aggressive investors receive a higher stock allocation for greater growth potential, accepting the risk of short-term losses.
+        </p>
+
+        <h3>Diversification</h3>
+        <p>
+            Diversification across asset classes reduces portfolio risk. The asset allocation calculator includes both US and international stocks to capture global market returns. International stocks provide exposure to economies outside the United States and can reduce the impact of domestic market downturns.
+        </p>
+
+        <h3>Expected Returns</h3>
+        <p>
+            Each asset class has a different expected return and risk level. The asset allocation calculator uses historical averages: US stocks at 9%, international stocks at 8%, bonds at 4%, and cash at 2%. The blended portfolio return is the weighted average of these individual returns.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>What is asset allocation?</h3>
+        <p>
+            Asset allocation is the strategy of dividing your investment portfolio among different asset classes such as stocks, bonds, and cash. The goal is to balance risk and reward based on your age, risk tolerance, and financial goals. This asset allocation calculator provides a recommended allocation based on your specific inputs.
+        </p>
+
+        <h3>What is the 100 minus age rule?</h3>
+        <p>
+            The 100 minus age rule is a traditional guideline suggesting that the percentage of your portfolio in stocks should equal 100 minus your age. The asset allocation calculator uses a slightly more aggressive 110 minus age rule as a baseline, then adjusts for your risk tolerance to provide a personalized recommendation.
+        </p>
+
+        <h3>How does risk tolerance affect asset allocation?</h3>
+        <p>
+            Risk tolerance determines how much volatility you can accept. Conservative investors receive more bonds and cash for stability. Aggressive investors receive more stocks for higher potential returns. The asset allocation calculator adjusts the stock-to-bond ratio by roughly 20 percentage points between conservative and aggressive profiles.
+        </p>
+
+        <h3>How often should I rebalance my portfolio?</h3>
+        <p>
+            Most financial advisors recommend rebalancing once or twice per year, or when your allocation drifts more than 5% from your target. The asset allocation calculator helps you establish your target allocation, which you can then use as a benchmark for periodic rebalancing to maintain your desired risk level.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    // Expected annual returns for each asset class
+    var expectedReturns = {
+        usStocks: 0.09,
+        intlStocks: 0.08,
+        bonds: 0.04,
+        cash: 0.02
+    };
+
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function recalc() {
+        var amount = parseFloat(document.getElementById('amount').value);
+        var age = parseInt(document.getElementById('age').value);
+        var riskTolerance = document.getElementById('riskTolerance').value;
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var pctIds = ['outUSPct', 'outIntlPct', 'outBondsPct', 'outCashPct'];
+        var amtIds = ['outUSAmt', 'outIntlAmt', 'outBondsAmt', 'outCashAmt'];
+        var sumIds = ['outTotalStocks', 'outTotalBonds', 'outExpectedReturn'];
+
+        for (var i = 0; i < pctIds.length; i++) {
+            document.getElementById(pctIds[i]).textContent = '--';
+            document.getElementById(amtIds[i]).textContent = '--';
+        }
+        for (var j = 0; j < sumIds.length; j++) {
+            document.getElementById(sumIds[j]).textContent = '--';
+        }
+
+        if (isNaN(amount) || amount < 0 || isNaN(age) || age < 18 || age > 100) {
+            errorDiv.textContent = 'Please enter a valid amount and age (18-100).';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // Step 1: Base stock allocation (110 - age)
+        var stockPct = 110 - age;
+
+        // Step 2: Adjust for risk tolerance
+        if (riskTolerance === 'conservative') {
+            stockPct -= 20;
+        } else if (riskTolerance === 'aggressive') {
+            stockPct += 15;
+        }
+        // moderate: no adjustment
+
+        // Clamp between 5% and 95%
+        stockPct = Math.max(5, Math.min(95, stockPct));
+
+        var bondCashPct = 100 - stockPct;
+
+        // Step 3: Split stocks into US and International
+        var usStockPct = Math.round(stockPct * 0.70);
+        var intlStockPct = stockPct - usStockPct;
+
+        // Step 4: Split remaining into bonds and cash
+        var bondPct = Math.round(bondCashPct * 0.85);
+        var cashPct = bondCashPct - bondPct;
+
+        // Calculate dollar amounts
+        var usStockAmt = amount * (usStockPct / 100);
+        var intlStockAmt = amount * (intlStockPct / 100);
+        var bondAmt = amount * (bondPct / 100);
+        var cashAmt = amount * (cashPct / 100);
+
+        // Expected portfolio return
+        var expectedReturn =
+            (usStockPct / 100) * expectedReturns.usStocks +
+            (intlStockPct / 100) * expectedReturns.intlStocks +
+            (bondPct / 100) * expectedReturns.bonds +
+            (cashPct / 100) * expectedReturns.cash;
+
+        // Display
+        document.getElementById('outUSPct').textContent = usStockPct + '%';
+        document.getElementById('outUSAmt').textContent = fmtCurrency(usStockAmt);
+        document.getElementById('outIntlPct').textContent = intlStockPct + '%';
+        document.getElementById('outIntlAmt').textContent = fmtCurrency(intlStockAmt);
+        document.getElementById('outBondsPct').textContent = bondPct + '%';
+        document.getElementById('outBondsAmt').textContent = fmtCurrency(bondAmt);
+        document.getElementById('outCashPct').textContent = cashPct + '%';
+        document.getElementById('outCashAmt').textContent = fmtCurrency(cashAmt);
+
+        document.getElementById('outTotalStocks').textContent =
+            stockPct + '% (' + fmtCurrency(usStockAmt + intlStockAmt) + ')';
+        document.getElementById('outTotalBonds').textContent =
+            bondCashPct + '% (' + fmtCurrency(bondAmt + cashAmt) + ')';
+        document.getElementById('outExpectedReturn').textContent =
+            (expectedReturn * 100).toFixed(1) + '%';
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

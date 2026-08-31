@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter - Simple &amp; Free Online Currency Converter</title>
+    <meta name="description" content="Currency Converter converts between major world currencies using up-to-date exchange rates. Free, simple, and fast online currency conversion tool.">
+    <meta name="keywords" content="currency converter, exchange rate calculator, currency calculator, convert currency, money converter, forex converter">
+    <link rel="canonical" href="https://smarttools.run/currency-converter">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Currency Converter",
+        "url": "https://smarttools.run/currency-converter",
+        "description": "Free online currency converter to convert between major world currencies including USD, EUR, GBP, JPY, CAD, AUD, and more. Simple and fast currency conversion.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How does a currency converter work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A currency converter multiplies the amount you enter by the exchange rate between the two currencies. For example, if 1 USD = 0.92 EUR, then $100 converts to 92 EUR. This currency converter uses reference exchange rates to perform the calculation instantly."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How often do exchange rates change?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Exchange rates fluctuate continuously during the trading week based on supply and demand in the foreign exchange market. The rates in this currency converter are reference rates and should be used for estimation purposes only."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What are the most traded currencies in the world?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The most traded currencies are the US Dollar (USD), Euro (EUR), Japanese Yen (JPY), British Pound (GBP), Australian Dollar (AUD), Canadian Dollar (CAD), and Swiss Franc (CHF). These are all included in this currency converter."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Why do banks offer different exchange rates than this converter?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Banks and currency exchange services add a margin or spread to the mid-market exchange rate as their fee for the service. This currency converter uses reference mid-market rates, so the rate you receive from a bank or exchange service will typically be slightly less favorable."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 30%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 70%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-swap {
+            background-color: #f5f5f5;
+            color: #333333;
+            border: 1px solid #cccccc;
+            padding: 6px 16px;
+            font-size: 13px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-swap:hover {
+            background-color: #e8e8e8;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .rate-note {
+            font-size: 11px;
+            color: #888888;
+            text-align: center;
+            margin-bottom: 16px;
+            font-style: italic;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Currency Converter
+    </div>
+
+    <h1>&#x1F4B1; Currency Converter</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Convert Currency</td>
+        </tr>
+        <tr>
+            <td class="label-col">Amount</td>
+            <td class="input-col">
+                <input type="number" id="amount" value="100" min="0" step="0.01" oninput="convertFromAmount()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">From</td>
+            <td class="input-col">
+                <select id="fromCurrency" onchange="convertFromAmount()">
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CHF">CHF - Swiss Franc</option>
+                    <option value="CNY">CNY - Chinese Yuan</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="MXN">MXN - Mexican Peso</option>
+                    <option value="BRL">BRL - Brazilian Real</option>
+                    <option value="KRW">KRW - South Korean Won</option>
+                    <option value="SGD">SGD - Singapore Dollar</option>
+                    <option value="HKD">HKD - Hong Kong Dollar</option>
+                    <option value="SEK">SEK - Swedish Krona</option>
+                    <option value="NOK">NOK - Norwegian Krone</option>
+                    <option value="DKK">DKK - Danish Krone</option>
+                    <option value="NZD">NZD - New Zealand Dollar</option>
+                    <option value="ZAR">ZAR - South African Rand</option>
+                    <option value="TRY">TRY - Turkish Lira</option>
+                    <option value="PLN">PLN - Polish Zloty</option>
+                    <option value="THB">THB - Thai Baht</option>
+                    <option value="MYR">MYR - Malaysian Ringgit</option>
+                    <option value="PHP">PHP - Philippine Peso</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-swap" onclick="swapCurrencies()">&#x21C4; Swap Currencies</button>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">To</td>
+            <td class="input-col">
+                <select id="toCurrency" onchange="convertFromAmount()">
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="USD">USD - US Dollar</option>
+                    <option value="GBP">GBP - British Pound</option>
+                    <option value="JPY">JPY - Japanese Yen</option>
+                    <option value="CAD">CAD - Canadian Dollar</option>
+                    <option value="AUD">AUD - Australian Dollar</option>
+                    <option value="CHF">CHF - Swiss Franc</option>
+                    <option value="CNY">CNY - Chinese Yuan</option>
+                    <option value="INR">INR - Indian Rupee</option>
+                    <option value="MXN">MXN - Mexican Peso</option>
+                    <option value="BRL">BRL - Brazilian Real</option>
+                    <option value="KRW">KRW - South Korean Won</option>
+                    <option value="SGD">SGD - Singapore Dollar</option>
+                    <option value="HKD">HKD - Hong Kong Dollar</option>
+                    <option value="SEK">SEK - Swedish Krona</option>
+                    <option value="NOK">NOK - Norwegian Krone</option>
+                    <option value="DKK">DKK - Danish Krone</option>
+                    <option value="NZD">NZD - New Zealand Dollar</option>
+                    <option value="ZAR">ZAR - South African Rand</option>
+                    <option value="TRY">TRY - Turkish Lira</option>
+                    <option value="PLN">PLN - Polish Zloty</option>
+                    <option value="THB">THB - Thai Baht</option>
+                    <option value="MYR">MYR - Malaysian Ringgit</option>
+                    <option value="PHP">PHP - Philippine Peso</option>
+                    <option value="AED">AED - UAE Dirham</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="convertFromAmount()">Convert</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Result</td>
+        </tr>
+        <tr>
+            <td class="output-label">Converted Amount</td>
+            <td class="output-value" id="outConverted">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Exchange Rate</td>
+            <td class="output-value" id="outRate">--</td>
+        </tr>
+    </table>
+
+    <div class="rate-note">
+        Exchange rates shown are reference mid-market rates for estimation purposes only.<br>
+        Actual rates from banks and exchange services may differ.
+    </div>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Currency Converter?</h2>
+        <p>
+            A currency converter is a tool that converts an amount of money from one currency to another using the current exchange rate. It is essential for international travel, online shopping, foreign investment, and business transactions. This currency converter supports 25 major world currencies including the US Dollar, Euro, British Pound, Japanese Yen, and many more, providing quick and easy currency conversion.
+        </p>
+
+        <h2>How to Convert Currency</h2>
+        <p>
+            The currency converter multiplies the amount you enter by the exchange rate between the two currencies. The exchange rate tells you how much one unit of the source currency is worth in the target currency.
+        </p>
+
+        <div class="formula-box">Converted Amount = Amount &times; Exchange Rate
+
+Exchange Rate = Rate of To Currency / Rate of From Currency
+
+Example: Convert $100 USD to EUR
+  Rate: 1 USD = 0.92 EUR
+  Result: $100 &times; 0.92 = 92.00 EUR</div>
+
+        <p>
+            The currency converter first converts the source amount to a base currency (US Dollar), then converts that result to the target currency. This two-step process ensures accurate conversion between any pair of the 25 supported currencies. The exchange rate displayed shows how many units of the target currency equal one unit of the source currency.
+        </p>
+
+        <h2>Key Aspects of Currency Conversion</h2>
+
+        <h3>Exchange Rates</h3>
+        <p>
+            An exchange rate is the price of one currency expressed in terms of another currency. Rates fluctuate continuously based on global supply and demand. The currency converter uses reference mid-market rates, which are the midpoint between the buy and sell prices in the foreign exchange market.
+        </p>
+
+        <h3>Major Currency Pairs</h3>
+        <p>
+            The most traded currency pairs, known as the majors, include EUR/USD, USD/JPY, GBP/USD, and USD/CHF. The currency converter includes all major currencies plus many regional currencies from Asia, Europe, the Americas, and the Middle East.
+        </p>
+
+        <h3>Mid-Market vs. Bank Rates</h3>
+        <p>
+            The mid-market rate is the true exchange rate between two currencies. Banks and currency exchange services add a markup or margin to this rate, which is how they make money on the transaction. The currency converter displays mid-market reference rates, so your actual conversion rate may be slightly different.
+        </p>
+
+        <h3>Currency Symbols and Codes</h3>
+        <p>
+            Each currency has a three-letter ISO 4217 code (such as USD, EUR, GBP) and a symbol (such as $, &#8364;, &#163;). The currency converter uses the standard ISO codes for clarity and consistency, making it easy to identify currencies regardless of your location.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How does a currency converter work?</h3>
+        <p>
+            A currency converter multiplies the amount you enter by the exchange rate between the two currencies. For example, if 1 USD = 0.92 EUR, then $100 converts to 92 EUR. This currency converter uses reference exchange rates to perform the calculation instantly for any of the 25 supported currencies.
+        </p>
+
+        <h3>How often do exchange rates change?</h3>
+        <p>
+            Exchange rates fluctuate continuously during the trading week, from Sunday evening to Friday afternoon Eastern Time, based on supply and demand in the global foreign exchange market. The rates in this currency converter are reference rates and should be used for estimation purposes only.
+        </p>
+
+        <h3>What are the most traded currencies in the world?</h3>
+        <p>
+            The most traded currencies are the US Dollar (USD), Euro (EUR), Japanese Yen (JPY), British Pound (GBP), Australian Dollar (AUD), Canadian Dollar (CAD), and Swiss Franc (CHF). All of these are included in this currency converter along with many other major and regional currencies.
+        </p>
+
+        <h3>Why do banks offer different exchange rates than this converter?</h3>
+        <p>
+            Banks and currency exchange services add a margin or spread to the mid-market exchange rate as their fee for providing the service. This currency converter uses reference mid-market rates, so the rate you receive from a bank or exchange service will typically be slightly less favorable. Always check the actual rate before making a transaction.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    // Reference exchange rates relative to USD (approximate mid-market rates)
+    var rates = {
+        USD: 1.0000,
+        EUR: 0.9200,
+        GBP: 0.7900,
+        JPY: 149.50,
+        CAD: 1.3600,
+        AUD: 1.5300,
+        CHF: 0.8800,
+        CNY: 7.2400,
+        INR: 83.50,
+        MXN: 17.20,
+        BRL: 5.4500,
+        KRW: 1325.0,
+        SGD: 1.3400,
+        HKD: 7.8200,
+        SEK: 10.50,
+        NOK: 10.70,
+        DKK: 6.8600,
+        NZD: 1.6400,
+        ZAR: 18.30,
+        TRY: 33.20,
+        PLN: 3.9800,
+        THB: 35.50,
+        MYR: 4.6500,
+        PHP: 56.80,
+        AED: 3.6730
+    };
+
+    function fmtCurrency(amount, currency) {
+        var decimals = 2;
+        // JPY and KRW typically display with no decimal places
+        if (currency === 'JPY' || currency === 'KRW') {
+            decimals = 0;
+        }
+        return amount.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function getCurrencySymbol(currency) {
+        var symbols = {
+            USD: '$', EUR: '\u20AC', GBP: '\u00A3', JPY: '\u00A5',
+            CAD: 'C$', AUD: 'A$', CHF: 'CHF', CNY: '\u00A5',
+            INR: '\u20B9', MXN: 'MX$', BRL: 'R$', KRW: '\u20A9',
+            SGD: 'S$', HKD: 'HK$', SEK: 'kr', NOK: 'kr',
+            DKK: 'kr', NZD: 'NZ$', ZAR: 'R', TRY: '\u20BA',
+            PLN: 'z\u0142', THB: '\u0E3F', MYR: 'RM',
+            PHP: '\u20B1', AED: 'AED'
+        };
+        return symbols[currency] || '';
+    }
+
+    function convertFromAmount() {
+        var amount = parseFloat(document.getElementById('amount').value);
+        var from = document.getElementById('fromCurrency').value;
+        var to = document.getElementById('toCurrency').value;
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        document.getElementById('outConverted').textContent = '--';
+        document.getElementById('outRate').textContent = '--';
+
+        if (isNaN(amount) || amount < 0) {
+            errorDiv.textContent = 'Please enter a valid positive amount.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (from === to) {
+            errorDiv.textContent = 'Please select two different currencies.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // Convert: amount in FROM → USD → TO
+        var amountInUSD = amount / rates[from];
+        var converted = amountInUSD * rates[to];
+
+        var exchangeRate = rates[to] / rates[from];
+
+        var fromSymbol = getCurrencySymbol(from);
+        var toSymbol = getCurrencySymbol(to);
+
+        document.getElementById('outConverted').textContent = toSymbol + ' ' + fmtCurrency(converted, to);
+        document.getElementById('outRate').textContent = '1 ' + from + ' = ' + fmtCurrency(exchangeRate, to) + ' ' + to;
+    }
+
+    function swapCurrencies() {
+        var fromSelect = document.getElementById('fromCurrency');
+        var toSelect = document.getElementById('toCurrency');
+        var temp = fromSelect.value;
+        fromSelect.value = toSelect.value;
+        toSelect.value = temp;
+        convertFromAmount();
+    }
+
+    convertFromAmount();
+</script>
+
+</body>
+</html>

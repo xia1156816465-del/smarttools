@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Value Calculator - Simple &amp; Free Online Inflation Calculator</title>
+    <meta name="description" content="Currency Value Calculator shows how the value of the US dollar has changed over time due to inflation. Free, simple, and accurate online inflation calculator.">
+    <meta name="keywords" content="currency value calculator, inflation calculator, USD value calculator, purchasing power calculator, CPI calculator, dollar value over time">
+    <link rel="canonical" href="https://smarttools.run/currency-value-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Currency Value Calculator",
+        "url": "https://smarttools.run/currency-value-calculator",
+        "description": "Free online currency value calculator to see how the purchasing power of the US dollar has changed over time due to inflation using historical CPI data.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How does inflation affect the value of currency?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Inflation reduces the purchasing power of currency over time. As prices rise, each dollar buys fewer goods and services. For example, due to inflation, $100 in 2000 has the same purchasing power as about $187 in 2025. This currency value calculator uses CPI data to measure this effect."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the Consumer Price Index (CPI)?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The Consumer Price Index (CPI) is a measure of the average change in prices paid by urban consumers for a basket of goods and services. It is published by the U.S. Bureau of Labor Statistics and is the most widely used measure of inflation. This currency value calculator uses historical CPI data."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How is the value of currency calculated over time?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The value of currency over time is calculated using the formula: Adjusted Value = Original Amount &times; (CPI in Target Year / CPI in Original Year). This shows how much money you would need in the target year to have the same purchasing power as the original amount in the original year."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What has been the average inflation rate in the US?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The average annual inflation rate in the United States from 1913 to 2025 has been approximately 3.2%. However, inflation varies significantly from year to year. The currency value calculator shows the cumulative and average inflation rate for any time period you choose."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 42%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 58%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Currency Value Calculator
+    </div>
+
+    <h1>&#x1F4C9; Currency Value Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Calculate the Value of the US Dollar Over Time</td>
+        </tr>
+        <tr>
+            <td class="label-col">Amount ($)</td>
+            <td class="input-col">
+                <input type="number" id="amount" value="100" min="0.01" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Starting Year</td>
+            <td class="input-col">
+                <select id="fromYear" onchange="recalc()"></select>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Target Year</td>
+            <td class="input-col">
+                <select id="toYear" onchange="recalc()"></select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Adjusted Value in <span id="lblToYear">--</span></td>
+            <td class="output-value" id="outAdjusted">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Cumulative Inflation Rate</td>
+            <td class="output-value" id="outCumulative">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Average Annual Inflation Rate</td>
+            <td class="output-value" id="outAnnual">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Purchasing Power Change</td>
+            <td class="output-value" id="outPower">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Currency Value Calculator?</h2>
+        <p>
+            A currency value calculator is a financial tool that measures how the purchasing power of the US dollar has changed over time due to inflation. Using historical Consumer Price Index (CPI) data from the U.S. Bureau of Labor Statistics, this currency value calculator shows how much a dollar amount from any year between 1913 and 2025 would be worth in another year. It helps you understand the real impact of inflation on savings, wages, and the cost of goods over time.
+        </p>
+
+        <h2>How the Currency Value Calculator Works</h2>
+        <p>
+            The currency value calculator uses the Consumer Price Index to adjust dollar amounts for inflation. The CPI measures the average change in prices paid by consumers for a standard basket of goods and services over time.
+        </p>
+
+        <div class="formula-box">Adjusted Value = Original Amount &times; (CPI of Target Year / CPI of Original Year)
+
+Cumulative Inflation Rate:
+  Cumulative % = (CPI Target / CPI Original - 1) &times; 100
+
+Average Annual Inflation Rate:
+  Annual % = [(CPI Target / CPI Original)^(1/n) - 1] &times; 100
+
+  Where n = number of years between the two dates</div>
+
+        <p>
+            The currency value calculator looks up the CPI values for the starting year and target year, then applies the formula. For example, the CPI was 172.2 in 2000 and approximately 322.8 in 2025. So $100 in 2000 is equivalent to $100 &times; (322.8 / 172.2) = $187.47 in 2025 dollars. This means the dollar lost about 47% of its purchasing power over that period.
+        </p>
+
+        <h2>Key Insights from the Currency Value Calculator</h2>
+
+        <h3>Inflation and Purchasing Power</h3>
+        <p>
+            Inflation is the gradual increase in prices over time. As inflation rises, the purchasing power of each dollar declines. The currency value calculator quantifies this effect, showing exactly how much value a dollar has lost or gained between any two years since 1913.
+        </p>
+
+        <h3>Historical Context</h3>
+        <p>
+            The US has experienced varying inflation rates throughout its history. The highest inflation occurred in the late 1970s and early 1980s, with rates exceeding 13%. The currency value calculator allows you to explore any historical period, from the Great Depression through the post-war boom to the present day.
+        </p>
+
+        <h3>Real vs. Nominal Values</h3>
+        <p>
+            Nominal values are the face-value dollar amounts without adjusting for inflation. Real values are adjusted for inflation and reflect true purchasing power. The currency value calculator converts nominal dollars into real dollars, helping you compare wages, prices, and investment returns across different time periods.
+        </p>
+
+        <h3>Investment and Savings Planning</h3>
+        <p>
+            Understanding the effects of inflation is critical for long-term financial planning. An investment that returns 5% when inflation is 3% has a real return of only about 2%. The currency value calculator helps you understand the real impact of inflation on your savings and investments over time.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How does inflation affect the value of currency?</h3>
+        <p>
+            Inflation reduces the purchasing power of currency over time. As prices rise, each dollar buys fewer goods and services. For example, $100 in 2000 has the same purchasing power as about $187 in 2025. This currency value calculator uses CPI data from the Bureau of Labor Statistics to measure this effect precisely.
+        </p>
+
+        <h3>What is the Consumer Price Index (CPI)?</h3>
+        <p>
+            The Consumer Price Index (CPI) is a measure of the average change in prices paid by urban consumers for a basket of goods and services including food, housing, transportation, and medical care. It is published monthly by the U.S. Bureau of Labor Statistics and is the most widely used measure of inflation. The currency value calculator uses historical annual CPI data dating back to 1913.
+        </p>
+
+        <h3>How is the value of currency calculated over time?</h3>
+        <p>
+            The value of currency over time is calculated using the CPI ratio formula: Adjusted Value = Original Amount &times; (CPI Target Year / CPI Original Year). This shows how much money you would need in the target year to have the same purchasing power as the original amount. The currency value calculator performs this calculation instantly.
+        </p>
+
+        <h3>What has been the average inflation rate in the US?</h3>
+        <p>
+            The average annual inflation rate in the United States from 1913 to 2025 has been approximately 3.2%. However, inflation varies significantly from year to year, with some years experiencing deflation and others seeing double-digit inflation. The currency value calculator shows the average annual inflation rate for the specific time period you select.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    // Historical US CPI data (Annual Average, 1913-2025)
+    // Source: U.S. Bureau of Labor Statistics
+    var cpiData = {
+        1913: 9.9, 1914: 10.0, 1915: 10.1, 1916: 10.9, 1917: 12.8,
+        1918: 15.1, 1919: 17.3, 1920: 20.0, 1921: 17.9, 1922: 16.8,
+        1923: 17.1, 1924: 17.1, 1925: 17.5, 1926: 17.7, 1927: 17.4,
+        1928: 17.1, 1929: 17.1, 1930: 16.7, 1931: 15.2, 1932: 13.7,
+        1933: 13.0, 1934: 13.4, 1935: 13.7, 1936: 13.9, 1937: 14.4,
+        1938: 14.1, 1939: 13.9, 1940: 14.0, 1941: 14.7, 1942: 16.3,
+        1943: 17.3, 1944: 17.6, 1945: 18.0, 1946: 19.5, 1947: 22.3,
+        1948: 24.1, 1949: 23.8, 1950: 24.1, 1951: 26.0, 1952: 26.5,
+        1953: 26.7, 1954: 26.9, 1955: 26.8, 1956: 27.2, 1957: 28.1,
+        1958: 28.9, 1959: 29.1, 1960: 29.6, 1961: 29.9, 1962: 30.2,
+        1963: 30.6, 1964: 31.0, 1965: 31.5, 1966: 32.4, 1967: 33.4,
+        1968: 34.8, 1969: 36.7, 1970: 38.8, 1971: 40.5, 1972: 41.8,
+        1973: 44.4, 1974: 49.3, 1975: 53.8, 1976: 56.9, 1977: 60.6,
+        1978: 65.2, 1979: 72.6, 1980: 82.4, 1981: 90.9, 1982: 96.5,
+        1983: 99.6, 1984: 103.9, 1985: 107.6, 1986: 109.6, 1987: 113.6,
+        1988: 118.3, 1989: 124.0, 1990: 130.7, 1991: 136.2, 1992: 140.3,
+        1993: 144.5, 1994: 148.2, 1995: 152.4, 1996: 156.9, 1997: 160.5,
+        1998: 163.0, 1999: 166.6, 2000: 172.2, 2001: 177.1, 2002: 179.9,
+        2003: 184.0, 2004: 188.9, 2005: 195.3, 2006: 201.6, 2007: 207.3,
+        2008: 215.3, 2009: 214.5, 2010: 218.1, 2011: 224.9, 2012: 229.6,
+        2013: 233.0, 2014: 236.7, 2015: 237.0, 2016: 240.0, 2017: 245.1,
+        2018: 251.1, 2019: 255.7, 2020: 258.8, 2021: 271.0, 2022: 292.7,
+        2023: 304.7, 2024: 313.7, 2025: 322.8
+    };
+
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function initYearDropdowns() {
+        var years = Object.keys(cpiData).sort(function(a, b) { return a - b; });
+        var fromSelect = document.getElementById('fromYear');
+        var toSelect = document.getElementById('toYear');
+
+        for (var i = 0; i < years.length; i++) {
+            var option1 = document.createElement('option');
+            option1.value = years[i];
+            option1.textContent = years[i];
+            fromSelect.appendChild(option1);
+
+            var option2 = document.createElement('option');
+            option2.value = years[i];
+            option2.textContent = years[i];
+            toSelect.appendChild(option2);
+        }
+
+        fromSelect.value = '2000';
+        toSelect.value = '2025';
+    }
+
+    function recalc() {
+        var amount = parseFloat(document.getElementById('amount').value);
+        var fromYear = parseInt(document.getElementById('fromYear').value);
+        var toYear = parseInt(document.getElementById('toYear').value);
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        document.getElementById('lblToYear').textContent = '--';
+        var ids = ['outAdjusted', 'outCumulative', 'outAnnual', 'outPower'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+
+        if (isNaN(amount) || amount <= 0) {
+            errorDiv.textContent = 'Please enter a valid positive amount.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (fromYear === toYear) {
+            errorDiv.textContent = 'Please select different starting and target years.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        var cpiFrom = cpiData[fromYear];
+        var cpiTo = cpiData[toYear];
+
+        var cpiRatio = cpiTo / cpiFrom;
+        var adjustedValue = amount * cpiRatio;
+
+        var cumulativeInflation = (cpiRatio - 1) * 100;
+        var numYears = Math.abs(toYear - fromYear);
+        var annualInflation = (Math.pow(cpiRatio, 1 / numYears) - 1) * 100;
+
+        var dollarChange = (1 - 1 / cpiRatio) * 100;
+
+        document.getElementById('lblToYear').textContent = toYear;
+        document.getElementById('outAdjusted').textContent = fmtCurrency(adjustedValue);
+        document.getElementById('outCumulative').textContent = cumulativeInflation.toFixed(1) + '%';
+        document.getElementById('outAnnual').textContent = annualInflation.toFixed(2) + '%';
+
+        if (cpiRatio > 1) {
+            document.getElementById('outPower').textContent = 'The dollar lost ' + dollarChange.toFixed(1) + '% of its value';
+        } else if (cpiRatio < 1) {
+            document.getElementById('outPower').textContent = 'The dollar gained ' + Math.abs(dollarChange).toFixed(1) + '% in value';
+        } else {
+            document.getElementById('outPower').textContent = 'No change in purchasing power';
+        }
+    }
+
+    initYearDropdowns();
+    recalc();
+</script>
+
+</body>
+</html>

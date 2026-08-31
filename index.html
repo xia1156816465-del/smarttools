@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>SmartTools - Free Online Calculators for Finance &amp; Everyday Math</title>
+  <meta name="description" content="SmartTools offers free online calculators for mortgage, loans, investment, taxes, and daily finance. Fast, accurate, and easy to use.">
+  <meta name="keywords" content="smarttools, free online calculators, mortgage calculator, loan calculator, investment calculator, finance tools">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://smarttools.run/">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SmartTools - Free Online Calculators for Finance &amp; Everyday Math">
+  <meta property="og:description" content="SmartTools offers free online calculators for mortgage, loans, investment, taxes, and daily finance. Fast, accurate, and easy to use.">
+  <meta property="og:url" content="https://smarttools.run/">
+  <meta property="og:site_name" content="SmartTools">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SmartTools - Free Online Calculators for Finance &amp; Everyday Math">
+  <meta name="twitter:description" content="SmartTools offers free online calculators for mortgage, loans, investment, taxes, and daily finance. Fast, accurate, and easy to use.">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SmartTools",
+    "alternateName": "SmartTools.run",
+    "url": "https://smarttools.run/",
+    "description": "SmartTools offers free online calculators for mortgage, loans, investment, taxes, and daily finance. Fast, accurate, and easy to use.",
+    "inLanguage": "en-US"
+  }
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f7f9fc;
+      color: #333333;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top category header */
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 36px 0 24px;
+    }
+
+    .page-header .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .page-header .header-icon {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .page-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #1a202c;
+      letter-spacing: -0.2px;
+    }
+
+    /* Card grid */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      padding-bottom: 48px;
+    }
+
+    .tool-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background-color: #ffffff;
+      border: 1px solid #edf2f7;
+      border-radius: 14px;
+      padding: 16px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(16, 24, 40, 0.10);
+    }
+
+    .tool-card .card-icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .tool-card .card-text {
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .tool-card .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a202c;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tool-card .card-desc {
+      font-size: 12px;
+      color: #8a94a6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    /* Bottom SEO text area */
+    .seo-section {
+      background-color: #ffffff;
+      border: 1px solid #edf2f7;
+      border-radius: 14px;
+      padding: 32px 30px;
+      margin-bottom: 48px;
+    }
+
+    .seo-section h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 16px;
+    }
+
+    .seo-section p {
+      font-size: 15px;
+      color: #4a5568;
+      margin-bottom: 14px;
+    }
+
+    .seo-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 24px 0 40px;
+      font-size: 13px;
+      color: #a0aec0;
+    }
+
+    .site-footer a {
+      color: #2b6cb0;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 1024px) {
+      .tool-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .tool-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .page-header h1 {
+        font-size: 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .tool-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-header {
+        padding: 28px 0 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Top category header -->
+    <header class="page-header">
+      <div class="header-left">
+        <span class="header-icon">💰</span>
+        <h1>SmartTools</h1>
+      </div>
+    </header>
+
+    <!-- Core 4-column card grid -->
+    <main class="tool-grid">
+
+      <a class="tool-card" href="additional-tax-calculator.html">
+        <span class="card-icon" style="background-color:#fef3e2;">💵</span>
+        <span class="card-text">
+          <span class="card-title">Additional Tax Calculator</span>
+          <span class="card-desc">Estimate extra tax owed on a purchase</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="apr-calculator.html">
+        <span class="card-icon" style="background-color:#e7f0fe;">📊</span>
+        <span class="card-text">
+          <span class="card-title">APR Calculator</span>
+          <span class="card-desc">Find the true annual percentage rate</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="asset-allocation-calculator.html">
+        <span class="card-icon" style="background-color:#e6f7ef;">🧩</span>
+        <span class="card-text">
+          <span class="card-title">Asset Allocation Calculator</span>
+          <span class="card-desc">Balance your investment portfolio mix</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="assets-vs-liabilities.html">
+        <span class="card-icon" style="background-color:#f3e8fd;">⚖️</span>
+        <span class="card-text">
+          <span class="card-title">Assets vs Liabilities</span>
+          <span class="card-desc">Compare what you own to what you owe</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="auto-loan-calculator.html">
+        <span class="card-icon" style="background-color:#e8f1fe;">🚗</span>
+        <span class="card-text">
+          <span class="card-title">Auto Loan Calculator</span>
+          <span class="card-desc">Estimate your monthly car payment</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="average-calculator.html">
+        <span class="card-icon" style="background-color:#fde8e8;">🧮</span>
+        <span class="card-text">
+          <span class="card-title">Average Calculator</span>
+          <span class="card-desc">Get the mean of any set of numbers</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="compound-interest-calculator.html">
+        <span class="card-icon" style="background-color:#e6f7ef;">📈</span>
+        <span class="card-text">
+          <span class="card-title">Compound Interest Calculator</span>
+          <span class="card-desc">See savings grow with interest over time</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="cost-of-living-calculator.html">
+        <span class="card-icon" style="background-color:#fef3e2;">🏙️</span>
+        <span class="card-text">
+          <span class="card-title">Cost of Living Calculator</span>
+          <span class="card-desc">Compare expenses between two cities</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="currency-converter.html">
+        <span class="card-icon" style="background-color:#e7f0fe;">💱</span>
+        <span class="card-text">
+          <span class="card-title">Currency Converter</span>
+          <span class="card-desc">Convert between world currencies fast</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="currency-value-calculator.html">
+        <span class="card-icon" style="background-color:#f3e8fd;">🪙</span>
+        <span class="card-text">
+          <span class="card-title">Currency Value Calculator</span>
+          <span class="card-desc">Check real purchasing power of money</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="final-price-calculator.html">
+        <span class="card-icon" style="background-color:#fde8e8;">🏷️</span>
+        <span class="card-text">
+          <span class="card-title">Final Price Calculator</span>
+          <span class="card-desc">Total price after discounts and tax</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="fire-calculator.html">
+        <span class="card-icon" style="background-color:#fef3e2;">🔥</span>
+        <span class="card-text">
+          <span class="card-title">FIRE Calculator</span>
+          <span class="card-desc">Plan financial independence, retire early</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="historical-purchasing-power.html">
+        <span class="card-icon" style="background-color:#e8f1fe;">🕰️</span>
+        <span class="card-text">
+          <span class="card-title">Historical Purchasing Power</span>
+          <span class="card-desc">Track the dollar's value across decades</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="income-tax-calculator.html">
+        <span class="card-icon" style="background-color:#e6f7ef;">🧾</span>
+        <span class="card-text">
+          <span class="card-title">Income Tax Calculator</span>
+          <span class="card-desc">Estimate your federal and state income tax</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="ipo-calculator.html">
+        <span class="card-icon" style="background-color:#f3e8fd;">🚀</span>
+        <span class="card-text">
+          <span class="card-title">IPO Calculator</span>
+          <span class="card-desc">Estimate potential IPO listing gains</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="ipo-lottery-calculator.html">
+        <span class="card-icon" style="background-color:#fde8e8;">🎟️</span>
+        <span class="card-text">
+          <span class="card-title">IPO Lottery Calculator</span>
+          <span class="card-desc">Calculate your IPO allotment odds</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="margin-calculator.html">
+        <span class="card-icon" style="background-color:#e7f0fe;">📐</span>
+        <span class="card-text">
+          <span class="card-title">Margin Calculator</span>
+          <span class="card-desc">Compute profit margin on any sale</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="mortgage-calculator.html">
+        <span class="card-icon" style="background-color:#e8f1fe;">🏠</span>
+        <span class="card-text">
+          <span class="card-title">Mortgage Calculator</span>
+          <span class="card-desc">Estimate monthly home loan payments</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="mortgage-payoff-calculator.html">
+        <span class="card-icon" style="background-color:#e6f7ef;">🔑</span>
+        <span class="card-text">
+          <span class="card-title">Mortgage Payoff Calculator</span>
+          <span class="card-desc">Plan to pay off your home loan early</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="net-worth-calculator.html">
+        <span class="card-icon" style="background-color:#f3e8fd;">💎</span>
+        <span class="card-text">
+          <span class="card-title">Net Worth Calculator</span>
+          <span class="card-desc">Calculate your total financial worth</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="number-to-words-converter.html">
+        <span class="card-icon" style="background-color:#fef3e2;">🔤</span>
+        <span class="card-text">
+          <span class="card-title">Number to Words Converter</span>
+          <span class="card-desc">Turn digits into written English words</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="personal-loan-calculator.html">
+        <span class="card-icon" style="background-color:#e7f0fe;">💳</span>
+        <span class="card-text">
+          <span class="card-title">Personal Loan Calculator</span>
+          <span class="card-desc">Estimate personal loan monthly payments</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="property-tax-calculator.html">
+        <span class="card-icon" style="background-color:#e6f7ef;">🏡</span>
+        <span class="card-text">
+          <span class="card-title">Property Tax Calculator</span>
+          <span class="card-desc">Estimate your annual property taxes</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="rent-vs-buy-calculator.html">
+        <span class="card-icon" style="background-color:#fde8e8;">🏘️</span>
+        <span class="card-text">
+          <span class="card-title">Rent vs Buy Calculator</span>
+          <span class="card-desc">Decide whether to rent or buy a home</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="retirement-calculator.html">
+        <span class="card-icon" style="background-color:#f3e8fd;">🌴</span>
+        <span class="card-text">
+          <span class="card-title">Retirement Calculator</span>
+          <span class="card-desc">Project the savings you need to retire</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="roi-calculator.html">
+        <span class="card-icon" style="background-color:#e7f0fe;">🎯</span>
+        <span class="card-text">
+          <span class="card-title">ROI Calculator</span>
+          <span class="card-desc">Measure return on any investment</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="salary-calculator.html">
+        <span class="card-icon" style="background-color:#fef3e2;">💰</span>
+        <span class="card-text">
+          <span class="card-title">Salary Calculator</span>
+          <span class="card-desc">Convert salary to hourly and weekly pay</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="shopping-calculator.html">
+        <span class="card-icon" style="background-color:#e8f1fe;">🛒</span>
+        <span class="card-text">
+          <span class="card-title">Shopping Calculator</span>
+          <span class="card-desc">Compare unit prices while you shop</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="split-bill-calculator.html">
+        <span class="card-icon" style="background-color:#e6f7ef;">🍽️</span>
+        <span class="card-text">
+          <span class="card-title">Split Bill Calculator</span>
+          <span class="card-desc">Divide restaurant bills and tips fairly</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="startup-cost-calculator.html">
+        <span class="card-icon" style="background-color:#fde8e8;">🏢</span>
+        <span class="card-text">
+          <span class="card-title">Startup Cost Calculator</span>
+          <span class="card-desc">Estimate the cost to launch a business</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="stock-average-down-calculator.html">
+        <span class="card-icon" style="background-color:#f3e8fd;">📉</span>
+        <span class="card-text">
+          <span class="card-title">Stock Average Down Calculator</span>
+          <span class="card-desc">Lower your average cost per share</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="tax-exclusive-calculator.html">
+        <span class="card-icon" style="background-color:#e7f0fe;">➗</span>
+        <span class="card-text">
+          <span class="card-title">Tax Exclusive Calculator</span>
+          <span class="card-desc">Work out the pre-tax price from a total</span>
+        </span>
+      </a>
+
+      <a class="tool-card" href="work-worth-calculator.html">
+        <span class="card-icon" style="background-color:#e6f7ef;">⏰</span>
+        <span class="card-text">
+          <span class="card-title">Work Worth Calculator</span>
+          <span class="card-desc">See what your job really pays you</span>
+        </span>
+      </a>
+
+    </main>
+
+    <!-- Bottom SEO text area -->
+    <section class="seo-section">
+      <h2>Free &amp; Simple Online Calculation Tools</h2>
+      <p>Welcome to SmartTools, your collection of free online calculators built to help you solve everyday financial, mathematical, and practical problems in seconds. Whether you are planning a mortgage, comparing a car loan, projecting your retirement savings, or simply splitting a dinner bill with friends, every tool on this page is designed to give you a fast, accurate answer without any complicated setup.</p>
+      <p>Each SmartTools calculator is completely free to use, works directly in your web browser, and requires no downloads, sign-ups, or subscriptions. We follow standard US financial and mathematical conventions, so the numbers you see reflect the same formulas used by banks, lenders, accountants, and investment professionals. From compound interest and asset allocation to income tax, property tax, and APR, our tools turn formulas that would normally take a pen and paper into a single click.</p>
+      <p>Accuracy matters when money is involved. That is why every calculation runs on transparent, well-tested logic that updates instantly as you type. You can experiment with different loan terms, interest rates, or contribution amounts and watch the results recalculate in real time, making it easy to compare scenarios and make smarter decisions about your budget, your home, and your future.</p>
+      <p>We keep the interface clean and distraction-free so you can focus on the numbers that matter. All of our tools are mobile-friendly, load quickly, and are organized for easy browsing. Simply open any card above, enter your values, and read the result right away.</p>
+      <p>Common questions we help answer include how much house you can afford, how long it takes to reach a savings goal, what a discounted price really costs after tax, and how much your paycheck is worth per hour. Instead of switching between spreadsheets or searching for a formula, you get a dedicated page built for that single task.</p>
+      <p>Bookmark SmartTools and come back whenever a question pops up, because the best financial decisions start with a simple, reliable calculation.</p>
+    </section>
+
+    <footer class="site-footer">
+      &copy; 2026 <a href="https://smarttools.run/">SmartTools.run</a> - Free Online Calculators. All rights reserved.
+    </footer>
+
+  </div>
+</body>
+</html>

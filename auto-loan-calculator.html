@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auto Loan Calculator - Simple &amp; Free Online Calculator</title>
+    <meta name="description" content="Auto Loan Calculator helps you estimate monthly car payments, total interest, and total loan cost. Free, simple, and accurate online auto financing tool.">
+    <meta name="keywords" content="auto loan calculator, car loan calculator, car payment calculator, auto financing calculator">
+    <link rel="canonical" href="https://smarttools.run/auto-loan-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Auto Loan Calculator",
+        "url": "https://smarttools.run/auto-loan-calculator",
+        "description": "Free online auto loan calculator to estimate monthly car payments, total interest, and total loan cost.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How is an auto loan monthly payment calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Auto loan monthly payments are calculated using the standard amortization formula: M = P &times; [r(1+r)^n] / [(1+r)^n - 1], where P is the loan amount, r is the monthly interest rate, and n is the number of months. This auto loan calculator performs this calculation instantly."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a good APR for an auto loan?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A good APR for an auto loan depends on your credit score and the current market. As a general guide, excellent credit (750+) may qualify for rates around 5-7%, good credit (700-749) around 7-10%, and fair credit (650-699) around 10-15%. Rates vary by lender and loan term."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Should I choose a longer or shorter auto loan term?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A shorter loan term (36 or 48 months) means higher monthly payments but less total interest paid. A longer term (60 or 72 months) lowers the monthly payment but increases total interest. Choose the shortest term you can comfortably afford."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does a down payment reduce the auto loan interest?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, a larger down payment reduces the loan amount, which lowers both the monthly payment and the total interest paid over the life of the loan. It also reduces the risk of being upside-down on the loan."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 42%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 58%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Auto Loan Calculator
+    </div>
+
+    <h1>&#x1F697; Auto Loan Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Loan Details</td>
+        </tr>
+        <tr>
+            <td class="label-col">Vehicle Price ($)</td>
+            <td class="input-col">
+                <input type="number" id="price" value="30000" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Down Payment ($)</td>
+            <td class="input-col">
+                <input type="number" id="downPayment" value="5000" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Trade-in Value ($)</td>
+            <td class="input-col">
+                <input type="number" id="tradeIn" value="0" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Sales Tax Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="taxRate" value="6.0" min="0" max="20" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Financing Terms</td>
+        </tr>
+        <tr>
+            <td class="label-col">Annual Interest Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="rate" value="7.5" min="0.01" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Loan Term</td>
+            <td class="input-col">
+                <select id="term" onchange="recalc()">
+                    <option value="36">36 Months (3 Years)</option>
+                    <option value="48">48 Months (4 Years)</option>
+                    <option value="60" selected>60 Months (5 Years)</option>
+                    <option value="72">72 Months (6 Years)</option>
+                    <option value="84">84 Months (7 Years)</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Loan Amount</td>
+            <td class="output-value" id="outLoanAmount">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Monthly Payment</td>
+            <td class="output-value" id="outMonthly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Interest Paid</td>
+            <td class="output-value" id="outInterest">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Cost of Loan</td>
+            <td class="output-value" id="outTotalCost">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Amount Paid (incl. Down &amp; Trade-in)</td>
+            <td class="output-value" id="outTotalPaid">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is an Auto Loan Calculator?</h2>
+        <p>
+            An auto loan calculator is a financial tool that helps car buyers estimate their monthly car payments before visiting a dealership. By entering the vehicle price, down payment, trade-in value, sales tax rate, interest rate, and loan term, this auto loan calculator provides an accurate monthly payment estimate along with the total interest and total loan cost. Using an auto loan calculator before shopping helps you set a realistic budget and negotiate better terms.
+        </p>
+
+        <h2>How to Calculate Auto Loan Payments</h2>
+        <p>
+            The auto loan calculator uses the standard amortization formula to compute the fixed monthly payment for an installment loan. The formula calculates the payment amount that will pay off the loan with equal payments over the specified term.
+        </p>
+
+        <div class="formula-box">M = P &times; [r(1+r)^n] / [(1+r)^n - 1]
+
+Where:
+  M = Monthly payment
+  P = Loan amount (principal)
+  r = Monthly interest rate (annual rate &divide; 12)
+  n = Number of months (loan term)</div>
+
+        <p>
+            The loan amount (P) is calculated as: Vehicle Price + Sales Tax - Down Payment - Trade-in Value. The auto loan calculator then applies the formula to determine the monthly payment. Total interest is computed as (Monthly Payment &times; Number of Months) - Loan Amount.
+        </p>
+
+        <h2>Key Factors Affecting Auto Loan Payments</h2>
+
+        <h3>Vehicle Price and Down Payment</h3>
+        <p>
+            The vehicle price is the starting point for the auto loan calculator. A larger down payment reduces the loan amount, which directly lowers the monthly payment and total interest. Financial experts often recommend a down payment of at least 20% of the vehicle price to avoid negative equity.
+        </p>
+
+        <h3>Interest Rate (APR)</h3>
+        <p>
+            The annual percentage rate (APR) is the cost of borrowing expressed as a yearly rate. Your credit score is the primary factor that determines your APR. The auto loan calculator shows that even a 1% difference in rate can change the monthly payment by $15 to $30 on a typical loan.
+        </p>
+
+        <h3>Loan Term</h3>
+        <p>
+            The loan term is the number of months over which you repay the loan. Common auto loan terms are 36, 48, 60, and 72 months. A longer term reduces the monthly payment but increases the total interest paid. The auto loan calculator helps you compare different term options side by side.
+        </p>
+
+        <h3>Sales Tax and Trade-in</h3>
+        <p>
+            Sales tax on vehicle purchases varies by state, typically ranging from 0% to 10%. The auto loan calculator adds sales tax to the vehicle price before subtracting the down payment and trade-in value. A trade-in vehicle reduces the amount you need to finance, lowering both the loan amount and the monthly payment.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How is an auto loan monthly payment calculated?</h3>
+        <p>
+            Auto loan monthly payments are calculated using the standard amortization formula. The auto loan calculator takes the financed amount after down payment, trade-in, and taxes, then applies the interest rate and loan term to compute the fixed monthly payment that pays off the loan in equal installments.
+        </p>
+
+        <h3>What is a good APR for an auto loan?</h3>
+        <p>
+            A good APR for an auto loan depends on your credit score. As a general guide, excellent credit (750+) may qualify for rates around 5% to 7%, good credit (700-749) around 7% to 10%, and fair credit (650-699) around 10% to 15%. Rates also vary by lender and whether the car is new or used.
+        </p>
+
+        <h3>Should I choose a longer or shorter auto loan term?</h3>
+        <p>
+            A shorter loan term such as 36 or 48 months means higher monthly payments but significantly less total interest paid. A longer term of 60 or 72 months lowers the monthly payment but increases total interest. Use the auto loan calculator to compare terms and choose the shortest one you can comfortably afford.
+        </p>
+
+        <h3>Does a down payment reduce the auto loan interest?</h3>
+        <p>
+            Yes, a larger down payment reduces the loan amount, which lowers both the monthly payment and the total interest paid over the life of the loan. A substantial down payment also reduces the risk of owing more than the car is worth, a situation known as being upside-down on the loan.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function calcMonthlyPayment(principal, monthlyRate, months) {
+        if (monthlyRate === 0) {
+            return principal / months;
+        }
+        var factor = Math.pow(1 + monthlyRate, months);
+        return principal * (monthlyRate * factor) / (factor - 1);
+    }
+
+    function recalc() {
+        var price = parseFloat(document.getElementById('price').value);
+        var downPayment = parseFloat(document.getElementById('downPayment').value);
+        var tradeIn = parseFloat(document.getElementById('tradeIn').value);
+        var taxRate = parseFloat(document.getElementById('taxRate').value);
+        var rate = parseFloat(document.getElementById('rate').value);
+        var term = parseInt(document.getElementById('term').value);
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var ids = ['outLoanAmount', 'outMonthly', 'outInterest', 'outTotalCost', 'outTotalPaid'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+
+        if (isNaN(price) || price < 0 || isNaN(downPayment) || downPayment < 0 ||
+            isNaN(tradeIn) || tradeIn < 0 || isNaN(taxRate) || taxRate < 0 ||
+            isNaN(rate) || rate < 0 || isNaN(term) || term <= 0) {
+            errorDiv.textContent = 'Please enter valid numbers in all fields.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (price === 0) {
+            errorDiv.textContent = 'Please enter a vehicle price greater than zero.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        var taxAmount = price * (taxRate / 100);
+        var loanAmount = price + taxAmount - downPayment - tradeIn;
+
+        if (loanAmount <= 0) {
+            errorDiv.textContent = 'Your down payment and trade-in cover the full cost. No loan is needed.';
+            errorDiv.style.display = 'block';
+            document.getElementById('outLoanAmount').textContent = '$0.00';
+            document.getElementById('outMonthly').textContent = '$0.00';
+            document.getElementById('outInterest').textContent = '$0.00';
+            document.getElementById('outTotalCost').textContent = '$0.00';
+            document.getElementById('outTotalPaid').textContent = fmtCurrency(downPayment + tradeIn);
+            return;
+        }
+
+        var monthlyRate = rate / 100 / 12;
+        var monthlyPayment = calcMonthlyPayment(loanAmount, monthlyRate, term);
+        var totalPaidOverTerm = monthlyPayment * term;
+        var totalInterest = totalPaidOverTerm - loanAmount;
+        var totalAmountPaid = totalPaidOverTerm + downPayment + tradeIn;
+
+        document.getElementById('outLoanAmount').textContent = fmtCurrency(loanAmount);
+        document.getElementById('outMonthly').textContent = fmtCurrency(monthlyPayment);
+        document.getElementById('outInterest').textContent = fmtCurrency(totalInterest);
+        document.getElementById('outTotalCost').textContent = fmtCurrency(totalPaidOverTerm);
+        document.getElementById('outTotalPaid').textContent = fmtCurrency(totalAmountPaid);
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

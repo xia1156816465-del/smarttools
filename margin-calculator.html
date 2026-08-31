@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Margin Calculator - Simple & Free Online Calculator</title>
+    <meta name="description" content="Margin Calculator — instantly calculate profit margin, markup percentage, and profit amount. Free online tool to compute gross margin from cost and revenue.">
+    <meta name="keywords" content="margin calculator, profit margin calculator, gross margin calculator, markup calculator, calculate profit margin">
+    <link rel="canonical" href="https://smarttools.run/margin-calculator">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Margin Calculator",
+        "url": "https://smarttools.run/margin-calculator",
+        "description": "Free online margin calculator to compute profit margin, markup percentage, and profit amount from cost and revenue.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is a profit margin?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Profit margin is the percentage of revenue that remains as profit after deducting costs. It is calculated as (Revenue - Cost) / Revenue x 100. A higher margin indicates greater profitability per dollar of sales."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between margin and markup?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Margin is profit as a percentage of revenue (selling price), while markup is profit as a percentage of cost. For example, if an item costs $80 and sells for $100, the margin is 20% and the markup is 25%."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do you calculate gross profit margin?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Gross profit margin is calculated by subtracting the cost of goods sold (COGS) from revenue, then dividing by revenue and multiplying by 100. The formula is: Gross Margin = (Revenue - COGS) / Revenue x 100."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a good profit margin?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A good profit margin varies by industry. Retail typically sees 2-5% net margins, while software companies may achieve 20-30% or higher. Gross margins above 50% are generally considered healthy for most businesses."
+                }
+            }
+        ]
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 15px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 15px;
+        }
+        .breadcrumb a {
+            color: #0066cc;
+        }
+        h1 {
+            font-size: 24px;
+            color: #333333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        h2 {
+            font-size: 18px;
+            color: #333333;
+            margin: 25px 0 12px 0;
+            font-weight: bold;
+        }
+        h3 {
+            font-size: 15px;
+            color: #333333;
+            margin: 18px 0 8px 0;
+            font-weight: bold;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        .calculator-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #cccccc;
+            margin-bottom: 25px;
+        }
+        .calculator-table td {
+            border: 1px solid #dcdcdc;
+            padding: 8px 10px;
+            vertical-align: middle;
+        }
+        .calculator-table .label-cell {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            width: 200px;
+            white-space: nowrap;
+        }
+        .calculator-table .input-cell {
+            background-color: #ffffff;
+        }
+        .calculator-table .output-cell {
+            background-color: #fafafa;
+        }
+        .calculator-table input[type="text"],
+        .calculator-table input[type="number"] {
+            width: 180px;
+            padding: 4px 6px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+        }
+        .calculator-table select {
+            width: 180px;
+            padding: 4px 6px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+        .calculator-table input[type="text"]:focus,
+        .calculator-table input[type="number"]:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 25px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+        .btn-reset {
+            background-color: #f0f0f0;
+            color: #333333;
+            border: 1px solid #cccccc;
+            padding: 8px 25px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 8px;
+        }
+        .btn-reset:hover {
+            background-color: #e0e0e0;
+        }
+        .result-bold {
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .content-box {
+            border: 1px solid #dcdcdc;
+            padding: 20px 25px;
+            margin-top: 25px;
+            background-color: #fafafa;
+        }
+        .formula-box {
+            background-color: #f0f0f0;
+            border: 1px solid #cccccc;
+            padding: 12px 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+        ul, ol {
+            margin: 8px 0 10px 25px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .note {
+            font-size: 12px;
+            color: #888888;
+            font-style: italic;
+        }
+        .divider {
+            border: none;
+            border-top: 1px solid #dcdcdc;
+            margin: 20px 0;
+        }
+        .footer-note {
+            font-size: 12px;
+            color: #999999;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #dcdcdc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="breadcrumb">
+        <a href="/">Home</a> &gt; Margin Calculator
+    </div>
+
+    <h1>&#x1F4C8; Margin Calculator</h1>
+
+    <table class="calculator-table">
+        <tr>
+            <td class="label-cell">Calculate</td>
+            <td class="input-cell">
+                <select id="calcMode" onchange="handleModeChange()">
+                    <option value="margin">Profit Margin (from Cost &amp; Revenue)</option>
+                    <option value="revenue">Revenue (from Cost &amp; Margin)</option>
+                    <option value="cost">Cost (from Revenue &amp; Margin)</option>
+                </select>
+            </td>
+        </tr>
+        <tr id="rowCost">
+            <td class="label-cell">Cost ($)</td>
+            <td class="input-cell">
+                <input type="text" id="cost" value="80.00" oninput="calculate()" placeholder="e.g. 80.00">
+            </td>
+        </tr>
+        <tr id="rowRevenue">
+            <td class="label-cell">Revenue / Selling Price ($)</td>
+            <td class="input-cell">
+                <input type="text" id="revenue" value="100.00" oninput="calculate()" placeholder="e.g. 100.00">
+            </td>
+        </tr>
+        <tr id="rowMargin">
+            <td class="label-cell" style="display:none;">Profit Margin (%)</td>
+            <td class="input-cell" style="display:none;">
+                <input type="text" id="margin" value="20" oninput="calculate()" placeholder="e.g. 20">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell" style="text-align:center; padding: 12px;" colspan="2">
+                <button class="btn-calculate" onclick="calculate()">Calculate</button>
+                <button class="btn-reset" onclick="resetForm()">Reset</button>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Profit Amount</td>
+            <td class="output-cell">
+                <span class="result-bold" id="resultProfit">$20.00</span>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Profit Margin</td>
+            <td class="output-cell">
+                <span class="result-bold" id="resultMargin">20.00%</span>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Markup Percentage</td>
+            <td class="output-cell">
+                <span class="result-bold" id="resultMarkup">25.00%</span>
+            </td>
+        </tr>
+    </table>
+
+    <div class="content-box">
+        <h2>What is a Margin Calculator?</h2>
+        <p>
+            A <strong>margin calculator</strong> is an essential financial tool that helps businesses and individuals determine profitability metrics with precision. Whether you run an e-commerce store, manage a retail operation, or analyze investment opportunities, this <strong>margin calculator</strong> instantly computes the profit margin, markup percentage, and profit amount from your cost and revenue figures. The <strong>margin calculator</strong> supports three calculation modes: computing profit margin from cost and selling price, determining the required selling price to achieve a target margin, and finding the maximum cost allowed to maintain a desired margin.
+        </p>
+        <p>
+            Understanding profit margins is critical for pricing strategy, financial planning, and business valuation. This <strong>margin calculator</strong> eliminates manual calculation errors and provides immediate results, making it an indispensable tool for entrepreneurs, accountants, and financial analysts. By using this <strong>margin calculator</strong> regularly, you can optimize your pricing structure, identify underperforming products, and ensure your business maintains healthy profitability across all product lines.
+        </p>
+
+        <h2>How to Calculate Profit Margin</h2>
+        <p>
+            The profit margin formula is straightforward and universally applied in business accounting. Below are the core formulas used by this <strong>margin calculator</strong>.
+        </p>
+        <h3>Profit Margin Formula</h3>
+        <div class="formula-box">
+            Profit Margin (%) = (Revenue - Cost) / Revenue &times; 100<br>
+            Profit Amount = Revenue - Cost
+        </div>
+        <p>
+            For example, if a product costs $80.00 to produce and sells for $100.00, the profit margin is ($100.00 - $80.00) / $100.00 &times; 100 = 20.00%. The profit amount is $20.00.
+        </p>
+        <h3>Markup Formula</h3>
+        <div class="formula-box">
+            Markup (%) = (Revenue - Cost) / Cost &times; 100
+        </div>
+        <p>
+            Using the same example, the markup is ($100.00 - $80.00) / $80.00 &times; 100 = 25.00%. Note that markup is always higher than margin for the same cost and revenue pair.
+        </p>
+        <h3>Reverse Calculations</h3>
+        <div class="formula-box">
+            Revenue = Cost / (1 - Margin / 100)<br>
+            Cost = Revenue &times; (1 - Margin / 100)
+        </div>
+        <p>
+            To achieve a 20% margin on an $80.00 item, the required revenue is $80.00 / (1 - 0.20) = $100.00. If you want a 20% margin on a $100.00 selling price, the maximum cost is $100.00 &times; (1 - 0.20) = $80.00.
+        </p>
+
+        <h2>Key Factors in Margin Calculation</h2>
+        <h3>Cost of Goods Sold (COGS)</h3>
+        <p>
+            Cost includes all direct expenses associated with producing or acquiring a product — raw materials, manufacturing labor, shipping, and packaging. Accurate cost tracking is essential because any error in cost input leads to incorrect margin calculations. For service businesses, cost may include labor hours, software subscriptions, and other direct delivery expenses.
+        </p>
+        <h3>Revenue / Selling Price</h3>
+        <p>
+            Revenue is the total amount received from selling a product or service before any deductions. In a <strong>margin calculator</strong>, revenue represents the selling price per unit. Setting the right selling price involves balancing competitiveness with profitability — a price too high may reduce sales volume, while a price too low erodes margins.
+        </p>
+        <h3>Margin vs. Markup</h3>
+        <p>
+            Margin and markup are often confused but measure profitability from different perspectives. Margin expresses profit as a percentage of revenue, while markup expresses profit as a percentage of cost. A 25% markup does not equal a 25% margin. This distinction is critical when setting prices — if you apply a 25% markup expecting a 25% margin, you will actually achieve only a 20% margin.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <h3>What is the difference between gross margin and net margin?</h3>
+        <p>
+            Gross margin only deducts the cost of goods sold from revenue, while net margin deducts all operating expenses, interest, and taxes. This <strong>margin calculator</strong> computes gross profit margin. Net margin is always lower than gross margin because it accounts for additional business overhead.
+        </p>
+        <h3>How do I calculate a 30% profit margin?</h3>
+        <p>
+            To achieve a 30% profit margin, divide your cost by (1 - 0.30). For example, if your cost is $70.00, the required selling price is $70.00 / 0.70 = $100.00. This <strong>margin calculator</strong> can compute this automatically using the Revenue calculation mode.
+        </p>
+        <h3>Why is my margin lower than my markup?</h3>
+        <p>
+            Margin is always lower than markup because margin is calculated as a percentage of the larger number (revenue), while markup is calculated as a percentage of the smaller number (cost). A 50% markup equals only a 33.33% margin. The <strong>margin calculator</strong> displays both metrics so you can see the relationship clearly.
+        </p>
+        <h3>Can this calculator handle negative margins?</h3>
+        <p>
+            Yes, this <strong>margin calculator</strong> handles negative margins, which occur when cost exceeds revenue. A negative margin indicates a loss on the sale. The calculator will display the loss amount and negative percentage, helping you identify products or services that need pricing adjustment.
+        </p>
+    </div>
+
+    <div class="footer-note">
+        &copy; 2026 Margin Calculator. All calculators are provided for informational purposes only. Results should be verified by a qualified professional.
+    </div>
+
+    <script>
+        function formatNumber(num) {
+            if (isNaN(num) || !isFinite(num)) return '0.00';
+            return num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function parseInput(val) {
+            if (val === null || val === undefined) return NaN;
+            var cleaned = String(val).replace(/[^\d.\-]/g, '');
+            var parsed = parseFloat(cleaned);
+            return parsed;
+        }
+
+        function calculate() {
+            var mode = document.getElementById('calcMode').value;
+            var cost = parseInput(document.getElementById('cost').value);
+            var revenue = parseInput(document.getElementById('revenue').value);
+            var margin = parseInput(document.getElementById('margin').value);
+
+            var profitAmount, profitMargin, markupPercent;
+
+            if (mode === 'margin') {
+                if (isNaN(cost) || isNaN(revenue)) {
+                    clearResults();
+                    return;
+                }
+                profitAmount = revenue - cost;
+                profitMargin = revenue !== 0 ? (profitAmount / revenue * 100) : 0;
+                markupPercent = cost !== 0 ? (profitAmount / cost * 100) : 0;
+            } else if (mode === 'revenue') {
+                if (isNaN(cost) || isNaN(margin)) {
+                    clearResults();
+                    return;
+                }
+                if (margin >= 100) {
+                    profitMargin = 0;
+                    profitAmount = 0;
+                    markupPercent = 0;
+                    revenue = 0;
+                } else {
+                    revenue = cost / (1 - margin / 100);
+                    profitAmount = revenue - cost;
+                    profitMargin = margin;
+                    markupPercent = cost !== 0 ? (profitAmount / cost * 100) : 0;
+                }
+            } else if (mode === 'cost') {
+                if (isNaN(revenue) || isNaN(margin)) {
+                    clearResults();
+                    return;
+                }
+                if (margin >= 100) {
+                    profitMargin = 0;
+                    profitAmount = 0;
+                    markupPercent = 0;
+                    cost = 0;
+                } else {
+                    cost = revenue * (1 - margin / 100);
+                    profitAmount = revenue - cost;
+                    profitMargin = margin;
+                    markupPercent = cost !== 0 ? (profitAmount / cost * 100) : 0;
+                }
+            }
+
+            if (isNaN(profitAmount) || !isFinite(profitAmount)) clearResults();
+            else {
+                document.getElementById('resultProfit').textContent = '$' + formatNumber(profitAmount);
+                document.getElementById('resultMargin').textContent = formatNumber(profitMargin) + '%';
+                document.getElementById('resultMarkup').textContent = formatNumber(markupPercent) + '%';
+            }
+        }
+
+        function clearResults() {
+            document.getElementById('resultProfit').textContent = '$0.00';
+            document.getElementById('resultMargin').textContent = '0.00%';
+            document.getElementById('resultMarkup').textContent = '0.00%';
+        }
+
+        function handleModeChange() {
+            var mode = document.getElementById('calcMode').value;
+            var rowCost = document.getElementById('rowCost');
+            var rowRevenue = document.getElementById('rowRevenue');
+            var rowMargin = document.getElementById('rowMargin');
+
+            var costLabel = rowCost.querySelector('.label-cell');
+            var revenueLabel = rowRevenue.querySelector('.label-cell');
+            var marginLabel = rowMargin.querySelector('.label-cell');
+            var marginInput = rowMargin.querySelector('.input-cell');
+
+            if (mode === 'margin') {
+                costLabel.textContent = 'Cost ($)';
+                revenueLabel.textContent = 'Revenue / Selling Price ($)';
+                marginLabel.style.display = 'none';
+                marginInput.style.display = 'none';
+                document.getElementById('cost').value = '80.00';
+                document.getElementById('revenue').value = '100.00';
+                document.getElementById('cost').disabled = false;
+                document.getElementById('revenue').disabled = false;
+            } else if (mode === 'revenue') {
+                costLabel.textContent = 'Cost ($)';
+                revenueLabel.textContent = 'Revenue / Selling Price ($)';
+                marginLabel.style.display = '';
+                marginInput.style.display = '';
+                marginLabel.textContent = 'Target Profit Margin (%)';
+                document.getElementById('cost').value = '80.00';
+                document.getElementById('revenue').value = '';
+                document.getElementById('margin').value = '20';
+                document.getElementById('cost').disabled = false;
+                document.getElementById('revenue').disabled = true;
+            } else if (mode === 'cost') {
+                costLabel.textContent = 'Cost ($)';
+                revenueLabel.textContent = 'Revenue / Selling Price ($)';
+                marginLabel.style.display = '';
+                marginInput.style.display = '';
+                marginLabel.textContent = 'Target Profit Margin (%)';
+                document.getElementById('cost').value = '';
+                document.getElementById('revenue').value = '100.00';
+                document.getElementById('margin').value = '20';
+                document.getElementById('cost').disabled = true;
+                document.getElementById('revenue').disabled = false;
+            }
+
+            calculate();
+        }
+
+        function resetForm() {
+            document.getElementById('calcMode').value = 'margin';
+            document.getElementById('cost').value = '80.00';
+            document.getElementById('revenue').value = '100.00';
+            document.getElementById('margin').value = '20';
+            handleModeChange();
+        }
+
+        handleModeChange();
+    </script>
+
+</body>
+</html>

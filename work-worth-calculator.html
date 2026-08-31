@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work Worth Calculator - Simple &amp; Free Online Time Value Calculator</title>
+    <meta name="description" content="Work Worth Calculator shows what your time is really worth. Calculate hourly rate, real wage after taxes, and how many hours you work to afford purchases.">
+    <meta name="keywords" content="work worth calculator, time value of money, real hourly wage, salary to hourly, how much is my time worth, work hours to afford">
+    <link rel="canonical" href="https://smarttools.run/work-worth-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Work Worth Calculator",
+        "url": "https://smarttools.run/work-worth-calculator",
+        "description": "Free online work worth calculator to see what your time is really worth. Calculate real hourly wage after taxes and how many hours you work to afford purchases.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I calculate what my time is worth?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Divide your total annual compensation by the total hours you dedicate to work each year, including commuting and work-related activities. This work worth calculator does this automatically and shows your real hourly rate after taxes and commute time."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a real hourly wage?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A real hourly wage is your actual take-home pay per hour after accounting for taxes, commuting time, and work-related expenses. It is often significantly lower than your nominal hourly rate. This work worth calculator computes both your nominal and real hourly wages."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How many hours of work does a purchase cost?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Divide the purchase price by your real hourly wage. For example, a $60 dinner when you earn $25 per hour real wage costs 2.4 hours of your working life. This work worth calculator includes a purchase evaluator to show how long you must work to afford any item."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Should I include commute time in my hourly rate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Yes, including commute time gives you a more accurate picture of what your time is really worth. A 30-minute commute each way adds 5 hours per week of unpaid work time, reducing your effective hourly rate. This work worth calculator factors in commute time automatically."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 42%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 58%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .calc-table .item-label {
+            font-size: 12px;
+            color: #555555;
+            padding-left: 18px;
+            background-color: #fafafa;
+        }
+
+        .calc-table .item-value {
+            font-size: 12px;
+            color: #0066cc;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Work Worth Calculator
+    </div>
+
+    <h1>&#x23F0; Work Worth Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Your Work Profile</td>
+        </tr>
+        <tr>
+            <td class="label-col">Annual Salary ($)</td>
+            <td class="input-col">
+                <input type="number" id="salary" value="75000" min="0" step="1" oninput="recalc()" placeholder="0">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Hours Worked per Week</td>
+            <td class="input-col">
+                <input type="number" id="hoursPerWeek" value="40" min="1" max="100" step="1" oninput="recalc()" placeholder="40">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Weeks Worked per Year</td>
+            <td class="input-col">
+                <input type="number" id="weeksPerYear" value="50" min="1" max="52" step="1" oninput="recalc()" placeholder="50">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Effective Tax Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="taxRate" value="25" min="0" max="99" step="0.1" oninput="recalc()" placeholder="25">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Daily Commute (minutes, round trip)</td>
+            <td class="input-col">
+                <input type="number" id="commuteTime" value="60" min="0" max="300" step="1" oninput="recalc()" placeholder="0">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Work-Related Expenses ($/year)</td>
+            <td class="input-col">
+                <input type="number" id="workExpenses" value="3000" min="0" step="1" oninput="recalc()" placeholder="0">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">What Your Time Is Worth</td>
+        </tr>
+        <tr>
+            <td class="output-label">Nominal Hourly Rate</td>
+            <td class="output-value" id="outHourly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Daily Rate (before tax)</td>
+            <td class="output-value" id="outDaily">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Weekly Rate (before tax)</td>
+            <td class="output-value" id="outWeekly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Monthly Net (after tax)</td>
+            <td class="output-value" id="outMonthly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Real Hourly Rate (after tax, expenses &amp; commute)</td>
+            <td class="output-value" id="outRealHourly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Value per Minute</td>
+            <td class="output-value" id="outPerMinute">--</td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Purchase Evaluator</td>
+        </tr>
+        <tr>
+            <td class="label-col">Item Cost ($)</td>
+            <td class="input-col">
+                <input type="number" id="itemCost" value="100" min="0" step="0.01" oninput="recalc()" placeholder="0.00">
+            </td>
+        </tr>
+        <tr>
+            <td class="output-label">Hours of Work to Afford</td>
+            <td class="output-value" id="outWorkHours">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Days of Work to Afford</td>
+            <td class="output-value" id="outWorkDays">--</td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Common Purchases at Your Real Rate</td>
+        </tr>
+        <tr>
+            <td class="item-label">$5 Coffee</td>
+            <td class="item-value" id="outCoffee">--</td>
+        </tr>
+        <tr>
+            <td class="item-label">$15 Lunch</td>
+            <td class="item-value" id="outLunch">--</td>
+        </tr>
+        <tr>
+            <td class="item-label">$60 Dinner Out</td>
+            <td class="item-value" id="outDinner">--</td>
+        </tr>
+        <tr>
+            <td class="item-label">$120 Monthly Subscription</td>
+            <td class="item-value" id="outSub">--</td>
+        </tr>
+        <tr>
+            <td class="item-label">$1,200 Rent</td>
+            <td class="item-value" id="outRent">--</td>
+        </tr>
+        <tr>
+            <td class="item-label">$40,000 Car</td>
+            <td class="item-value" id="outCar">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Work Worth Calculator?</h2>
+        <p>
+            A work worth calculator is a personal finance tool that shows you what your time is really worth. It converts your annual salary into an hourly rate and then adjusts for taxes, commuting time, and work-related expenses to reveal your real hourly wage. This work worth calculator helps you make better spending decisions by showing how many hours of your life each purchase costs.
+        </p>
+
+        <h2>How the Work Worth Calculator Works</h2>
+        <p>
+            The work worth calculator starts with your annual salary and work schedule, then calculates your nominal and real hourly rates. It also includes a purchase evaluator to show how many hours of work it takes to afford any item.
+        </p>
+
+        <div class="formula-box">Nominal Hourly Rate =
+  Annual Salary / (Hours per Week &times; Weeks per Year)
+
+Total Work Hours per Year =
+  (Hours per Week + Commute Hours per Week) &times; Weeks per Year
+
+Real Hourly Rate =
+  (Annual Salary &times; (1 - Tax Rate) - Work Expenses) /
+  Total Work Hours per Year
+
+Hours to Afford a Purchase =
+  Item Cost / Real Hourly Rate</div>
+
+        <p>
+            The work worth calculator first computes your nominal hourly rate, which is simply your salary divided by total hours worked. It then calculates your real hourly rate by subtracting taxes and work expenses, and adding commute time to your total work hours. This real rate is often significantly lower than the nominal rate. The calculator then uses this real rate to determine how long you must work to afford any purchase.
+        </p>
+
+        <h2>Key Concepts in the Work Worth Calculator</h2>
+
+        <h3>Nominal vs. Real Hourly Rate</h3>
+        <p>
+            Your nominal hourly rate is what you appear to earn based on your salary. Your real hourly rate accounts for taxes, work-related expenses, and unpaid commute time. The work worth calculator shows both rates side by side so you can see the true cost of your working hours.
+        </p>
+
+        <h3>Commute Time Cost</h3>
+        <p>
+            Commuting is unpaid work time that reduces your effective hourly wage. A 60-minute daily round trip adds 5 hours per week of unpaid time. The work worth calculator factors in your commute to show how it affects your real earnings. A shorter commute or remote work arrangement can significantly increase your real hourly rate.
+        </p>
+
+        <h3>Work-Related Expenses</h3>
+        <p>
+            Work expenses such as professional clothing, commuting costs, tools, continuing education, and meals at work reduce your effective take-home pay. The work worth calculator includes these expenses to give you the most accurate picture of what you actually earn per hour of your life dedicated to work.
+        </p>
+
+        <h3>Time-Cost of Purchases</h3>
+        <p>
+            The work worth calculator translates every purchase into hours of your working life. A $5 daily coffee habit at a real rate of $25 per hour costs 12 minutes of work each day, or about 50 hours per year. This perspective helps you evaluate whether each purchase is worth the time you spend to earn it.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How do I calculate what my time is worth?</h3>
+        <p>
+            Divide your take-home pay by the total hours you dedicate to work including commuting and work-related activities. This work worth calculator does this automatically, showing your real hourly rate after accounting for taxes, commute time, and work expenses.
+        </p>
+
+        <h3>What is a real hourly wage?</h3>
+        <p>
+            A real hourly wage is your actual take-home pay per hour after accounting for taxes, commuting time, and work-related expenses. It is often 30-50% lower than your nominal hourly rate. This work worth calculator computes both your nominal and real hourly wages so you can see the difference.
+        </p>
+
+        <h3>How many hours of work does a purchase cost?</h3>
+        <p>
+            Divide the purchase price by your real hourly wage. For example, a $60 dinner when your real hourly wage is $25 equals 2.4 hours of work. This work worth calculator includes a purchase evaluator and common purchase examples to show the time cost of everyday spending.
+        </p>
+
+        <h3>Should I include commute time in my hourly rate?</h3>
+        <p>
+            Yes, commute time is unpaid time dedicated to work. A 60-minute daily round trip adds roughly 250 hours per year. Including it gives a more accurate picture of what your time is really worth. This work worth calculator factors it in automatically.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function getVal(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? 0 : v;
+    }
+
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function fmtTime(hours) {
+        if (hours <= 0) return '0 minutes';
+        if (hours < 1 / 60) return '< 1 minute';
+        if (hours < 1) {
+            var minutes = Math.round(hours * 60);
+            return minutes + ' minute' + (minutes !== 1 ? 's' : '');
+        }
+        var wholeHours = Math.floor(hours);
+        var remainingMinutes = Math.round((hours - wholeHours) * 60);
+        var result = wholeHours + ' hour' + (wholeHours !== 1 ? 's' : '');
+        if (remainingMinutes > 0) {
+            result += ' ' + remainingMinutes + ' minute' + (remainingMinutes !== 1 ? 's' : '');
+        }
+        return result;
+    }
+
+    function recalc() {
+        var salary = getVal('salary');
+        var hoursPerWeek = getVal('hoursPerWeek');
+        var weeksPerYear = getVal('weeksPerYear');
+        var taxRate = getVal('taxRate');
+        var commuteTime = getVal('commuteTime');
+        var workExpenses = getVal('workExpenses');
+        var itemCost = getVal('itemCost');
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var outIds = ['outHourly', 'outDaily', 'outWeekly', 'outMonthly', 'outRealHourly', 'outPerMinute',
+            'outWorkHours', 'outWorkDays', 'outCoffee', 'outLunch', 'outDinner', 'outSub', 'outRent', 'outCar'];
+        for (var i = 0; i < outIds.length; i++) {
+            document.getElementById(outIds[i]).textContent = '--';
+        }
+
+        if (salary <= 0 || hoursPerWeek <= 0 || weeksPerYear <= 0) {
+            errorDiv.textContent = 'Please enter valid salary, hours, and weeks.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (taxRate < 0 || taxRate >= 100) {
+            errorDiv.textContent = 'Tax rate must be between 0 and 99%.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // Nominal hourly rate
+        var workHoursPerYear = hoursPerWeek * weeksPerYear;
+        var nominalHourly = salary / workHoursPerYear;
+
+        // Daily and weekly rates
+        var dailyRate = nominalHourly * hoursPerWeek / 5;
+        var weeklyRate = nominalHourly * hoursPerWeek;
+
+        // After-tax annual income
+        var afterTax = salary * (1 - taxRate / 100) - workExpenses;
+        var monthlyNet = afterTax / 12;
+
+        // Real hourly rate (including commute and expenses)
+        var commuteHoursPerWeek = commuteTime / 60;
+        var totalHoursPerWeek = hoursPerWeek + commuteHoursPerWeek;
+        var totalHoursPerYear = totalHoursPerWeek * weeksPerYear;
+        var realHourly = afterTax / totalHoursPerYear;
+
+        var perMinute = realHourly / 60;
+
+        document.getElementById('outHourly').textContent = fmtCurrency(nominalHourly) + ' / hour';
+        document.getElementById('outDaily').textContent = fmtCurrency(dailyRate);
+        document.getElementById('outWeekly').textContent = fmtCurrency(weeklyRate);
+        document.getElementById('outMonthly').textContent = fmtCurrency(monthlyNet);
+        document.getElementById('outRealHourly').textContent = fmtCurrency(realHourly) + ' / hour';
+        document.getElementById('outPerMinute').textContent = fmtCurrency(perMinute);
+
+        // Purchase evaluator
+        if (realHourly > 0 && itemCost >= 0) {
+            var workHours = itemCost / realHourly;
+            var workDays = workHours / (hoursPerWeek / 5);
+            document.getElementById('outWorkHours').textContent = fmtTime(workHours);
+            document.getElementById('outWorkDays').textContent = workDays.toFixed(2) + ' work days';
+        } else {
+            document.getElementById('outWorkHours').textContent = 'N/A';
+            document.getElementById('outWorkDays').textContent = 'N/A';
+        }
+
+        // Common purchases
+        var commonItems = [
+            { id: 'outCoffee', cost: 5 },
+            { id: 'outLunch', cost: 15 },
+            { id: 'outDinner', cost: 60 },
+            { id: 'outSub', cost: 120 },
+            { id: 'outRent', cost: 1200 },
+            { id: 'outCar', cost: 40000 }
+        ];
+
+        if (realHourly > 0) {
+            for (var j = 0; j < commonItems.length; j++) {
+                var item = commonItems[j];
+                var time = item.cost / realHourly;
+                document.getElementById(item.id).textContent = fmtTime(time) + ' of work';
+            }
+        } else {
+            for (var k = 0; k < commonItems.length; k++) {
+                document.getElementById(commonItems[k].id).textContent = 'N/A';
+            }
+        }
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

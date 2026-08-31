@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Average Down Calculator - Simple &amp; Free Online Cost Basis Averaging Tool</title>
+    <meta name="description" content="Stock Average Down Calculator shows how buying more shares at a lower price reduces your average cost basis. Calculate new average price and break-even. Free and simple.">
+    <meta name="keywords" content="stock average down calculator, average down stock, cost basis calculator, dollar cost averaging down, stock average calculator, lower cost basis">
+    <link rel="canonical" href="https://smarttools.run/stock-average-down-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Stock Average Down Calculator",
+        "url": "https://smarttools.run/stock-average-down-calculator",
+        "description": "Free online stock average down calculator to see how buying more shares at a lower price reduces your average cost basis and gets you closer to break-even.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is averaging down in stocks?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Averaging down is buying more shares of a stock you already own at a lower price to reduce your average cost per share. For example, buying 100 shares at $50 and then 100 more at $40 gives you an average cost of $45 per share. This stock average down calculator shows the exact effect of each additional purchase."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do you calculate average stock price after buying more?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Divide your total investment by the total number of shares. New Average = (Original Shares &times; Original Price + Additional Shares &times; Additional Price) / (Original Shares + Additional Shares). This stock average down calculator does this automatically."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Is averaging down a good strategy?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Averaging down can be effective if the stock's fundamentals remain strong and the price decline is temporary. However, it also increases your exposure to a losing position. This stock average down calculator helps you understand the mathematical effect, but the investment decision should be based on the company's fundamentals."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How many shares do I need to buy to reach a target average price?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Use the formula: Required Shares = Original Shares &times; (Original Price - Target Price) / (Target Price - Additional Price). This stock average down calculator lets you enter your planned additional purchase and shows the resulting average, or you can use the reverse calculation to find how many shares are needed."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 42%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 58%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .calc-table .profit-positive {
+            color: #006600;
+        }
+
+        .calc-table .profit-negative {
+            color: #cc0000;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Stock Average Down Calculator
+    </div>
+
+    <h1>&#x1F4C9; Stock Average Down Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Current Position</td>
+        </tr>
+        <tr>
+            <td class="label-col">Original Shares Owned</td>
+            <td class="input-col">
+                <input type="number" id="originalShares" value="100" min="1" step="1" oninput="recalc()" placeholder="100">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Original Purchase Price ($)</td>
+            <td class="input-col">
+                <input type="number" id="originalPrice" value="50.00" min="0.01" step="0.01" oninput="recalc()" placeholder="0.00">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Additional Purchase (Averaging Down)</td>
+        </tr>
+        <tr>
+            <td class="label-col">Additional Shares to Buy</td>
+            <td class="input-col">
+                <input type="number" id="additionalShares" value="100" min="1" step="1" oninput="recalc()" placeholder="100">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Additional Purchase Price ($)</td>
+            <td class="input-col">
+                <input type="number" id="additionalPrice" value="40.00" min="0.01" step="0.01" oninput="recalc()" placeholder="0.00">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate New Average</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">After Averaging Down</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Shares</td>
+            <td class="output-value" id="outTotalShares">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Investment</td>
+            <td class="output-value" id="outTotalInvestment">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">New Average Cost per Share</td>
+            <td class="output-value" id="outNewAverage">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Original Average Cost</td>
+            <td class="output-value" id="outOriginalCost">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Average Cost Reduction</td>
+            <td class="output-value" id="outCostReduction">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">New Break-Even Price</td>
+            <td class="output-value" id="outBreakEven">--</td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Position Summary</td>
+        </tr>
+        <tr>
+            <td class="output-label">Original Position Value at Current Price</td>
+            <td class="output-value" id="outOrigValue">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Additional Position Value at Current Price</td>
+            <td class="output-value" id="outAddValue">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Position Value at Current Price</td>
+            <td class="output-value" id="outTotalValue">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Unrealized Gain / Loss</td>
+            <td class="output-value" id="outUnrealized">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Stock Average Down Calculator?</h2>
+        <p>
+            A stock average down calculator is an investment tool that shows how buying additional shares at a lower price affects your average cost per share. When a stock you own declines in price, buying more shares at the lower price reduces your average cost basis, bringing your break-even point closer to the current market price. This stock average down calculator helps you evaluate the mathematical effect of averaging down before you make the trade.
+        </p>
+
+        <h2>How the Stock Average Down Calculator Works</h2>
+        <p>
+            The stock average down calculator uses your original position and planned additional purchase to compute the new weighted average cost per share. It also shows the total position value at the current price and your unrealized gain or loss.
+        </p>
+
+        <div class="formula-box">Total Shares = Original Shares + Additional Shares
+
+Total Investment =
+  (Original Shares &times; Original Price) +
+  (Additional Shares &times; Additional Price)
+
+New Average Cost = Total Investment / Total Shares
+
+Cost Reduction = Original Price - New Average Cost
+
+Break-Even Price = New Average Cost
+
+Example: 100 shares @ $50, buy 100 more @ $40
+  Total Investment = $5,000 + $4,000 = $9,000
+  Total Shares = 200
+  New Average = $9,000 / 200 = $45.00
+  Cost Reduction = $50.00 - $45.00 = $5.00</div>
+
+        <p>
+            The stock average down calculator also computes the value of your position at the current market price. Enter the current price as the additional purchase price to see the total value if you buy at the current market. The unrealized gain or loss shows the difference between the total current market value and your total investment cost.
+        </p>
+
+        <h2>Key Concepts in Averaging Down</h2>
+
+        <h3>Weighted Average Cost</h3>
+        <p>
+            The new average cost is a weighted average that gives more weight to larger purchases. If you own 100 shares at $50 and buy 500 shares at $40, the $40 purchase has much more weight, bringing the average closer to $40. The stock average down calculator handles this weighting automatically so you can see the exact effect of any purchase size.
+        </p>
+
+        <h3>Break-Even Point</h3>
+        <p>
+            By lowering your average cost, averaging down reduces the price at which you break even. In the example above, the break-even drops from $50 to $45. The stock average down calculator shows this new break-even price clearly, helping you understand how much closer you are to profitability.
+        </p>
+
+        <h3>Risk Considerations</h3>
+        <p>
+            Averaging down increases your total investment in the stock and your exposure to further losses. The stock average down calculator shows the total investment amount so you can evaluate whether the increased position size is appropriate for your portfolio. The unrealized gain/loss calculation helps you understand your current position value at the new purchase price.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>What is averaging down in stocks?</h3>
+        <p>
+            Averaging down is buying more shares of a stock you already own at a lower price to reduce your average cost per share. For example, buying 100 shares at $50 and then 100 more at $40 gives you an average cost of $45. This stock average down calculator shows the exact mathematical effect of each additional purchase.
+        </p>
+
+        <h3>How do you calculate the average stock price after buying more?</h3>
+        <p>
+            Divide your total investment by the total number of shares. New Average = (Original Shares &times; Original Price + Additional Shares &times; Additional Price) / (Original Shares + Additional Shares). This stock average down calculator performs this calculation automatically and shows the cost reduction.
+        </p>
+
+        <h3>Is averaging down a good strategy?</h3>
+        <p>
+            Averaging down can be effective if the company's fundamentals remain strong and the price decline is temporary. However, it increases your exposure to a losing position. The stock average down calculator helps you understand the mathematical effect, but the investment decision should be based on your analysis of the company.
+        </p>
+
+        <h3>How many shares do I need to buy to reach a target average price?</h3>
+        <p>
+            Use the formula: Required Shares = Original Shares &times; (Original Price - Target Price) / (Target Price - Additional Price). This stock average down calculator lets you experiment with different additional share amounts and purchase prices to see how they affect your average cost.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function getVal(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? 0 : v;
+    }
+
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function recalc() {
+        var originalShares = getVal('originalShares');
+        var originalPrice = getVal('originalPrice');
+        var additionalShares = getVal('additionalShares');
+        var additionalPrice = getVal('additionalPrice');
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var outIds = ['outTotalShares', 'outTotalInvestment', 'outNewAverage', 'outOriginalCost',
+            'outCostReduction', 'outBreakEven', 'outOrigValue', 'outAddValue', 'outTotalValue', 'outUnrealized'];
+        for (var i = 0; i < outIds.length; i++) {
+            document.getElementById(outIds[i]).textContent = '--';
+        }
+
+        if (originalShares < 1 || originalPrice <= 0 || additionalShares < 1 || additionalPrice <= 0) {
+            errorDiv.textContent = 'Please enter valid positive values for all fields.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // Original investment
+        var originalInvestment = originalShares * originalPrice;
+
+        // Additional investment
+        var additionalInvestment = additionalShares * additionalPrice;
+
+        // Combined totals
+        var totalShares = originalShares + additionalShares;
+        var totalInvestment = originalInvestment + additionalInvestment;
+
+        // New average cost
+        var newAverage = totalInvestment / totalShares;
+
+        // Cost reduction
+        var costReduction = originalPrice - newAverage;
+
+        // Position values at current price (additional price = current market price)
+        var currentPrice = additionalPrice;
+        var originalValue = originalShares * currentPrice;
+        var additionalValue = additionalShares * currentPrice;
+        var totalValue = totalShares * currentPrice;
+        var unrealized = totalValue - totalInvestment;
+
+        document.getElementById('outTotalShares').textContent = totalShares.toLocaleString() + ' shares';
+        document.getElementById('outTotalInvestment').textContent = fmtCurrency(totalInvestment);
+        document.getElementById('outNewAverage').textContent = fmtCurrency(newAverage) + ' per share';
+        document.getElementById('outOriginalCost').textContent = fmtCurrency(originalPrice) + ' per share';
+
+        if (costReduction > 0) {
+            document.getElementById('outCostReduction').textContent =
+                '-' + fmtCurrency(costReduction) + ' (' + ((costReduction / originalPrice) * 100).toFixed(1) + '% lower)';
+            document.getElementById('outCostReduction').className = 'output-value profit-positive';
+        } else if (costReduction < 0) {
+            document.getElementById('outCostReduction').textContent =
+                '+' + fmtCurrency(Math.abs(costReduction)) + ' (average increased)';
+            document.getElementById('outCostReduction').className = 'output-value profit-negative';
+        } else {
+            document.getElementById('outCostReduction').textContent = 'No change';
+            document.getElementById('outCostReduction').className = 'output-value';
+        }
+
+        document.getElementById('outBreakEven').textContent = fmtCurrency(newAverage) + ' per share';
+
+        document.getElementById('outOrigValue').textContent = fmtCurrency(originalValue);
+        document.getElementById('outAddValue').textContent = fmtCurrency(additionalValue);
+        document.getElementById('outTotalValue').textContent = fmtCurrency(totalValue);
+
+        var unrealizedEl = document.getElementById('outUnrealized');
+        if (unrealized > 0) {
+            unrealizedEl.textContent = '+' + fmtCurrency(unrealized);
+            unrealizedEl.className = 'output-value profit-positive';
+        } else if (unrealized < 0) {
+            unrealizedEl.textContent = '-' + fmtCurrency(Math.abs(unrealized));
+            unrealizedEl.className = 'output-value profit-negative';
+        } else {
+            unrealizedEl.textContent = fmtCurrency(0);
+            unrealizedEl.className = 'output-value';
+        }
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

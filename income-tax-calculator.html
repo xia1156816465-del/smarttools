@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Income Tax Calculator - Simple &amp; Free Online Income Tax Calculator</title>
+    <meta name="description" content="Income Tax Calculator estimates your US federal income tax, effective tax rate, and take-home pay. Free, simple, and accurate online tax estimation tool.">
+    <meta name="keywords" content="income tax calculator, federal tax calculator, tax bracket calculator, US tax calculator, tax estimator">
+    <link rel="canonical" href="https://smarttools.run/income-tax-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Income Tax Calculator",
+        "url": "https://smarttools.run/income-tax-calculator",
+        "description": "Free online income tax calculator to estimate your US federal income tax, effective tax rate, marginal tax rate, and take-home pay based on current tax brackets.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How is US federal income tax calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "US federal income tax uses a progressive tax bracket system. Your income is divided into portions, each taxed at a different rate. Only the portion of income in each bracket is taxed at that bracket's rate. Your taxable income is your gross income minus the standard deduction and any pre-tax deductions."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between marginal and effective tax rate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your marginal tax rate is the rate applied to your last dollar of income (the highest bracket you fall into). Your effective tax rate is the average rate you pay on all your income. The effective rate is always lower than the marginal rate because of the progressive tax system."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the standard deduction?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The standard deduction is a flat amount that reduces your taxable income. For tax year 2025, the standard deduction is $15,000 for single filers, $30,000 for married filing jointly, and $22,500 for head of household. You do not need to itemize to claim the standard deduction."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does this calculator include state income tax?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "This income tax calculator estimates federal income tax only. State income tax rates vary widely by state, with some states having no income tax at all. For a complete picture of your tax liability, you should also consider your state's tax rates separately."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 44%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 56%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Income Tax Calculator
+    </div>
+
+    <h1>&#x1F4B0; Income Tax Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Your Information</td>
+        </tr>
+        <tr>
+            <td class="label-col">Filing Status</td>
+            <td class="input-col">
+                <select id="filingStatus" onchange="recalc()">
+                    <option value="single">Single</option>
+                    <option value="married">Married Filing Jointly</option>
+                    <option value="head">Head of Household</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Gross Annual Income ($)</td>
+            <td class="input-col">
+                <input type="number" id="income" value="85000" min="0" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Pre-Tax Deductions (Optional)</td>
+        </tr>
+        <tr>
+            <td class="label-col">401(k) / IRA Contributions ($)</td>
+            <td class="input-col">
+                <input type="number" id="retirement" value="5000" min="0" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Other Pre-Tax Deductions ($)</td>
+            <td class="input-col">
+                <input type="number" id="otherDeductions" value="0" min="0" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate Tax</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Standard Deduction</td>
+            <td class="output-value" id="outStdDeduction">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Taxable Income</td>
+            <td class="output-value" id="outTaxableIncome">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Federal Income Tax</td>
+            <td class="output-value" id="outTax">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Effective Tax Rate</td>
+            <td class="output-value" id="outEffectiveRate">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Marginal Tax Rate</td>
+            <td class="output-value" id="outMarginalRate">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Take-Home Pay (After Federal Tax)</td>
+            <td class="output-value" id="outTakeHome">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is an Income Tax Calculator?</h2>
+        <p>
+            An income tax calculator is a financial tool that estimates your US federal income tax liability based on your income, filing status, and deductions. It uses the current progressive tax bracket system to compute your total tax, effective tax rate, and marginal tax rate. This income tax calculator helps you understand how much of your income goes to federal taxes and plan your finances accordingly.
+        </p>
+
+        <h2>How to Calculate Federal Income Tax</h2>
+        <p>
+            US federal income tax uses a progressive tax system with multiple brackets. Your taxable income is divided into portions, and each portion is taxed at the corresponding rate. The income tax calculator applies the standard deduction and pre-tax deductions before computing tax.
+        </p>
+
+        <div class="formula-box">Taxable Income = Gross Income - Standard Deduction
+                    - Pre-Tax Deductions
+
+Tax = Sum of (Portion in Each Bracket &times; Bracket Rate)
+
+Example (Single filer, $85,000 gross, $5,000 401k):
+  Taxable Income = $85,000 - $15,000 - $5,000 = $65,000
+
+  Bracket 1: $11,925 &times; 10% = $1,192.50
+  Bracket 2: ($48,475 - $11,925) &times; 12% = $4,386.00
+  Bracket 3: ($65,000 - $48,475) &times; 22% = $3,635.50
+
+  Total Tax = $1,192.50 + $4,386.00 + $3,635.50 = $9,214.00</div>
+
+        <p>
+            The income tax calculator first determines the standard deduction based on your filing status, then subtracts pre-tax deductions such as 401(k) contributions to arrive at your taxable income. It then applies the progressive tax brackets to compute your total federal income tax.
+        </p>
+
+        <h2>Key Factors Affecting Your Income Tax</h2>
+
+        <h3>Filing Status</h3>
+        <p>
+            Your filing status determines your standard deduction and tax bracket thresholds. The income tax calculator supports three common statuses: Single, Married Filing Jointly, and Head of Household. Married couples filing jointly benefit from a larger standard deduction and wider tax brackets.
+        </p>
+
+        <h3>Taxable Income</h3>
+        <p>
+            Taxable income is the amount subject to federal income tax after subtracting the standard deduction and pre-tax deductions. The income tax calculator shows how reducing your taxable income through 401(k) contributions, IRA contributions, and other pre-tax deductions directly lowers your tax bill.
+        </p>
+
+        <h3>Marginal vs. Effective Tax Rate</h3>
+        <p>
+            Your marginal tax rate is the rate applied to your last dollar of income. Your effective tax rate is the average rate you pay on all income. The income tax calculator displays both. For example, a single filer earning $85,000 may have a 22% marginal rate but only a 12% effective rate due to the progressive bracket system.
+        </p>
+
+        <h3>Pre-Tax Deductions</h3>
+        <p>
+            Pre-tax deductions such as 401(k) contributions, traditional IRA contributions, and health savings account contributions reduce your taxable income. The income tax calculator includes these deductions so you can see how they lower your tax liability and increase your take-home pay.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How is US federal income tax calculated?</h3>
+        <p>
+            US federal income tax uses a progressive tax bracket system. Your income is divided into portions, each taxed at a different rate ranging from 10% to 37%. Only the portion of income in each bracket is taxed at that bracket's rate. The income tax calculator applies the standard deduction and pre-tax deductions before computing your tax.
+        </p>
+
+        <h3>What is the difference between marginal and effective tax rate?</h3>
+        <p>
+            Your marginal tax rate is the rate applied to the highest bracket you fall into. Your effective tax rate is the average rate you pay on all your taxable income. The effective rate is always lower than the marginal rate. The income tax calculator shows both so you can understand your true tax burden.
+        </p>
+
+        <h3>What is the standard deduction?</h3>
+        <p>
+            The standard deduction is a flat amount that reduces your taxable income without needing to itemize. For tax year 2025, the standard deduction is $15,000 for single filers, $30,000 for married filing jointly, and $22,500 for head of household. The income tax calculator applies the correct standard deduction automatically.
+        </p>
+
+        <h3>Does this calculator include state income tax?</h3>
+        <p>
+            This income tax calculator estimates federal income tax only. State income tax rates vary widely, with some states such as Texas, Florida, and Nevada having no state income tax. For a complete picture of your tax liability, you should also consider your state's tax rates separately.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    // 2025 Federal Tax Brackets
+    var taxBrackets = {
+        single: [
+            { max: 11925, rate: 0.10 },
+            { max: 48475, rate: 0.12 },
+            { max: 103350, rate: 0.22 },
+            { max: 197300, rate: 0.24 },
+            { max: 250525, rate: 0.32 },
+            { max: 626350, rate: 0.35 },
+            { max: Infinity, rate: 0.37 }
+        ],
+        married: [
+            { max: 23850, rate: 0.10 },
+            { max: 96950, rate: 0.12 },
+            { max: 206700, rate: 0.22 },
+            { max: 394600, rate: 0.24 },
+            { max: 501050, rate: 0.32 },
+            { max: 751600, rate: 0.35 },
+            { max: Infinity, rate: 0.37 }
+        ],
+        head: [
+            { max: 17000, rate: 0.10 },
+            { max: 64850, rate: 0.12 },
+            { max: 103350, rate: 0.22 },
+            { max: 197300, rate: 0.24 },
+            { max: 250500, rate: 0.32 },
+            { max: 626350, rate: 0.35 },
+            { max: Infinity, rate: 0.37 }
+        ]
+    };
+
+    // 2025 Standard Deductions
+    var standardDeductions = {
+        single: 15000,
+        married: 30000,
+        head: 22500
+    };
+
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function calcTax(taxableIncome, brackets) {
+        var tax = 0;
+        var previousMax = 0;
+        var marginalRate = 0;
+
+        for (var i = 0; i < brackets.length; i++) {
+            var bracket = brackets[i];
+            if (taxableIncome > previousMax) {
+                var incomeInBracket = Math.min(taxableIncome, bracket.max) - previousMax;
+                tax += incomeInBracket * bracket.rate;
+                marginalRate = bracket.rate;
+                previousMax = bracket.max;
+            } else {
+                break;
+            }
+        }
+
+        return { tax: tax, marginalRate: marginalRate };
+    }
+
+    function recalc() {
+        var filingStatus = document.getElementById('filingStatus').value;
+        var income = parseFloat(document.getElementById('income').value);
+        var retirement = parseFloat(document.getElementById('retirement').value);
+        var otherDeductions = parseFloat(document.getElementById('otherDeductions').value);
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var ids = ['outStdDeduction', 'outTaxableIncome', 'outTax', 'outEffectiveRate', 'outMarginalRate', 'outTakeHome'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+
+        if (isNaN(income) || income < 0 || isNaN(retirement) || retirement < 0 || isNaN(otherDeductions) || otherDeductions < 0) {
+            errorDiv.textContent = 'Please enter valid positive numbers in all fields.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        var stdDeduction = standardDeductions[filingStatus];
+        var preTaxDeductions = retirement + otherDeductions;
+        var taxableIncome = income - stdDeduction - preTaxDeductions;
+
+        if (taxableIncome < 0) {
+            taxableIncome = 0;
+        }
+
+        document.getElementById('outStdDeduction').textContent = fmtCurrency(stdDeduction);
+        document.getElementById('outTaxableIncome').textContent = fmtCurrency(taxableIncome);
+
+        if (taxableIncome === 0) {
+            document.getElementById('outTax').textContent = '$0.00';
+            document.getElementById('outEffectiveRate').textContent = '0.00%';
+            document.getElementById('outMarginalRate').textContent = '0%';
+            document.getElementById('outTakeHome').textContent = fmtCurrency(income);
+            return;
+        }
+
+        var brackets = taxBrackets[filingStatus];
+        var result = calcTax(taxableIncome, brackets);
+        var effectiveRate = (result.tax / income) * 100;
+        var takeHome = income - result.tax;
+
+        document.getElementById('outTax').textContent = fmtCurrency(result.tax);
+        document.getElementById('outEffectiveRate').textContent = effectiveRate.toFixed(2) + '%';
+        document.getElementById('outMarginalRate').textContent = (result.marginalRate * 100).toFixed(0) + '%';
+        document.getElementById('outTakeHome').textContent = fmtCurrency(takeHome);
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

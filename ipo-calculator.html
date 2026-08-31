@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPO Calculator - Simple &amp; Free Online IPO Investment Return Calculator</title>
+    <meta name="description" content="IPO Calculator estimates your potential returns from an IPO investment. Calculate shares, profit, and ROI at different stock prices. Free and simple online tool.">
+    <meta name="keywords" content="IPO calculator, IPO investment calculator, IPO return calculator, stock IPO profit, IPO shares calculator, initial public offering">
+    <link rel="canonical" href="https://smarttools.run/ipo-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "IPO Calculator",
+        "url": "https://smarttools.run/ipo-calculator",
+        "description": "Free online IPO calculator to estimate investment returns from an Initial Public Offering. Calculate shares purchased, profit, loss, and ROI at different price levels.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I calculate IPO investment returns?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Multiply the number of shares purchased at the IPO price by the current stock price to get the current value. Subtract the initial investment to find your profit or loss. Divide profit by the initial investment and multiply by 100 to get ROI percentage. This IPO calculator does all of this automatically."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is an IPO price?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The IPO price is the price per share at which a company's stock is initially offered to the public. It is set by the company and its underwriters based on demand, company valuation, and market conditions. This IPO calculator uses the IPO price as the basis for calculating your investment returns."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How many shares can I buy in an IPO?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The number of shares you can buy in an IPO depends on your investment amount divided by the IPO price per share. However, demand often exceeds supply, and retail investors may receive only a partial allocation. This IPO calculator shows the maximum shares you could buy with your investment amount."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a good IPO return?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Historically, the average first-day return for US IPOs is around 10-20%. However, returns vary widely and some IPOs decline below their offering price. This IPO calculator helps you model different scenarios so you can understand potential outcomes before investing."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 42%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 58%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .calc-table .profit-positive {
+            color: #006600;
+        }
+
+        .calc-table .profit-negative {
+            color: #cc0000;
+        }
+
+        .calc-table .scenario-label {
+            font-size: 12px;
+            color: #555555;
+            padding-left: 18px;
+            background-color: #fafafa;
+        }
+
+        .calc-table .scenario-value {
+            font-size: 12px;
+            color: #0066cc;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; IPO Calculator
+    </div>
+
+    <h1>&#x1F4C8; IPO Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">IPO Investment Details</td>
+        </tr>
+        <tr>
+            <td class="label-col">Investment Amount ($)</td>
+            <td class="input-col">
+                <input type="number" id="investment" value="5000" min="0" step="0.01" oninput="recalc()" placeholder="0.00">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">IPO Price per Share ($)</td>
+            <td class="input-col">
+                <input type="number" id="ipoPrice" value="25.00" min="0.01" step="0.01" oninput="recalc()" placeholder="0.00">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Current / Target Price per Share ($)</td>
+            <td class="input-col">
+                <input type="number" id="currentPrice" value="38.50" min="0" step="0.01" oninput="recalc()" placeholder="0.00">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate Returns</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Investment Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Shares Purchased</td>
+            <td class="output-value" id="outShares">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Investment Cost</td>
+            <td class="output-value" id="outInvestment">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Current Value</td>
+            <td class="output-value" id="outCurrentValue">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Profit / Loss</td>
+            <td class="output-value" id="outProfit">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Return on Investment (ROI)</td>
+            <td class="output-value" id="outROI">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Price Change per Share</td>
+            <td class="output-value" id="outPriceChange">--</td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">What-If Scenarios (at Different Stock Prices)</td>
+        </tr>
+        <tr>
+            <td class="scenario-label">At IPO Price ($<span id="scnIpoPrice">--</span>)</td>
+            <td class="scenario-value" id="scnAtIpo">--</td>
+        </tr>
+        <tr>
+            <td class="scenario-label">At +25% ($<span id="scnPlus25">--</span>)</td>
+            <td class="scenario-value" id="scnPlus25Val">--</td>
+        </tr>
+        <tr>
+            <td class="scenario-label">At +50% ($<span id="scnPlus50">--</span>)</td>
+            <td class="scenario-value" id="scnPlus50Val">--</td>
+        </tr>
+        <tr>
+            <td class="scenario-label">At +100% ($<span id="scnDouble">--</span>)</td>
+            <td class="scenario-value" id="scnDoubleVal">--</td>
+        </tr>
+        <tr>
+            <td class="scenario-label">At -25% ($<span id="scnMinus25">--</span>)</td>
+            <td class="scenario-value" id="scnMinus25Val">--</td>
+        </tr>
+        <tr>
+            <td class="scenario-label">At -50% ($<span id="scnMinus50">--</span>)</td>
+            <td class="scenario-value" id="scnMinus50Val">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is an IPO Calculator?</h2>
+        <p>
+            An IPO calculator is an investment tool that helps you estimate potential returns from participating in an Initial Public Offering. It calculates how many shares you can buy at the IPO price, what your investment would be worth at different stock prices, and your potential profit or loss. This IPO calculator includes what-if scenarios to help you model different outcomes before making an investment decision.
+        </p>
+
+        <h2>How the IPO Calculator Works</h2>
+        <p>
+            The IPO calculator uses your investment amount and the IPO price to determine how many shares you can purchase. It then calculates the current value and profit based on the current or target stock price. The what-if scenarios show potential outcomes at various price levels above and below the IPO price.
+        </p>
+
+        <div class="formula-box">Shares Purchased =
+  Floor(Investment Amount / IPO Price per Share)
+
+Total Investment Cost =
+  Shares Purchased &times; IPO Price per Share
+
+Current Value =
+  Shares Purchased &times; Current Price per Share
+
+Profit / Loss =
+  Current Value - Total Investment Cost
+
+ROI (%) =
+  (Profit / Total Investment Cost) &times; 100</div>
+
+        <p>
+            The IPO calculator first divides your investment amount by the IPO price to determine the number of whole shares you can purchase. It then multiplies the shares by the current stock price to find the current value. The profit or loss is the difference between the current value and your initial investment. The ROI percentage shows your return relative to the amount invested.
+        </p>
+
+        <h2>Key Concepts in IPO Investing</h2>
+
+        <h3>IPO Price</h3>
+        <p>
+            The IPO price is the price per share at which a company offers its stock to the public for the first time. It is determined by the company and its underwriters based on investor demand, company financials, and comparable company valuations. The IPO calculator uses this price as the cost basis for all calculations.
+        </p>
+
+        <h3>First-Day Pop</h3>
+        <p>
+            Many IPOs experience a "first-day pop" where the stock price rises significantly above the IPO price on the first day of trading. Historically, the average first-day return for US IPOs is approximately 10-20%. The IPO calculator's what-if scenarios help you visualize potential gains from this phenomenon.
+        </p>
+
+        <h3>Allocation Risk</h3>
+        <p>
+            Retail investors often receive only a partial allocation of the shares they request in a popular IPO. The IPO calculator shows the maximum shares you could buy with your investment amount, but your actual allocation may be smaller. This is an important consideration when planning IPO investments.
+        </p>
+
+        <h3>Downside Risk</h3>
+        <p>
+            Not all IPOs rise in value. Some stocks fall below their IPO price, resulting in losses for investors. The IPO calculator includes downside scenarios showing what happens if the stock drops 25% or 50% below the offering price, helping you understand the full range of potential outcomes.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How do I calculate IPO investment returns?</h3>
+        <p>
+            Multiply the number of shares purchased at the IPO price by the current stock price to get the current value. Subtract the initial investment to find your profit or loss. Divide the profit by the initial investment and multiply by 100 to get the ROI percentage. This IPO calculator performs all of these calculations automatically.
+        </p>
+
+        <h3>What is an IPO price?</h3>
+        <p>
+            The IPO price is the price per share at which a company's stock is initially offered to the public. It is set by the company and its underwriters based on demand, company valuation, and market conditions. The IPO calculator uses the IPO price as the basis for all investment return calculations.
+        </p>
+
+        <h3>How many shares can I buy in an IPO?</h3>
+        <p>
+            The maximum number of shares you can buy equals your investment amount divided by the IPO price per share. However, demand often exceeds supply, and retail investors may receive only a partial allocation of their requested shares. This IPO calculator shows the maximum possible shares for your investment amount.
+        </p>
+
+        <h3>What is a good IPO return?</h3>
+        <p>
+            The average first-day return for US IPOs historically ranges from 10% to 20%. However, returns vary widely, and some IPOs decline below their offering price. This IPO calculator includes what-if scenarios at different price levels so you can evaluate potential outcomes before investing.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function getVal(id) {
+        var v = parseFloat(document.getElementById(id).value);
+        return isNaN(v) ? 0 : v;
+    }
+
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function fmtCurrencyWhole(amount) {
+        return '$' + amount.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function recalc() {
+        var investment = getVal('investment');
+        var ipoPrice = getVal('ipoPrice');
+        var currentPrice = getVal('currentPrice');
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var mainIds = ['outShares', 'outInvestment', 'outCurrentValue', 'outProfit', 'outROI', 'outPriceChange'];
+        var scnIds = ['scnIpoPrice', 'scnPlus25', 'scnPlus50', 'scnDouble', 'scnMinus25', 'scnMinus50',
+            'scnAtIpo', 'scnPlus25Val', 'scnPlus50Val', 'scnDoubleVal', 'scnMinus25Val', 'scnMinus50Val'];
+        for (var i = 0; i < mainIds.length; i++) {
+            document.getElementById(mainIds[i]).textContent = '--';
+        }
+        for (var j = 0; j < scnIds.length; j++) {
+            document.getElementById(scnIds[j]).textContent = '--';
+        }
+
+        if (investment <= 0 || ipoPrice <= 0) {
+            errorDiv.textContent = 'Please enter a valid investment amount and IPO price.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // Calculate shares (whole shares only)
+        var shares = Math.floor(investment / ipoPrice);
+        var totalInvestment = shares * ipoPrice;
+        var unusedCash = investment - totalInvestment;
+
+        document.getElementById('outShares').textContent = shares.toLocaleString() + ' shares';
+        if (unusedCash >= 0.01) {
+            document.getElementById('outShares').textContent += ' (' + fmtCurrency(unusedCash) + ' unused)';
+        }
+
+        document.getElementById('outInvestment').textContent = fmtCurrency(totalInvestment);
+
+        if (shares === 0) {
+            document.getElementById('outCurrentValue').textContent = fmtCurrency(0);
+            document.getElementById('outProfit').textContent = fmtCurrency(0);
+            document.getElementById('outROI').textContent = '0.00%';
+            document.getElementById('outPriceChange').textContent = '--';
+
+            // Reset scenarios
+            document.getElementById('scnIpoPrice').textContent = fmtCurrency(ipoPrice);
+            document.getElementById('scnAtIpo').textContent = '0 shares - cannot calculate';
+            var scnLabels = ['scnPlus25', 'scnPlus50', 'scnDouble', 'scnMinus25', 'scnMinus50'];
+            var scnValues = ['scnPlus25Val', 'scnPlus50Val', 'scnDoubleVal', 'scnMinus25Val', 'scnMinus50Val'];
+            for (var k = 0; k < scnLabels.length; k++) {
+                document.getElementById(scnLabels[k]).textContent = '--';
+                document.getElementById(scnValues[k]).textContent = '--';
+            }
+            return;
+        }
+
+        // Current value and profit
+        var currentValue = shares * currentPrice;
+        var profit = currentValue - totalInvestment;
+        var roi = (profit / totalInvestment) * 100;
+        var priceChange = currentPrice - ipoPrice;
+        var priceChangePct = ((currentPrice / ipoPrice) - 1) * 100;
+
+        document.getElementById('outCurrentValue').textContent = fmtCurrency(currentValue);
+        document.getElementById('outPriceChange').textContent =
+            fmtCurrency(priceChange) + ' (' + (priceChangePct >= 0 ? '+' : '') + priceChangePct.toFixed(2) + '%)';
+
+        // Profit/Loss with color
+        var profitEl = document.getElementById('outProfit');
+        if (profit > 0) {
+            profitEl.textContent = '+' + fmtCurrency(profit);
+            profitEl.className = 'output-value profit-positive';
+        } else if (profit < 0) {
+            profitEl.textContent = '-' + fmtCurrency(Math.abs(profit));
+            profitEl.className = 'output-value profit-negative';
+        } else {
+            profitEl.textContent = fmtCurrency(0);
+            profitEl.className = 'output-value';
+        }
+
+        // ROI with color
+        var roiEl = document.getElementById('outROI');
+        if (roi > 0) {
+            roiEl.textContent = '+' + roi.toFixed(2) + '%';
+            roiEl.className = 'output-value profit-positive';
+        } else if (roi < 0) {
+            roiEl.textContent = roi.toFixed(2) + '%';
+            roiEl.className = 'output-value profit-negative';
+        } else {
+            roiEl.textContent = '0.00%';
+            roiEl.className = 'output-value';
+        }
+
+        // What-if scenarios
+        document.getElementById('scnIpoPrice').textContent = fmtCurrency(ipoPrice);
+
+        var scenarios = [
+            { price: ipoPrice, labelId: 'scnAtIpo', label: 'At IPO Price' },
+            { price: ipoPrice * 1.25, labelId: 'scnPlus25Val', priceLabelId: 'scnPlus25', priceLabel: 'At +25%' },
+            { price: ipoPrice * 1.50, labelId: 'scnPlus50Val', priceLabelId: 'scnPlus50', priceLabel: 'At +50%' },
+            { price: ipoPrice * 2.00, labelId: 'scnDoubleVal', priceLabelId: 'scnDouble', priceLabel: 'At +100%' },
+            { price: ipoPrice * 0.75, labelId: 'scnMinus25Val', priceLabelId: 'scnMinus25', priceLabel: 'At -25%' },
+            { price: ipoPrice * 0.50, labelId: 'scnMinus50Val', priceLabelId: 'scnMinus50', priceLabel: 'At -50%' }
+        ];
+
+        for (var m = 0; m < scenarios.length; m++) {
+            var scn = scenarios[m];
+            var scnPrice = scn.price;
+            var scnValue = shares * scnPrice;
+            var scnProfit = scnValue - totalInvestment;
+            var scnROI = (scnProfit / totalInvestment) * 100;
+
+            if (scn.priceLabelId) {
+                document.getElementById(scn.priceLabelId).textContent = fmtCurrency(scnPrice);
+            }
+
+            var sign = scnROI >= 0 ? '+' : '';
+            document.getElementById(scn.labelId).textContent =
+                fmtCurrency(scnValue) + ' (' + sign + scnROI.toFixed(1) + '%)';
+        }
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

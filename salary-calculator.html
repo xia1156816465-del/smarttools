@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Calculator - Simple &amp; Free Online Salary Calculator</title>
+    <meta name="description" content="Salary Calculator converts hourly wage to annual salary and vice versa. Calculate weekly, bi-weekly, monthly pay and take-home after taxes. Free and simple.">
+    <meta name="keywords" content="salary calculator, hourly to salary, wage calculator, paycheck calculator, hourly wage calculator, annual salary calculator">
+    <link rel="canonical" href="https://smarttools.run/salary-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Salary Calculator",
+        "url": "https://smarttools.run/salary-calculator",
+        "description": "Free online salary calculator to convert between hourly, weekly, bi-weekly, monthly, and annual pay. Estimate take-home pay after taxes.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do I convert hourly wage to annual salary?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Multiply your hourly rate by the number of hours you work per week, then multiply by the number of weeks you work per year. For example, $25 per hour at 40 hours per week for 52 weeks equals $25 &times; 40 &times; 52 = $52,000 per year. This salary calculator performs this conversion instantly."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between bi-weekly and semi-monthly pay?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Bi-weekly pay means you are paid every two weeks, resulting in 26 paychecks per year. Semi-monthly pay means you are paid twice a month, typically on the 1st and 15th, resulting in 24 paychecks per year. Bi-weekly paychecks are slightly smaller but you receive two extra paychecks per year."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How many hours are in a standard work year?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A standard full-time work year is 40 hours per week for 52 weeks, totaling 2,080 hours. However, this does not account for vacation, holidays, or sick leave. The salary calculator lets you adjust hours per week and weeks per year to match your actual work schedule."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How is take-home pay calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Take-home pay is your gross pay minus all deductions including federal income tax, state tax, Social Security (6.2%), and Medicare (1.45%). The salary calculator uses an estimated tax withholding percentage to approximate your net pay after deductions."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 44%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 56%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Salary Calculator
+    </div>
+
+    <h1>&#x1F4B5; Salary Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Pay Rate</td>
+        </tr>
+        <tr>
+            <td class="label-col">Input Type</td>
+            <td class="input-col">
+                <select id="inputType" onchange="recalc()">
+                    <option value="hourly">Hourly Wage</option>
+                    <option value="annual">Annual Salary</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col" id="lblRate">Hourly Rate ($)</td>
+            <td class="input-col">
+                <input type="number" id="rate" value="25.00" min="0.01" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Work Schedule</td>
+        </tr>
+        <tr>
+            <td class="label-col">Hours per Week</td>
+            <td class="input-col">
+                <input type="number" id="hoursPerWeek" value="40" min="1" max="168" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Weeks per Year</td>
+            <td class="input-col">
+                <input type="number" id="weeksPerYear" value="52" min="1" max="52" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Tax Withholding (Optional)</td>
+        </tr>
+        <tr>
+            <td class="label-col">Estimated Tax Withholding (%)</td>
+            <td class="input-col">
+                <input type="number" id="taxRate" value="20" min="0" max="50" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Gross Pay Breakdown</td>
+        </tr>
+        <tr>
+            <td class="output-label">Hourly Rate</td>
+            <td class="output-value" id="outHourly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Daily Pay (8 hours)</td>
+            <td class="output-value" id="outDaily">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Weekly Pay</td>
+            <td class="output-value" id="outWeekly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Bi-Weekly Pay (26 pay periods)</td>
+            <td class="output-value" id="outBiweekly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Semi-Monthly Pay (24 pay periods)</td>
+            <td class="output-value" id="outSemimonthly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Monthly Pay</td>
+            <td class="output-value" id="outMonthly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Annual Salary</td>
+            <td class="output-value" id="outAnnual">--</td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Take-Home Pay (After Estimated Tax)</td>
+        </tr>
+        <tr>
+            <td class="output-label">Weekly Take-Home</td>
+            <td class="output-value" id="outWeeklyNet">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Monthly Take-Home</td>
+            <td class="output-value" id="outMonthlyNet">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Annual Take-Home</td>
+            <td class="output-value" id="outAnnualNet">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Salary Calculator?</h2>
+        <p>
+            A salary calculator is a financial tool that converts between different pay periods, including hourly, daily, weekly, bi-weekly, semi-monthly, monthly, and annual pay. It helps employees and job seekers understand their compensation across different time frames. This salary calculator also estimates take-home pay after tax withholding, giving you a clear picture of your actual net income.
+        </p>
+
+        <h2>How to Convert Between Salary Periods</h2>
+        <p>
+            The salary calculator uses standard conversion formulas based on your work schedule. All conversions are derived from either the hourly rate or the annual salary, depending on which input type you select.
+        </p>
+
+        <div class="formula-box">Hourly to Annual:
+  Annual = Hourly Rate &times; Hours/Week &times; Weeks/Year
+
+Annual to Hourly:
+  Hourly = Annual Salary / (Hours/Week &times; Weeks/Year)
+
+Weekly Pay:
+  Weekly = Hourly Rate &times; Hours/Week
+
+Bi-Weekly Pay:
+  Bi-Weekly = Annual Salary / 26
+
+Semi-Monthly Pay:
+  Semi-Monthly = Annual Salary / 24
+
+Monthly Pay:
+  Monthly = Annual Salary / 12</div>
+
+        <p>
+            The salary calculator automatically applies these formulas to compute all pay period amounts. For take-home pay, the calculator subtracts the estimated tax withholding percentage from the gross amounts to show your approximate net income.
+        </p>
+
+        <h2>Key Factors in Salary Calculations</h2>
+
+        <h3>Hours per Week</h3>
+        <p>
+            The number of hours worked per week is the foundation of hourly-to-salary conversion. A standard full-time schedule is 40 hours per week. The salary calculator allows you to adjust this to match part-time schedules, overtime, or any other work arrangement.
+        </p>
+
+        <h3>Weeks per Year</h3>
+        <p>
+            The number of weeks worked per year affects the annual salary calculation. A full year is 52 weeks, but if you take unpaid vacation or have gaps in employment, you may work fewer weeks. The salary calculator lets you set this to match your actual work schedule.
+        </p>
+
+        <h3>Pay Frequency</h3>
+        <p>
+            Different employers use different pay frequencies. Bi-weekly pay (26 paychecks per year) is common for hourly workers, while semi-monthly pay (24 paychecks per year) is more common for salaried employees. The salary calculator shows all common pay periods so you can compare.
+        </p>
+
+        <h3>Tax Withholding</h3>
+        <p>
+            Tax withholding reduces your take-home pay. The salary calculator includes an estimated tax rate that covers federal income tax, Social Security (6.2%), Medicare (1.45%), and state taxes. A typical combined withholding rate is 20% to 30% depending on your income level and state.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How do I convert hourly wage to annual salary?</h3>
+        <p>
+            Multiply your hourly rate by hours worked per week, then multiply by weeks worked per year. For example, $25 per hour at 40 hours per week for 52 weeks equals $25 &times; 40 &times; 52 = $52,000 per year. This salary calculator performs this conversion instantly.
+        </p>
+
+        <h3>What is the difference between bi-weekly and semi-monthly pay?</h3>
+        <p>
+            Bi-weekly pay means you are paid every two weeks, resulting in 26 paychecks per year. Semi-monthly pay means you are paid twice a month, typically on the 1st and 15th, resulting in 24 paychecks per year. Bi-weekly paychecks are slightly smaller, but you receive two extra paychecks per year compared to semi-monthly.
+        </p>
+
+        <h3>How many hours are in a standard work year?</h3>
+        <p>
+            A standard full-time work year is 40 hours per week for 52 weeks, totaling 2,080 hours. This does not account for vacation, holidays, or sick leave. The salary calculator allows you to adjust both hours per week and weeks per year to match your specific work schedule.
+        </p>
+
+        <h3>How is take-home pay calculated?</h3>
+        <p>
+            Take-home pay is your gross pay minus all deductions including federal income tax, state tax, Social Security (6.2%), and Medicare (1.45%). The salary calculator uses an estimated tax withholding percentage to calculate your approximate net pay. Enter a rate between 20% and 30% for a typical estimate.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function recalc() {
+        var inputType = document.getElementById('inputType').value;
+        var rate = parseFloat(document.getElementById('rate').value);
+        var hoursPerWeek = parseInt(document.getElementById('hoursPerWeek').value);
+        var weeksPerYear = parseInt(document.getElementById('weeksPerYear').value);
+        var taxRate = parseFloat(document.getElementById('taxRate').value);
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var ids = ['outHourly', 'outDaily', 'outWeekly', 'outBiweekly', 'outSemimonthly',
+                   'outMonthly', 'outAnnual', 'outWeeklyNet', 'outMonthlyNet', 'outAnnualNet'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+
+        if (isNaN(rate) || rate <= 0 || isNaN(hoursPerWeek) || hoursPerWeek <= 0 ||
+            isNaN(weeksPerYear) || weeksPerYear <= 0 || isNaN(taxRate) || taxRate < 0 || taxRate > 50) {
+            errorDiv.textContent = 'Please enter valid positive numbers in all fields.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        // Update label
+        if (inputType === 'hourly') {
+            document.getElementById('lblRate').textContent = 'Hourly Rate ($)';
+        } else {
+            document.getElementById('lblRate').textContent = 'Annual Salary ($)';
+        }
+
+        var hourlyRate, annualSalary;
+
+        if (inputType === 'hourly') {
+            hourlyRate = rate;
+            annualSalary = hourlyRate * hoursPerWeek * weeksPerYear;
+        } else {
+            annualSalary = rate;
+            hourlyRate = annualSalary / (hoursPerWeek * weeksPerYear);
+        }
+
+        var dailyPay = hourlyRate * 8;
+        var weeklyPay = hourlyRate * hoursPerWeek;
+        var biweeklyPay = annualSalary / 26;
+        var semimonthlyPay = annualSalary / 24;
+        var monthlyPay = annualSalary / 12;
+
+        var taxMultiplier = 1 - taxRate / 100;
+        var weeklyNet = weeklyPay * taxMultiplier;
+        var monthlyNet = monthlyPay * taxMultiplier;
+        var annualNet = annualSalary * taxMultiplier;
+
+        document.getElementById('outHourly').textContent = fmtCurrency(hourlyRate);
+        document.getElementById('outDaily').textContent = fmtCurrency(dailyPay);
+        document.getElementById('outWeekly').textContent = fmtCurrency(weeklyPay);
+        document.getElementById('outBiweekly').textContent = fmtCurrency(biweeklyPay);
+        document.getElementById('outSemimonthly').textContent = fmtCurrency(semimonthlyPay);
+        document.getElementById('outMonthly').textContent = fmtCurrency(monthlyPay);
+        document.getElementById('outAnnual').textContent = fmtCurrency(annualSalary);
+
+        document.getElementById('outWeeklyNet').textContent = fmtCurrency(weeklyNet);
+        document.getElementById('outMonthlyNet').textContent = fmtCurrency(monthlyNet);
+        document.getElementById('outAnnualNet').textContent = fmtCurrency(annualNet);
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

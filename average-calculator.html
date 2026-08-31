@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Average Calculator - Simple &amp; Free Online Average Calculator</title>
+    <meta name="description" content="Average Calculator computes the mean, median, sum, minimum, and maximum of a set of numbers. Free, simple, and accurate online statistics tool.">
+    <meta name="keywords" content="average calculator, mean calculator, calculate average, arithmetic mean calculator, median calculator, statistics calculator">
+    <link rel="canonical" href="https://smarttools.run/average-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Average Calculator",
+        "url": "https://smarttools.run/average-calculator",
+        "description": "Free online average calculator to compute the mean, median, sum, count, minimum, and maximum of any set of numbers. Simple and fast statistical tool.",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How do you calculate the average of a set of numbers?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The average (arithmetic mean) is calculated by adding all numbers together and dividing by the count of numbers. For example, the average of 10, 20, and 30 is (10+20+30)/3 = 20. This average calculator performs this calculation instantly for any set of numbers."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between mean and median?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The mean is the arithmetic average of all numbers. The median is the middle value when numbers are sorted in order. The median is less affected by extreme outliers. For example, in the set 1, 2, 100, the mean is 34.3 but the median is 2. This average calculator shows both values."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What types of numbers can I enter in the average calculator?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "You can enter whole numbers, decimals, and negative numbers separated by commas, spaces, or line breaks. The average calculator automatically parses the input and ignores any non-numeric characters."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "When should I use the median instead of the average?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Use the median when your data contains extreme outliers that skew the average. For example, when calculating typical household income or home prices, the median is often preferred because a few very high values can distort the mean. This average calculator provides both so you can compare."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 30%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 70%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Average Calculator
+    </div>
+
+    <h1>&#x1F4CA; Average Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Enter Your Numbers</td>
+        </tr>
+        <tr>
+            <td class="label-col">Numbers</td>
+            <td class="input-col">
+                <textarea id="numberInput" rows="6" oninput="recalc()" placeholder="Enter numbers separated by commas, spaces, or line breaks.&#10;Example: 10, 25, 30, 45, 50"></textarea>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate Average</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Count (Number of Values)</td>
+            <td class="output-value" id="outCount">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Sum</td>
+            <td class="output-value" id="outSum">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Average (Mean)</td>
+            <td class="output-value" id="outMean">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Median</td>
+            <td class="output-value" id="outMedian">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Minimum</td>
+            <td class="output-value" id="outMin">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Maximum</td>
+            <td class="output-value" id="outMax">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is an Average Calculator?</h2>
+        <p>
+            An average calculator is a mathematical tool that computes the arithmetic mean and other statistical measures from a set of numbers. It quickly calculates the sum, count, average, median, minimum, and maximum values. This average calculator is useful for students, teachers, researchers, and anyone who needs to find the central tendency of a data set. Simply enter your numbers separated by commas, spaces, or line breaks, and the average calculator instantly computes all the results.
+        </p>
+
+        <h2>How to Calculate the Average</h2>
+        <p>
+            The average (arithmetic mean) is the most common measure of central tendency. It is calculated by summing all values and dividing by the total count. The average calculator also computes the median, which is the middle value when numbers are sorted.
+        </p>
+
+        <div class="formula-box">Arithmetic Mean (Average):
+  Mean = (x&#8321; + x&#8322; + ... + x&#8345;) / n
+
+  Where n is the number of values.
+
+Median:
+  If n is odd:  Median = middle value of sorted list
+  If n is even: Median = average of the two middle values</div>
+
+        <p>
+            The average calculator first parses the input text to extract all valid numbers. It then sorts the numbers to compute the median, identifies the minimum and maximum, and calculates the sum and mean. All calculations are performed instantly as you type or edit the input.
+        </p>
+
+        <h2>Key Statistical Measures Computed</h2>
+
+        <h3>Arithmetic Mean (Average)</h3>
+        <p>
+            The arithmetic mean is the sum of all values divided by the count. It is the most widely used measure of central tendency. The average calculator computes the mean to give you a quick sense of the typical value in your data set.
+        </p>
+
+        <h3>Median</h3>
+        <p>
+            The median is the middle value when numbers are arranged in ascending order. If there is an even number of values, the median is the average of the two middle numbers. The median is less affected by extreme outliers than the mean, making it useful for skewed data sets. The average calculator shows both the mean and median so you can compare them.
+        </p>
+
+        <h3>Minimum and Maximum</h3>
+        <p>
+            The minimum is the smallest value in the data set, and the maximum is the largest. These values show the range of your data. The average calculator displays both extremes alongside the sum and count to give you a complete picture of your data.
+        </p>
+
+        <h3>Sum and Count</h3>
+        <p>
+            The sum is the total of all values added together, and the count is the number of values entered. The average calculator provides these fundamental statistics so you can verify the mean calculation and understand the size of your data set.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How do you calculate the average of a set of numbers?</h3>
+        <p>
+            The average (arithmetic mean) is calculated by adding all numbers together and dividing by the count of numbers. For example, the average of 10, 20, and 30 is (10+20+30)/3 = 20. This average calculator performs this calculation instantly for any set of numbers you enter.
+        </p>
+
+        <h3>What is the difference between mean and median?</h3>
+        <p>
+            The mean is the arithmetic average of all numbers. The median is the middle value when numbers are sorted in order. The median is less affected by extreme outliers. For example, in the set 1, 2, 100, the mean is 34.3 but the median is 2. This average calculator shows both values so you can choose the appropriate measure.
+        </p>
+
+        <h3>What types of numbers can I enter in the average calculator?</h3>
+        <p>
+            You can enter whole numbers, decimals, and negative numbers. Separate them with commas, spaces, or line breaks. The average calculator automatically parses the input and ignores any non-numeric characters, making it easy to paste data from spreadsheets or other sources.
+        </p>
+
+        <h3>When should I use the median instead of the average?</h3>
+        <p>
+            Use the median when your data contains extreme outliers that skew the average. For example, when calculating typical household income or home prices, the median is often preferred because a few very high values can distort the mean. The average calculator provides both so you can compare and decide which measure best represents your data.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function fmtNumber(val) {
+        if (Number.isInteger(val)) {
+            return val.toLocaleString('en-US');
+        }
+        return val.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 6 });
+    }
+
+    function parseNumbers(input) {
+        var cleaned = input.replace(/[^\d.\-,\s\n]/g, ' ');
+        var parts = cleaned.split(/[,\s\n]+/);
+        var numbers = [];
+        for (var i = 0; i < parts.length; i++) {
+            var part = parts[i].trim();
+            if (part === '' || part === '-' || part === '.') continue;
+            var num = parseFloat(part);
+            if (!isNaN(num)) {
+                numbers.push(num);
+            }
+        }
+        return numbers;
+    }
+
+    function recalc() {
+        var input = document.getElementById('numberInput').value;
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var ids = ['outCount', 'outSum', 'outMean', 'outMedian', 'outMin', 'outMax'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+
+        var numbers = parseNumbers(input);
+
+        if (numbers.length === 0) {
+            if (input.trim() !== '') {
+                errorDiv.textContent = 'No valid numbers found. Enter numbers separated by commas, spaces, or line breaks.';
+                errorDiv.style.display = 'block';
+            }
+            return;
+        }
+
+        var count = numbers.length;
+        var sum = 0;
+        for (var i = 0; i < count; i++) {
+            sum += numbers[i];
+        }
+        var mean = sum / count;
+
+        // Sort for median, min, max
+        var sorted = numbers.slice().sort(function(a, b) { return a - b; });
+        var median;
+        var mid = Math.floor(count / 2);
+        if (count % 2 === 0) {
+            median = (sorted[mid - 1] + sorted[mid]) / 2;
+        } else {
+            median = sorted[mid];
+        }
+        var min = sorted[0];
+        var max = sorted[count - 1];
+
+        document.getElementById('outCount').textContent = fmtNumber(count);
+        document.getElementById('outSum').textContent = fmtNumber(sum);
+        document.getElementById('outMean').textContent = fmtNumber(mean);
+        document.getElementById('outMedian').textContent = fmtNumber(median);
+        document.getElementById('outMin').textContent = fmtNumber(min);
+        document.getElementById('outMax').textContent = fmtNumber(max);
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

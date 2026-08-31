@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Tax Calculator - Simple & Free Online Calculator</title>
+    <meta name="description" content="Property Tax Calculator — estimate annual property taxes based on home value, assessment ratio, and mill rate. Free online tool for homeowners and real estate investors.">
+    <meta name="keywords" content="property tax calculator, real estate tax calculator, home tax calculator, property tax estimator, mill rate calculator">
+    <link rel="canonical" href="https://smarttools.run/property-tax-calculator">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Property Tax Calculator",
+        "url": "https://smarttools.run/property-tax-calculator",
+        "description": "Free online property tax calculator to estimate annual property taxes based on home value, assessment ratio, and local mill rate.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How are property taxes calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Property taxes are calculated by multiplying the assessed value of a property by the local mill rate. The assessed value is typically the market value multiplied by the assessment ratio. The formula is: Annual Tax = (Market Value x Assessment Ratio) x (Mill Rate / 1,000)."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is a mill rate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "A mill rate is the amount of tax payable per $1,000 of assessed property value. One mill equals $1 of tax per $1,000 of assessed value. For example, a 15 mill rate means $15 in tax for every $1,000 of assessed value."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the average property tax rate in the US?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The average effective property tax rate in the United States is approximately 1.1% of home value. Rates vary significantly by state, from about 0.3% in Hawaii and Alabama to over 2% in New Jersey and Illinois. A property tax calculator helps estimate your specific tax based on local rates."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between market value and assessed value?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Market value is the estimated price a property would sell for on the open market. Assessed value is the value used by the tax assessor to calculate property taxes, typically a percentage of market value. Assessment ratios vary by jurisdiction, commonly ranging from 50% to 100%."
+                }
+            }
+        ]
+    }
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 15px;
+        }
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .breadcrumb {
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 15px;
+        }
+        .breadcrumb a {
+            color: #0066cc;
+        }
+        h1 {
+            font-size: 24px;
+            color: #333333;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        h2 {
+            font-size: 18px;
+            color: #333333;
+            margin: 25px 0 12px 0;
+            font-weight: bold;
+        }
+        h3 {
+            font-size: 15px;
+            color: #333333;
+            margin: 18px 0 8px 0;
+            font-weight: bold;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+        .calculator-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #cccccc;
+            margin-bottom: 25px;
+        }
+        .calculator-table td {
+            border: 1px solid #dcdcdc;
+            padding: 8px 10px;
+            vertical-align: middle;
+        }
+        .calculator-table .label-cell {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            width: 220px;
+            white-space: nowrap;
+        }
+        .calculator-table .input-cell {
+            background-color: #ffffff;
+        }
+        .calculator-table .output-cell {
+            background-color: #fafafa;
+        }
+        .calculator-table input[type="text"],
+        .calculator-table input[type="number"] {
+            width: 180px;
+            padding: 4px 6px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+        }
+        .calculator-table select {
+            width: 180px;
+            padding: 4px 6px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+        .calculator-table input[type="text"]:focus,
+        .calculator-table input[type="number"]:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 25px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+        }
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+        .btn-reset {
+            background-color: #f0f0f0;
+            color: #333333;
+            border: 1px solid #cccccc;
+            padding: 8px 25px;
+            font-size: 14px;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            margin-left: 8px;
+        }
+        .btn-reset:hover {
+            background-color: #e0e0e0;
+        }
+        .result-bold {
+            font-weight: bold;
+            font-size: 15px;
+        }
+        .result-highlight {
+            font-weight: bold;
+            font-size: 16px;
+            color: #0066cc;
+        }
+        .content-box {
+            border: 1px solid #dcdcdc;
+            padding: 20px 25px;
+            margin-top: 25px;
+            background-color: #fafafa;
+        }
+        .formula-box {
+            background-color: #f0f0f0;
+            border: 1px solid #cccccc;
+            padding: 12px 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            overflow-x: auto;
+        }
+        ul, ol {
+            margin: 8px 0 10px 25px;
+        }
+        li {
+            margin-bottom: 5px;
+        }
+        .note {
+            font-size: 12px;
+            color: #888888;
+            font-style: italic;
+        }
+        .divider {
+            border: none;
+            border-top: 1px solid #dcdcdc;
+            margin: 20px 0;
+        }
+        .footer-note {
+            font-size: 12px;
+            color: #999999;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid #dcdcdc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="breadcrumb">
+        <a href="/">Home</a> &gt; Property Tax Calculator
+    </div>
+
+    <h1>&#x1F3E0; Property Tax Calculator</h1>
+
+    <table class="calculator-table">
+        <tr>
+            <td class="label-cell">Home Value / Market Price ($)</td>
+            <td class="input-cell">
+                <input type="text" id="marketValue" value="350000" oninput="calculate()" placeholder="e.g. 350000">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Assessment Ratio (%)</td>
+            <td class="input-cell">
+                <input type="text" id="assessmentRatio" value="80" oninput="calculate()" placeholder="e.g. 80">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Mill Rate (mills)</td>
+            <td class="input-cell">
+                <input type="text" id="millRate" value="15" oninput="calculate()" placeholder="e.g. 15">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Homestead Exemption ($)</td>
+            <td class="input-cell">
+                <input type="text" id="exemption" value="0" oninput="calculate()" placeholder="e.g. 25000">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell" style="text-align:center; padding: 12px;" colspan="2">
+                <button class="btn-calculate" onclick="calculate()">Calculate</button>
+                <button class="btn-reset" onclick="resetForm()">Reset</button>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Assessed Value</td>
+            <td class="output-cell">
+                <span class="result-bold" id="resultAssessed">$280,000.00</span>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Taxable Value (After Exemption)</td>
+            <td class="output-cell">
+                <span class="result-bold" id="resultTaxable">$280,000.00</span>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Annual Property Tax</td>
+            <td class="output-cell">
+                <span class="result-highlight" id="resultAnnual">$4,200.00</span>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Monthly Property Tax</td>
+            <td class="output-cell">
+                <span class="result-bold" id="resultMonthly">$350.00</span>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-cell">Effective Tax Rate</td>
+            <td class="output-cell">
+                <span class="result-bold" id="resultEffectiveRate">1.20%</span>
+            </td>
+        </tr>
+    </table>
+
+    <div class="content-box">
+        <h2>What is a Property Tax Calculator?</h2>
+        <p>
+            A <strong>property tax calculator</strong> is an essential financial tool for homeowners, home buyers, and real estate investors to estimate annual property tax obligations. Property taxes are levied by local governments — counties, cities, school districts, and special taxing districts — to fund public services such as schools, roads, police, and fire departments. This <strong>property tax calculator</strong> takes your home's market value, the local assessment ratio, and the mill rate to compute your assessed value, annual property tax, monthly tax burden, and effective tax rate. Understanding your property tax liability is critical for budgeting, mortgage planning, and comparing the true cost of owning homes in different locations.
+        </p>
+        <p>
+            Whether you are evaluating a home purchase, appealing a tax assessment, or simply planning your annual housing budget, this <strong>property tax calculator</strong> provides accurate, immediate results. The tool also accounts for homestead exemptions and other property tax relief programs that reduce taxable value. By using this <strong>property tax calculator</strong>, you can compare tax burdens across different jurisdictions and make informed real estate decisions based on total cost of ownership.
+        </p>
+
+        <h2>How to Calculate Property Tax</h2>
+        <p>
+            Property tax calculation follows a standardized formula used by most US counties and municipalities. This <strong>property tax calculator</strong> applies the exact steps a tax assessor would use.
+        </p>
+        <h3>Property Tax Formula</h3>
+        <div class="formula-box">
+            Assessed Value = Market Value &times; (Assessment Ratio / 100)<br>
+            Taxable Value = Assessed Value - Exemptions<br>
+            Annual Property Tax = Taxable Value &times; (Mill Rate / 1,000)<br>
+            Monthly Property Tax = Annual Property Tax / 12<br>
+            Effective Tax Rate = (Annual Property Tax / Market Value) &times; 100
+        </div>
+        <p>
+            For example, a home valued at $350,000 with an 80% assessment ratio has an assessed value of $280,000. With a 15 mill rate, the annual property tax is $280,000 &times; (15 / 1,000) = $4,200. The monthly cost is $350.00, and the effective tax rate relative to market value is 1.20%.
+        </p>
+        <h3>Understanding Mill Rates</h3>
+        <div class="formula-box">
+            1 Mill = $1 of tax per $1,000 of assessed value<br>
+            Mill Rate = Total Tax Levy / Total Assessed Value &times; 1,000
+        </div>
+        <p>
+            A mill rate (or millage rate) is the standard unit for expressing property tax rates in the United States. One mill equals one-tenth of a cent, or $1 in tax for every $1,000 of assessed property value. A 15 mill rate means you pay $15 for every $1,000 of assessed value, equivalent to a 1.5% rate on the assessed value.
+        </p>
+
+        <h2>Key Factors in Property Tax Calculation</h2>
+        <h3>Market Value</h3>
+        <p>
+            The market value is the estimated price your property would sell for under normal market conditions. Tax assessors determine market value through comparable sales analysis, cost approach, or income approach for rental properties. This value is typically reassessed periodically — annually, biennially, or on a longer cycle depending on the jurisdiction. The market value is the starting point for all calculations in this <strong>property tax calculator</strong>.
+        </p>
+        <h3>Assessment Ratio</h3>
+        <p>
+            The assessment ratio is the percentage of market value used to determine the assessed value for tax purposes. Common assessment ratios range from 50% to 100%, with many states using 100% (full market value) or a fractional percentage. Some states apply different assessment ratios to residential, commercial, and agricultural properties. This <strong>property tax calculator</strong> allows you to enter any assessment ratio.
+        </p>
+        <h3>Mill Rate</h3>
+        <p>
+            The mill rate represents the total tax rate applied by all taxing authorities in a jurisdiction. A single mill rate often combines levies from the county, city, school district, library district, fire district, and other special districts. Mill rates typically range from 5 to 35 mills (0.5% to 3.5% of assessed value), with significant variation between states and localities. This <strong>property tax calculator</strong> uses the combined mill rate for accurate results.
+        </p>
+        <h3>Homestead Exemption</h3>
+        <p>
+            A homestead exemption reduces the taxable value of a primary residence, lowering the property tax bill. Many states offer homestead exemptions ranging from a few thousand dollars to over $50,000. Some jurisdictions also provide additional exemptions for seniors, veterans, and disabled homeowners. Enter any applicable exemption amount into this <strong>property tax calculator</strong> to see its impact on your tax liability.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+        <h3>How do I find my local mill rate?</h3>
+        <p>
+            Your local mill rate can be found on your property tax bill, your county assessor's website, or your county treasurer's office. Mill rates are public information and are typically published annually. This <strong>property tax calculator</strong> works with any mill rate — simply enter the combined rate from all taxing authorities in your jurisdiction.
+        </p>
+        <h3>Is property tax based on purchase price or current market value?</h3>
+        <p>
+            Property tax is generally based on the assessed value, which is derived from the current market value, not the original purchase price. Market values are reassessed periodically, so your property tax may increase even if you haven't sold your home. This <strong>property tax calculator</strong> uses the current market value as the starting point.
+        </p>
+        <h3>Can I deduct property taxes on my federal tax return?</h3>
+        <p>
+            Yes, property taxes are deductible on federal income tax returns as part of the State and Local Tax (SALT) deduction. However, the SALT deduction is capped at $10,000 ($5,000 for married filing separately). This <strong>property tax calculator</strong> helps you determine your annual property tax for tax planning purposes.
+        </p>
+        <h3>How often do property tax rates change?</h3>
+        <p>
+            Property tax rates (mill rates) are set annually by local taxing authorities during the budget process. Rates can change when school districts, cities, or counties adjust their budgets. Assessed values may also change with periodic reassessments. This <strong>property tax calculator</strong> provides an estimate based on current rates, but actual taxes may vary when rates or assessments change.
+        </p>
+    </div>
+
+    <div class="footer-note">
+        &copy; 2026 Property Tax Calculator. All calculators are provided for informational purposes only. Results should be verified by a qualified professional.
+    </div>
+
+    <script>
+        function formatNumber(num) {
+            if (isNaN(num) || !isFinite(num)) return '0.00';
+            return num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function parseInput(val) {
+            if (val === null || val === undefined) return NaN;
+            var cleaned = String(val).replace(/[^\d.\-]/g, '');
+            var parsed = parseFloat(cleaned);
+            if (isNaN(parsed) || parsed < 0) return 0;
+            return parsed;
+        }
+
+        function calculate() {
+            var marketValue = parseInput(document.getElementById('marketValue').value);
+            var assessmentRatio = parseInput(document.getElementById('assessmentRatio').value);
+            var millRate = parseInput(document.getElementById('millRate').value);
+            var exemption = parseInput(document.getElementById('exemption').value);
+
+            var assessedValue = marketValue * (assessmentRatio / 100);
+            var taxableValue = assessedValue - exemption;
+            if (taxableValue < 0) taxableValue = 0;
+
+            var annualTax = taxableValue * (millRate / 1000);
+            var monthlyTax = annualTax / 12;
+            var effectiveRate = marketValue > 0 ? (annualTax / marketValue * 100) : 0;
+
+            document.getElementById('resultAssessed').textContent = '$' + formatNumber(assessedValue);
+            document.getElementById('resultTaxable').textContent = '$' + formatNumber(taxableValue);
+            document.getElementById('resultAnnual').textContent = '$' + formatNumber(annualTax);
+            document.getElementById('resultMonthly').textContent = '$' + formatNumber(monthlyTax);
+            document.getElementById('resultEffectiveRate').textContent = formatNumber(effectiveRate) + '%';
+        }
+
+        function resetForm() {
+            document.getElementById('marketValue').value = '350000';
+            document.getElementById('assessmentRatio').value = '80';
+            document.getElementById('millRate').value = '15';
+            document.getElementById('exemption').value = '0';
+            calculate();
+        }
+
+        calculate();
+    </script>
+
+</body>
+</html>

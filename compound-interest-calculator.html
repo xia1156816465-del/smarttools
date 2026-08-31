@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compound Interest Calculator - Simple &amp; Free Online Calculator</title>
+    <meta name="description" content="Compound Interest Calculator shows how your money grows over time with compound interest. Free, simple, and accurate online tool for investors and savers.">
+    <meta name="keywords" content="compound interest calculator, compound interest formula, investment growth calculator, savings calculator, compound interest rate calculator">
+    <link rel="canonical" href="https://smarttools.run/compound-interest-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Compound Interest Calculator",
+        "url": "https://smarttools.run/compound-interest-calculator",
+        "description": "Free online compound interest calculator to see how your investments grow over time with the power of compound interest and regular contributions.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is compound interest and how does it work?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Compound interest is interest earned on both the original principal and the accumulated interest from previous periods. It causes your money to grow exponentially over time because you earn interest on interest. The more frequently interest compounds, the faster your balance grows."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How is compound interest calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Compound interest is calculated using the formula A = P(1 + r/n)^(nt), where P is the principal, r is the annual interest rate, n is the number of compounding periods per year, and t is the time in years. This compound interest calculator performs this calculation instantly for any input values."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the difference between simple and compound interest?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Simple interest is calculated only on the principal amount. Compound interest is calculated on the principal plus all previously earned interest. Over long periods, compound interest produces significantly higher returns. For example, $10,000 at 7% simple interest for 30 years grows to $31,000, while compound interest grows it to $76,123."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How often should interest be compounded for maximum growth?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "More frequent compounding produces higher returns. Daily compounding yields slightly more than monthly, which yields more than quarterly or annual compounding. However, the difference narrows at lower interest rates. The compound interest calculator lets you compare different compounding frequencies to see the impact."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 44%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 56%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Compound Interest Calculator
+    </div>
+
+    <h1>&#x1F4C8; Compound Interest Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Investment Details</td>
+        </tr>
+        <tr>
+            <td class="label-col">Initial Investment ($)</td>
+            <td class="input-col">
+                <input type="number" id="principal" value="10000" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Annual Interest Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="rate" value="7.0" min="0.01" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Compounding Frequency</td>
+            <td class="input-col">
+                <select id="compoundFreq" onchange="recalc()">
+                    <option value="365">Daily</option>
+                    <option value="12" selected>Monthly</option>
+                    <option value="4">Quarterly</option>
+                    <option value="2">Semi-Annually</option>
+                    <option value="1">Annually</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Time Period (Years)</td>
+            <td class="input-col">
+                <input type="number" id="years" value="10" min="0" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Regular Contributions (Optional)</td>
+        </tr>
+        <tr>
+            <td class="label-col">Additional Monthly Contribution ($)</td>
+            <td class="input-col">
+                <input type="number" id="monthlyContribution" value="500" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Final Balance</td>
+            <td class="output-value" id="outBalance">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Contributions</td>
+            <td class="output-value" id="outContributions">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Interest Earned</td>
+            <td class="output-value" id="outInterest">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Effective Annual Rate (EAR)</td>
+            <td class="output-value" id="outEAR">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Compound Interest Calculator?</h2>
+        <p>
+            A compound interest calculator is a financial tool that shows how your money grows over time with the power of compound interest. Unlike simple interest, which is calculated only on the principal, compound interest is calculated on both the principal and the accumulated interest from previous periods. This compound interest calculator factors in your initial investment, annual interest rate, compounding frequency, and optional monthly contributions to project your final balance and total interest earned.
+        </p>
+
+        <h2>How to Calculate Compound Interest</h2>
+        <p>
+            The compound interest calculator uses the standard compound interest formula to compute the future value of an investment. When regular contributions are included, the formula is extended to handle periodic deposits.
+        </p>
+
+        <div class="formula-box">A = P(1 + r/n)^(nt)
+
+Where:
+  A = Final amount (future value)
+  P = Initial principal
+  r = Annual interest rate (decimal)
+  n = Compounding periods per year
+  t = Time in years
+
+With monthly contributions (PMT):
+  A = P(1 + r/n)^(nt) + PMT &times; [(1 + r/n)^(nt) - 1] / (r/n)</div>
+
+        <p>
+            The compound interest calculator first grows the initial principal using the basic formula, then adds the future value of the monthly contribution annuity. The total interest earned is the final balance minus the sum of all contributions. The effective annual rate (EAR) shows the true annual return after accounting for compounding frequency.
+        </p>
+
+        <h2>Key Factors Affecting Compound Interest</h2>
+
+        <h3>Initial Principal</h3>
+        <p>
+            The initial principal is the starting amount of your investment. The larger the principal, the more interest it generates. The compound interest calculator shows how even a modest initial investment can grow substantially over time when combined with regular contributions and compound interest.
+        </p>
+
+        <h3>Annual Interest Rate</h3>
+        <p>
+            The interest rate is the most important factor in the compound interest calculator. A higher rate dramatically increases the final balance. For example, $10,000 invested at 5% for 30 years grows to $43,219, while the same amount at 8% grows to $100,627. Small differences in rate produce large differences over time.
+        </p>
+
+        <h3>Compounding Frequency</h3>
+        <p>
+            The compounding frequency determines how often interest is calculated and added to the balance. More frequent compounding produces higher returns. Daily compounding yields slightly more than monthly, which yields more than quarterly or annual compounding. The compound interest calculator lets you compare different frequencies.
+        </p>
+
+        <h3>Time and Regular Contributions</h3>
+        <p>
+            Time is the most powerful factor in the compound interest calculator. The longer your money compounds, the more dramatic the growth. Adding regular monthly contributions accelerates this growth significantly. For example, investing $500 per month for 30 years at 7% grows to over $600,000 even with no initial principal.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>What is compound interest and how does it work?</h3>
+        <p>
+            Compound interest is interest earned on both the original principal and the accumulated interest from previous periods. It causes your money to grow exponentially over time because you earn interest on interest. The more frequently interest compounds, the faster your balance grows. This compound interest calculator shows the effect visually.
+        </p>
+
+        <h3>How is compound interest calculated?</h3>
+        <p>
+            Compound interest is calculated using the formula A = P(1 + r/n)^(nt), where P is the principal, r is the annual interest rate, n is the number of compounding periods per year, and t is the time in years. With monthly contributions, the compound interest calculator adds the future value of the annuity of deposits.
+        </p>
+
+        <h3>What is the difference between simple and compound interest?</h3>
+        <p>
+            Simple interest is calculated only on the principal amount. Compound interest is calculated on the principal plus all previously earned interest. Over long periods, compound interest produces significantly higher returns. For example, $10,000 at 7% simple interest for 30 years grows to $31,000, while compound interest grows it to $76,123.
+        </p>
+
+        <h3>How often should interest be compounded for maximum growth?</h3>
+        <p>
+            More frequent compounding produces higher returns. Daily compounding yields slightly more than monthly, which yields more than quarterly or annual compounding. However, the difference narrows at lower interest rates. The compound interest calculator lets you compare different compounding frequencies to see the impact for your specific scenario.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function recalc() {
+        var principal = parseFloat(document.getElementById('principal').value);
+        var rate = parseFloat(document.getElementById('rate').value);
+        var freq = parseInt(document.getElementById('compoundFreq').value);
+        var years = parseInt(document.getElementById('years').value);
+        var monthlyContrib = parseFloat(document.getElementById('monthlyContribution').value);
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var ids = ['outBalance', 'outContributions', 'outInterest', 'outEAR'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+
+        if (isNaN(principal) || principal < 0 || isNaN(rate) || rate <= 0 ||
+            isNaN(freq) || freq <= 0 || isNaN(years) || years < 0 ||
+            isNaN(monthlyContrib) || monthlyContrib < 0) {
+            errorDiv.textContent = 'Please enter valid positive numbers in all fields.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (principal === 0 && monthlyContrib === 0) {
+            errorDiv.textContent = 'Please enter an initial investment or a monthly contribution.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        var r = rate / 100;
+        var n = freq;
+        var t = years;
+        var totalPeriods = n * t;
+        var ratePerPeriod = r / n;
+
+        // Future value of principal
+        var fvPrincipal = principal * Math.pow(1 + ratePerPeriod, totalPeriods);
+
+        // Future value of monthly contributions
+        // Contributions are monthly, so we need to convert to per-period contributions
+        var contribPerYear = monthlyContrib * 12;
+        var contribPerPeriod = contribPerYear / n;
+        var fvContributions = 0;
+
+        if (ratePerPeriod > 0 && contribPerPeriod > 0) {
+            fvContributions = contribPerPeriod * (Math.pow(1 + ratePerPeriod, totalPeriods) - 1) / ratePerPeriod;
+        } else if (ratePerPeriod === 0 && contribPerPeriod > 0) {
+            fvContributions = contribPerPeriod * totalPeriods;
+        }
+
+        var finalBalance = fvPrincipal + fvContributions;
+        var totalContributions = principal + monthlyContrib * 12 * years;
+        var totalInterest = finalBalance - totalContributions;
+
+        // Effective Annual Rate
+        var ear = (Math.pow(1 + r / n, n) - 1) * 100;
+
+        document.getElementById('outBalance').textContent = fmtCurrency(finalBalance);
+        document.getElementById('outContributions').textContent = fmtCurrency(totalContributions);
+        document.getElementById('outInterest').textContent = fmtCurrency(totalInterest);
+        document.getElementById('outEAR').textContent = ear.toFixed(3) + '%';
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

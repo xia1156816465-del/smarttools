@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rent vs Buy Calculator - Simple &amp; Free Online Calculator</title>
+    <meta name="description" content="Rent vs Buy Calculator compares the total cost of renting versus buying a home over time. Free, simple, and accurate online tool to help you decide.">
+    <meta name="keywords" content="rent vs buy calculator, rent or buy calculator, should I rent or buy, rent versus buy comparison, home buying calculator">
+    <link rel="canonical" href="https://smarttools.run/rent-vs-buy-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Rent vs Buy Calculator",
+        "url": "https://smarttools.run/rent-vs-buy-calculator",
+        "description": "Free online rent vs buy calculator to compare the total cost of renting versus buying a home and determine which is better financially.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Is it better to rent or buy a home?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "It depends on how long you plan to stay, local housing market conditions, and your financial situation. Buying typically becomes more advantageous the longer you stay because you build equity and benefit from home appreciation. A rent vs buy calculator can help you compare the numbers for your specific situation."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How long should I stay in a home for buying to be worth it?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The break-even point is typically 5 to 7 years, but it varies based on home prices, rent costs, and market conditions. The rent vs buy calculator shows the break-even period by comparing cumulative costs over time."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What costs are included in buying a home?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Buying costs include the down payment, closing costs, monthly mortgage payments, property taxes, homeowner's insurance, maintenance and repairs, and possibly HOA fees. The rent vs buy calculator accounts for all these costs to provide an accurate comparison."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does renting mean I am throwing money away?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Not necessarily. Renting provides flexibility, no maintenance costs, and lower upfront costs. The money you save on a down payment and closing costs can be invested. The rent vs buy calculator factors in these investment returns when comparing the two options."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 44%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 56%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .calc-table .highlight td {
+            background-color: #f0f7ff;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .rec-box {
+            text-align: center;
+            font-weight: bold;
+            font-size: 15px;
+            padding: 10px;
+            margin-bottom: 16px;
+            border: 1px solid #cccccc;
+            background-color: #f8f8f8;
+        }
+
+        .rec-box.buy {
+            color: #006600;
+            background-color: #eeffee;
+            border-color: #99cc99;
+        }
+
+        .rec-box.rent {
+            color: #0066cc;
+            background-color: #eef6ff;
+            border-color: #99bbdd;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Rent vs Buy Calculator
+    </div>
+
+    <h1>&#x1F3E0; Rent vs Buy Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Buying a Home</td>
+        </tr>
+        <tr>
+            <td class="label-col">Home Price ($)</td>
+            <td class="input-col">
+                <input type="number" id="homePrice" value="400000" min="1" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Down Payment (%)</td>
+            <td class="input-col">
+                <input type="number" id="downPaymentPct" value="20" min="0" max="100" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Mortgage Interest Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="mortgageRate" value="6.5" min="0.01" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Loan Term</td>
+            <td class="input-col">
+                <select id="loanTerm" onchange="recalc()">
+                    <option value="15">15 Years</option>
+                    <option value="20">20 Years</option>
+                    <option value="30" selected>30 Years</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Property Tax Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="propTaxRate" value="1.2" min="0" max="10" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Homeowner's Insurance ($/year)</td>
+            <td class="input-col">
+                <input type="number" id="homeIns" value="1200" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Maintenance &amp; Repairs (% of home value/year)</td>
+            <td class="input-col">
+                <input type="number" id="maintenancePct" value="1.0" min="0" max="10" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Monthly HOA Fee ($)</td>
+            <td class="input-col">
+                <input type="number" id="hoaFee" value="0" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Closing Costs (% of home price)</td>
+            <td class="input-col">
+                <input type="number" id="closingCostPct" value="3.0" min="0" max="10" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Annual Home Appreciation (%)</td>
+            <td class="input-col">
+                <input type="number" id="appreciation" value="3.0" min="0" max="20" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Renting a Home</td>
+        </tr>
+        <tr>
+            <td class="label-col">Monthly Rent ($)</td>
+            <td class="input-col">
+                <input type="number" id="monthlyRent" value="2000" min="1" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Annual Rent Increase (%)</td>
+            <td class="input-col">
+                <input type="number" id="rentIncrease" value="3.0" min="0" max="20" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Renter's Insurance ($/year)</td>
+            <td class="input-col">
+                <input type="number" id="rentIns" value="200" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Comparison Settings</td>
+        </tr>
+        <tr>
+            <td class="label-col">Investment Return Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="investReturn" value="7.0" min="0" max="20" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">How Long You Plan to Stay (Years)</td>
+            <td class="input-col">
+                <input type="number" id="stayYears" value="7" min="1" max="50" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Compare</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Monthly Mortgage Payment (P&amp;I)</td>
+            <td class="output-value" id="outMortgagePI">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Monthly Housing Cost (Buying)</td>
+            <td class="output-value" id="outBuyMonthly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Total Monthly Housing Cost (Renting)</td>
+            <td class="output-value" id="outRentMonthly">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Net Cost of Buying Over <span id="lblYearsBuy">--</span> Years</td>
+            <td class="output-value" id="outBuyNetCost">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Net Cost of Renting Over <span id="lblYearsRent">--</span> Years</td>
+            <td class="output-value" id="outRentNetCost">--</td>
+        </tr>
+        <tr class="highlight">
+            <td class="output-label">Buying Saves You / Costs You</td>
+            <td class="output-value" id="outDifference">--</td>
+        </tr>
+    </table>
+
+    <div id="recBox" class="rec-box" style="display: none;"></div>
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Rent vs Buy Calculator?</h2>
+        <p>
+            A rent vs buy calculator is a financial comparison tool that helps you decide whether renting or buying a home makes more financial sense for your situation. By comparing the total net cost of both options over a specified time period, this rent vs buy calculator factors in home prices, mortgage rates, property taxes, maintenance costs, rent increases, and investment returns. It provides a clear side-by-side comparison to help you make an informed housing decision.
+        </p>
+
+        <h2>How the Rent vs Buy Calculator Works</h2>
+        <p>
+            The rent vs buy calculator computes the total net cost of each option over the time period you specify. The comparison accounts for both ongoing costs and the wealth-building effects of each path.
+        </p>
+
+        <div class="formula-box">Net Cost of Buying =
+  Down Payment + Closing Costs
+  + Total Mortgage Payments
+  + Total Property Tax
+  + Total Insurance + Maintenance + HOA
+  - Home Equity at End of Period
+
+Net Cost of Renting =
+  Total Rent Paid + Total Renter's Insurance
+  - Investment Gains on Down Payment &amp; Closing Costs</div>
+
+        <p>
+            For buying, the rent vs buy calculator computes the remaining mortgage balance after the stay period and subtracts it from the appreciated home value to determine equity. For renting, the money that would have been used for the down payment and closing costs is assumed to be invested and grow at the specified return rate.
+        </p>
+
+        <h2>Key Factors in the Rent vs Buy Decision</h2>
+
+        <h3>Length of Stay</h3>
+        <p>
+            The longer you plan to stay in a home, the more likely buying becomes the better financial choice. The rent vs buy calculator shows that buying costs are front-loaded with the down payment and closing costs, while the benefits of equity building and appreciation accumulate over time. A stay of 5 to 7 years is typically the break-even point.
+        </p>
+
+        <h3>Home Price Appreciation</h3>
+        <p>
+            Home appreciation is one of the biggest factors in the rent vs buy calculation. Historically, U.S. homes have appreciated at about 3% to 5% annually on average. The rent vs buy calculator allows you to adjust this rate to see how different market conditions affect the comparison.
+        </p>
+
+        <h3>Rent Increases</h3>
+        <p>
+            Rent typically increases each year, while a fixed-rate mortgage payment stays the same. Over time, this can make buying more attractive. The rent vs buy calculator includes an annual rent increase rate to model this escalation accurately.
+        </p>
+
+        <h3>Opportunity Cost of the Down Payment</h3>
+        <p>
+            The money used for a down payment and closing costs could otherwise be invested in the stock market or other assets. The rent vs buy calculator accounts for this by calculating the foregone investment returns, which is a key advantage of renting that many simple comparisons overlook.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>Is it better to rent or buy a home?</h3>
+        <p>
+            It depends on how long you plan to stay, your local housing market, and your financial situation. Buying typically becomes more advantageous the longer you stay because you build equity and benefit from appreciation. Use the rent vs buy calculator above to compare the numbers for your specific circumstances.
+        </p>
+
+        <h3>How long should I stay in a home for buying to be worth it?</h3>
+        <p>
+            The break-even point is typically 5 to 7 years, but it varies based on home prices, rent costs, mortgage rates, and market appreciation. The rent vs buy calculator shows the cumulative net cost over your chosen time period so you can see which option comes out ahead.
+        </p>
+
+        <h3>What costs are included in buying a home?</h3>
+        <p>
+            Buying costs include the down payment, closing costs, monthly mortgage payments (principal and interest), property taxes, homeowner's insurance, maintenance and repairs, and possibly HOA fees. The rent vs buy calculator accounts for all of these costs to provide an accurate and complete comparison.
+        </p>
+
+        <h3>Does renting mean I am throwing money away?</h3>
+        <p>
+            Not necessarily. Renting provides flexibility, no maintenance costs, and lower upfront costs. The money you save on a down payment and closing costs can be invested and grow over time. The rent vs buy calculator factors in these investment returns, so you can see the full financial picture for both options.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function fmtCurrency(amount) {
+        if (amount < 0) {
+            return '-$' + Math.abs(amount).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function calcMonthlyPayment(principal, monthlyRate, months) {
+        if (monthlyRate === 0) {
+            return principal / months;
+        }
+        var factor = Math.pow(1 + monthlyRate, months);
+        return principal * (monthlyRate * factor) / (factor - 1);
+    }
+
+    function calcRemainingBalance(principal, monthlyRate, totalMonths, paymentsMade) {
+        if (monthlyRate === 0) {
+            return principal * (1 - paymentsMade / totalMonths);
+        }
+        var factor = Math.pow(1 + monthlyRate, totalMonths);
+        var factorK = Math.pow(1 + monthlyRate, paymentsMade);
+        return principal * (factor - factorK) / (factor - 1);
+    }
+
+    function recalc() {
+        var homePrice = parseFloat(document.getElementById('homePrice').value);
+        var downPct = parseFloat(document.getElementById('downPaymentPct').value);
+        var mortRate = parseFloat(document.getElementById('mortgageRate').value);
+        var loanTermYrs = parseInt(document.getElementById('loanTerm').value);
+        var propTax = parseFloat(document.getElementById('propTaxRate').value);
+        var homeIns = parseFloat(document.getElementById('homeIns').value);
+        var maintPct = parseFloat(document.getElementById('maintenancePct').value);
+        var hoaFee = parseFloat(document.getElementById('hoaFee').value);
+        var closingPct = parseFloat(document.getElementById('closingCostPct').value);
+        var appreciation = parseFloat(document.getElementById('appreciation').value);
+
+        var monthlyRent = parseFloat(document.getElementById('monthlyRent').value);
+        var rentIncrease = parseFloat(document.getElementById('rentIncrease').value);
+        var rentIns = parseFloat(document.getElementById('rentIns').value);
+
+        var investReturn = parseFloat(document.getElementById('investReturn').value);
+        var stayYears = parseInt(document.getElementById('stayYears').value);
+
+        var errorDiv = document.getElementById('errorDisplay');
+        var recBox = document.getElementById('recBox');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+        recBox.style.display = 'none';
+
+        var ids = ['outMortgagePI', 'outBuyMonthly', 'outRentMonthly',
+                   'outBuyNetCost', 'outRentNetCost', 'outDifference'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+        document.getElementById('lblYearsBuy').textContent = '--';
+        document.getElementById('lblYearsRent').textContent = '--';
+
+        if (isNaN(homePrice) || homePrice <= 0 || isNaN(downPct) || downPct < 0 || downPct > 100 ||
+            isNaN(mortRate) || mortRate < 0 || isNaN(loanTermYrs) || loanTermYrs <= 0 ||
+            isNaN(propTax) || propTax < 0 || isNaN(homeIns) || homeIns < 0 ||
+            isNaN(maintPct) || maintPct < 0 || isNaN(hoaFee) || hoaFee < 0 ||
+            isNaN(closingPct) || closingPct < 0 || isNaN(appreciation) || appreciation < 0 ||
+            isNaN(monthlyRent) || monthlyRent <= 0 || isNaN(rentIncrease) || rentIncrease < 0 ||
+            isNaN(rentIns) || rentIns < 0 || isNaN(investReturn) || investReturn < 0 ||
+            isNaN(stayYears) || stayYears <= 0) {
+            errorDiv.textContent = 'Please enter valid numbers in all fields.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        var stayMonths = stayYears * 12;
+        var loanMonths = loanTermYrs * 12;
+
+        // --- BUYING ---
+        var downPayment = homePrice * (downPct / 100);
+        var closingCosts = homePrice * (closingPct / 100);
+        var loanAmount = homePrice - downPayment;
+        var monthlyRate = mortRate / 100 / 12;
+        var monthlyPI = calcMonthlyPayment(loanAmount, monthlyRate, loanMonths);
+        var monthlyTax = homePrice * (propTax / 100) / 12;
+        var monthlyIns = homeIns / 12;
+        var monthlyMaint = homePrice * (maintPct / 100) / 12;
+        var monthlyHOA = hoaFee;
+
+        var totalBuyMonthly = monthlyPI + monthlyTax + monthlyIns + monthlyMaint + monthlyHOA;
+
+        // Total mortgage payments over stay period
+        var actualPaymentsMade = Math.min(stayMonths, loanMonths);
+        var totalMortgagePaid = monthlyPI * actualPaymentsMade;
+
+        // Remaining balance after stay
+        var remainingBalance = calcRemainingBalance(loanAmount, monthlyRate, loanMonths, actualPaymentsMade);
+
+        // Appreciated home value
+        var monthlyAppreciation = appreciation / 100 / 12;
+        var appreciatedValue = homePrice * Math.pow(1 + monthlyAppreciation, stayMonths);
+
+        // Home equity
+        var homeEquity = appreciatedValue - remainingBalance;
+
+        // Total property tax, insurance, maintenance, HOA over stay
+        var taxPaid = 0;
+        var insPaid = 0;
+        var maintPaid = 0;
+        var hoaPaid = 0;
+        for (var m = 0; m < stayMonths; m++) {
+            var year = Math.floor(m / 12);
+            var currentValue = homePrice * Math.pow(1 + monthlyAppreciation, m);
+            taxPaid += currentValue * (propTax / 100) / 12;
+            maintPaid += currentValue * (maintPct / 100) / 12;
+        }
+        insPaid = homeIns * stayYears;
+        hoaPaid = hoaFee * stayMonths;
+
+        var totalBuyCost = downPayment + closingCosts + totalMortgagePaid + taxPaid + insPaid + maintPaid + hoaPaid;
+        var netBuyCost = totalBuyCost - homeEquity;
+
+        // --- RENTING ---
+        var totalRentPaid = 0;
+        var totalRentInsPaid = 0;
+        var monthlyRentIncrease = rentIncrease / 100 / 12;
+        for (var r = 0; r < stayMonths; r++) {
+            var currentRent = monthlyRent * Math.pow(1 + monthlyRentIncrease, r);
+            totalRentPaid += currentRent;
+        }
+        totalRentInsPaid = rentIns * stayYears;
+
+        // Investment of down payment + closing costs
+        var upfrontInvested = downPayment + closingCosts;
+        var monthlyInvestReturn = investReturn / 100 / 12;
+        var investmentValue = upfrontInvested * Math.pow(1 + monthlyInvestReturn, stayMonths);
+        var investmentGains = investmentValue - upfrontInvested;
+
+        var netRentCost = totalRentPaid + totalRentInsPaid - investmentGains;
+
+        // --- OUTPUT ---
+        document.getElementById('outMortgagePI').textContent = fmtCurrency(monthlyPI);
+        document.getElementById('outBuyMonthly').textContent = fmtCurrency(totalBuyMonthly);
+        document.getElementById('outRentMonthly').textContent = fmtCurrency(monthlyRent);
+
+        document.getElementById('lblYearsBuy').textContent = stayYears;
+        document.getElementById('lblYearsRent').textContent = stayYears;
+
+        document.getElementById('outBuyNetCost').textContent = fmtCurrency(netBuyCost);
+        document.getElementById('outRentNetCost').textContent = fmtCurrency(netRentCost);
+
+        var difference = netRentCost - netBuyCost;
+
+        if (difference > 0) {
+            document.getElementById('outDifference').textContent = 'Buying saves you ' + fmtCurrency(difference);
+            recBox.textContent = 'Buying is better by ' + fmtCurrency(difference) + ' over ' + stayYears + ' years.';
+            recBox.className = 'rec-box buy';
+        } else if (difference < 0) {
+            document.getElementById('outDifference').textContent = 'Renting saves you ' + fmtCurrency(Math.abs(difference));
+            recBox.textContent = 'Renting is better by ' + fmtCurrency(Math.abs(difference)) + ' over ' + stayYears + ' years.';
+            recBox.className = 'rec-box rent';
+        } else {
+            document.getElementById('outDifference').textContent = 'Both options cost the same';
+            recBox.textContent = 'Buying and renting have the same net cost over ' + stayYears + ' years.';
+            recBox.className = 'rec-box';
+        }
+        recBox.style.display = 'block';
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

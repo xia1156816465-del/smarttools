@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIRE Calculator - Simple &amp; Free Online FIRE Calculator</title>
+    <meta name="description" content="FIRE Calculator helps you plan for Financial Independence Retire Early. Calculate your FIRE number, years to retirement, and portfolio growth. Free and simple.">
+    <meta name="keywords" content="FIRE calculator, financial independence retire early, FIRE number calculator, early retirement calculator, FI calculator">
+    <link rel="canonical" href="https://smarttools.run/fire-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "FIRE Calculator",
+        "url": "https://smarttools.run/fire-calculator",
+        "description": "Free online FIRE calculator to determine your financial independence number, years to early retirement, and projected portfolio growth.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "What is the FIRE movement?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "FIRE stands for Financial Independence, Retire Early. It is a lifestyle movement focused on saving and investing aggressively\u2014typically 50% to 70% of income\u2014to achieve financial independence and retire decades before the traditional retirement age."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I calculate my FIRE number?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Your FIRE number is calculated by dividing your annual expenses by your safe withdrawal rate. For example, if you spend $40,000 per year and use a 4% withdrawal rate, your FIRE number is $40,000 / 0.04 = $1,000,000. This FIRE calculator computes your number automatically."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the 4% rule in FIRE?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The 4% rule is a guideline from the Trinity Study stating that you can withdraw 4% of your portfolio in the first year of retirement, adjusted for inflation each year, with a high probability of not running out of money over a 30-year period. Many FIRE adherents use 3.5% or 4% as their safe withdrawal rate."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How much should I save to achieve FIRE?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The savings rate is the most important factor in achieving FIRE. A 50% savings rate can lead to financial independence in about 17 years, while a 70% rate can get you there in under 10 years. The FIRE calculator shows how different savings rates affect your timeline to financial independence."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 44%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 56%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; FIRE Calculator
+    </div>
+
+    <h1>&#x1F525; FIRE Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Your Finances</td>
+        </tr>
+        <tr>
+            <td class="label-col">Current Age</td>
+            <td class="input-col">
+                <input type="number" id="age" value="30" min="18" max="80" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Current Annual Income ($)</td>
+            <td class="input-col">
+                <input type="number" id="income" value="80000" min="1" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Current Portfolio Value ($)</td>
+            <td class="input-col">
+                <input type="number" id="portfolio" value="50000" min="0" step="0.01" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Annual Savings Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="savingsRate" value="30" min="0" max="100" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Growth Assumptions</td>
+        </tr>
+        <tr>
+            <td class="label-col">Expected Annual Investment Return (%)</td>
+            <td class="input-col">
+                <input type="number" id="returnRate" value="7.0" min="0" max="20" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Annual Income Growth (%)</td>
+            <td class="input-col">
+                <input type="number" id="incomeGrowth" value="2.0" min="0" max="20" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Retirement Goal</td>
+        </tr>
+        <tr>
+            <td class="label-col">Safe Withdrawal Rate (%)</td>
+            <td class="input-col">
+                <input type="number" id="withdrawalRate" value="4.0" min="0.1" max="10" step="0.1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Calculate FIRE</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Results</td>
+        </tr>
+        <tr>
+            <td class="output-label">Current Annual Expenses</td>
+            <td class="output-value" id="outExpenses">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Annual Savings Amount</td>
+            <td class="output-value" id="outSavings">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">FIRE Number (Target Portfolio)</td>
+            <td class="output-value" id="outFireNumber">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Years to Reach FIRE</td>
+            <td class="output-value" id="outYears">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Age at FIRE</td>
+            <td class="output-value" id="outFireAge">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Portfolio Value at FIRE</td>
+            <td class="output-value" id="outFirePortfolio">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a FIRE Calculator?</h2>
+        <p>
+            A FIRE calculator is a financial planning tool for the Financial Independence, Retire Early movement. It helps you determine how much money you need to achieve financial independence (your FIRE number) and how many years it will take to reach that goal. The FIRE calculator uses your current savings, income, savings rate, and expected investment returns to project when you can retire early and live off your portfolio using the safe withdrawal strategy.
+        </p>
+
+        <h2>How the FIRE Calculator Works</h2>
+        <p>
+            The FIRE calculator determines your target portfolio value using the safe withdrawal rate, then projects your portfolio growth year by year until you reach that target. The calculation accounts for your income growth, savings contributions, and compound investment returns.
+        </p>
+
+        <div class="formula-box">FIRE Number = Annual Expenses / Safe Withdrawal Rate
+
+Annual Expenses = Annual Income &times; (1 - Savings Rate)
+
+Portfolio Growth Each Year:
+  New Portfolio = Portfolio &times; (1 + Return Rate)
+                  + Annual Savings
+
+Where Annual Savings grows with income each year.</div>
+
+        <p>
+            The FIRE calculator runs a year-by-year simulation, growing your portfolio by the investment return and adding your annual savings. Your income grows each year, which increases your savings amount. The simulation stops when your portfolio reaches or exceeds your FIRE number, at which point you have achieved financial independence.
+        </p>
+
+        <h2>Key Factors in the FIRE Calculation</h2>
+
+        <h3>Savings Rate</h3>
+        <p>
+            The savings rate is the most powerful factor in the FIRE calculator. A higher savings rate means you spend less, which lowers your FIRE number, and you save more, which accelerates portfolio growth. A 50% savings rate can lead to financial independence in about 17 years. The FIRE calculator shows how even small increases in your savings rate can dramatically shorten your timeline.
+        </p>
+
+        <h3>Safe Withdrawal Rate</h3>
+        <p>
+            The safe withdrawal rate determines how much you can withdraw from your portfolio each year without depleting it. The 4% rule is the most common benchmark, based on the Trinity Study. Some FIRE practitioners use a more conservative 3.5% or 3% for longer retirement periods. The FIRE calculator lets you adjust this rate to see how it affects your target number.
+        </p>
+
+        <h3>Investment Return</h3>
+        <p>
+            The expected annual investment return drives the growth of your portfolio. The FIRE calculator typically uses 7% as a default, reflecting the historical average return of the U.S. stock market after inflation. A higher return reduces the time to reach FIRE, but it is important to use a realistic rate.
+        </p>
+
+        <h3>Income Growth</h3>
+        <p>
+            Income growth increases your annual savings amount over time. The FIRE calculator includes this factor to model career progression and salary increases. Even a modest 2% annual income growth can significantly reduce the time to reach financial independence because it compounds your savings contributions.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>What is the FIRE movement?</h3>
+        <p>
+            FIRE stands for Financial Independence, Retire Early. It is a lifestyle movement focused on saving and investing aggressively, typically 50% to 70% of income, to achieve financial independence and retire decades before the traditional retirement age. The FIRE calculator helps you determine your personal path to this goal.
+        </p>
+
+        <h3>How do I calculate my FIRE number?</h3>
+        <p>
+            Your FIRE number is calculated by dividing your annual expenses by your safe withdrawal rate. For example, if you spend $40,000 per year and use a 4% withdrawal rate, your FIRE number is $40,000 / 0.04 = $1,000,000. This FIRE calculator computes your number automatically and projects when you will reach it.
+        </p>
+
+        <h3>What is the 4% rule in FIRE?</h3>
+        <p>
+            The 4% rule is a guideline from the Trinity Study stating that you can withdraw 4% of your portfolio in the first year of retirement, adjusted for inflation each year, with a high probability of not running out of money over a 30-year period. Many FIRE movement members use 3.5% or 4% as their safe withdrawal rate in the FIRE calculator.
+        </p>
+
+        <h3>How much should I save to achieve FIRE?</h3>
+        <p>
+            The savings rate is the most important factor. A 50% savings rate can lead to financial independence in about 17 years, while a 70% rate can get you there in under 10 years. Use the FIRE calculator to experiment with different savings rates and see how they affect your timeline to financial independence.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function recalc() {
+        var age = parseInt(document.getElementById('age').value);
+        var income = parseFloat(document.getElementById('income').value);
+        var portfolio = parseFloat(document.getElementById('portfolio').value);
+        var savingsRate = parseFloat(document.getElementById('savingsRate').value);
+        var returnRate = parseFloat(document.getElementById('returnRate').value);
+        var incomeGrowth = parseFloat(document.getElementById('incomeGrowth').value);
+        var withdrawalRate = parseFloat(document.getElementById('withdrawalRate').value);
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var ids = ['outExpenses', 'outSavings', 'outFireNumber', 'outYears', 'outFireAge', 'outFirePortfolio'];
+        for (var i = 0; i < ids.length; i++) {
+            document.getElementById(ids[i]).textContent = '--';
+        }
+
+        if (isNaN(age) || age < 18 || age > 80 ||
+            isNaN(income) || income <= 0 ||
+            isNaN(portfolio) || portfolio < 0 ||
+            isNaN(savingsRate) || savingsRate < 0 || savingsRate > 100 ||
+            isNaN(returnRate) || returnRate < 0 ||
+            isNaN(incomeGrowth) || incomeGrowth < 0 ||
+            isNaN(withdrawalRate) || withdrawalRate <= 0 || withdrawalRate > 10) {
+            errorDiv.textContent = 'Please enter valid numbers in all fields.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (savingsRate === 0 && portfolio === 0) {
+            errorDiv.textContent = 'With a 0% savings rate and no portfolio, you will never reach FIRE.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (savingsRate === 100) {
+            document.getElementById('outExpenses').textContent = '$0.00';
+            document.getElementById('outFireNumber').textContent = '$0.00';
+            document.getElementById('outYears').textContent = '0';
+            document.getElementById('outFireAge').textContent = age;
+            document.getElementById('outFirePortfolio').textContent = fmtCurrency(portfolio);
+            document.getElementById('outSavings').textContent = fmtCurrency(income);
+            return;
+        }
+
+        var annualExpenses = income * (1 - savingsRate / 100);
+        var fireNumber = annualExpenses / (withdrawalRate / 100);
+
+        document.getElementById('outExpenses').textContent = fmtCurrency(annualExpenses);
+
+        // Year-by-year simulation
+        var currentAge = age;
+        var currentPortfolio = portfolio;
+        var currentIncome = income;
+        var years = 0;
+        var maxYears = 100;
+
+        while (currentPortfolio < fireNumber && years < maxYears) {
+            var annualSavings = currentIncome * (savingsRate / 100);
+            currentPortfolio = currentPortfolio * (1 + returnRate / 100) + annualSavings;
+            currentIncome = currentIncome * (1 + incomeGrowth / 100);
+            years++;
+            currentAge++;
+        }
+
+        if (years >= maxYears) {
+            errorDiv.textContent = 'You may not reach FIRE within 100 years. Try increasing your savings rate or investment returns.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        var currentAnnualSavings = income * (savingsRate / 100);
+
+        document.getElementById('outSavings').textContent = fmtCurrency(currentAnnualSavings);
+        document.getElementById('outFireNumber').textContent = fmtCurrency(fireNumber);
+        document.getElementById('outYears').textContent = years;
+        document.getElementById('outFireAge').textContent = currentAge;
+        document.getElementById('outFirePortfolio').textContent = fmtCurrency(currentPortfolio);
+    }
+
+    recalc();
+</script>
+
+</body>
+</html>

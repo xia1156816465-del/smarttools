@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost of Living Calculator - Simple &amp; Free Online Cost of Living Comparison</title>
+    <meta name="description" content="Cost of Living Calculator compares living expenses between US cities. See how much salary you need to maintain your lifestyle when relocating. Free and simple.">
+    <meta name="keywords" content="cost of living calculator, cost of living comparison, city cost comparison, salary comparison calculator, relocation calculator">
+    <link rel="canonical" href="https://smarttools.run/cost-of-living-calculator">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Cost of Living Calculator",
+        "url": "https://smarttools.run/cost-of-living-calculator",
+        "description": "Free online cost of living calculator to compare living expenses between US cities and determine the equivalent salary needed when relocating.",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All"
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "How is the cost of living calculated?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "The cost of living is calculated using a composite index based on the prices of housing, food, transportation, healthcare, utilities, and other goods and services. A score of 100 represents the national average. A city with a score of 120 is 20% more expensive than the national average."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "How do I calculate the equivalent salary in another city?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "Equivalent Salary = Current Salary &times; (Target City COL Index / Current City COL Index). For example, if you earn $80,000 in Dallas (COL 98) and move to San Francisco (COL 179), you need $80,000 &times; (179/98) = $146,122 to maintain the same lifestyle."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "What is the most expensive city in the US?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "San Francisco and New York City (Manhattan) are consistently the most expensive cities in the United States, with cost of living indexes roughly 70-80% above the national average. Housing costs are the primary driver of these high indexes."
+                }
+            },
+            {
+                "@type": "Question",
+                "name": "Does this calculator include state income tax differences?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "This cost of living calculator focuses on the cost of goods and services including housing, food, transportation, healthcare, and utilities. State income tax is not included in the index, so you should consider tax differences separately when comparing two cities in different states."
+                }
+            }
+        ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            color: #333333;
+            background-color: #ffffff;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        #page-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .breadcrumb {
+            font-size: 12px;
+            color: #666666;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .breadcrumb a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            font-size: 22px;
+            color: #222222;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 6px;
+            border-bottom: 2px solid #0066cc;
+        }
+
+        .calc-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .calc-table td {
+            padding: 7px 10px;
+            border: 1px solid #cccccc;
+            vertical-align: middle;
+        }
+
+        .calc-table .label-col {
+            width: 42%;
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333333;
+            font-size: 13px;
+        }
+
+        .calc-table .input-col {
+            width: 58%;
+        }
+
+        .calc-table .section-header td {
+            background-color: #e8e8e8;
+            font-weight: bold;
+            font-size: 13px;
+            color: #222222;
+            padding: 8px 10px;
+        }
+
+        .calc-table .output-label {
+            background-color: #fafafa;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .calc-table .output-value {
+            font-weight: bold;
+            color: #0066cc;
+            font-size: 14px;
+        }
+
+        .calc-table .cat-label {
+            font-size: 12px;
+            color: #555555;
+            padding-left: 18px;
+        }
+
+        .calc-table .cat-value {
+            font-size: 12px;
+            color: #0066cc;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 5px 8px;
+            border: 1px solid #cccccc;
+            font-size: 14px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #333333;
+            background-color: #ffffff;
+        }
+
+        input[type="number"]:focus, select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        .btn-calculate {
+            background-color: #0066cc;
+            color: #ffffff;
+            border: 1px solid #0055aa;
+            padding: 8px 28px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .btn-calculate:hover {
+            background-color: #0055aa;
+        }
+
+        .btn-row {
+            text-align: center;
+            padding: 12px 10px;
+        }
+
+        .error-msg {
+            color: #cc0000;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .seo-section {
+            border: 1px solid #dcdcdc;
+            padding: 20px 24px;
+            margin-top: 10px;
+            background-color: #fefefe;
+        }
+
+        .seo-section h2 {
+            font-size: 17px;
+            color: #222222;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 4px;
+            border-bottom: 1px solid #dcdcdc;
+        }
+
+        .seo-section h2:first-child {
+            margin-top: 0;
+        }
+
+        .seo-section h3 {
+            font-size: 15px;
+            color: #333333;
+            margin-top: 14px;
+            margin-bottom: 6px;
+        }
+
+        .seo-section p {
+            margin-bottom: 10px;
+            color: #444444;
+        }
+
+        .seo-section ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        .seo-section ul li {
+            margin-bottom: 4px;
+            color: #444444;
+        }
+
+        .formula-box {
+            background-color: #f8f8f8;
+            border: 1px solid #cccccc;
+            padding: 12px 16px;
+            margin: 10px 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 13px;
+            color: #333333;
+            overflow-x: auto;
+            white-space: pre;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #999999;
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid #dcdcdc;
+        }
+
+        .footer a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="page-wrap">
+
+    <div class="breadcrumb">
+        <a href="https://smarttools.run">Home</a> &gt; Cost of Living Calculator
+    </div>
+
+    <h1>&#x1F3D9; Cost of Living Calculator</h1>
+
+    <table class="calc-table" id="calcTable">
+        <tr class="section-header">
+            <td colspan="2">Compare Cities</td>
+        </tr>
+        <tr>
+            <td class="label-col">Current Annual Salary ($)</td>
+            <td class="input-col">
+                <input type="number" id="salary" value="80000" min="1" step="1" oninput="recalc()">
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Current City</td>
+            <td class="input-col">
+                <select id="fromCity" onchange="recalc()"></select>
+            </td>
+        </tr>
+        <tr>
+            <td class="label-col">Target City</td>
+            <td class="input-col">
+                <select id="toCity" onchange="recalc()"></select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" class="btn-row">
+                <button class="btn-calculate" onclick="recalc()">Compare</button>
+            </td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Overall Comparison</td>
+        </tr>
+        <tr>
+            <td class="output-label">Cost of Living Index Comparison</td>
+            <td class="output-value" id="outIndex">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Equivalent Salary Needed</td>
+            <td class="output-value" id="outEquivalent">--</td>
+        </tr>
+        <tr>
+            <td class="output-label">Cost Difference</td>
+            <td class="output-value" id="outDifference">--</td>
+        </tr>
+        <tr class="section-header">
+            <td colspan="2">Category Breakdown (Index: National Avg = 100)</td>
+        </tr>
+        <tr>
+            <td class="output-label cat-label">Housing</td>
+            <td class="output-value cat-value" id="outHousing">--</td>
+        </tr>
+        <tr>
+            <td class="output-label cat-label">Food &amp; Groceries</td>
+            <td class="output-value cat-value" id="outFood">--</td>
+        </tr>
+        <tr>
+            <td class="output-label cat-label">Transportation</td>
+            <td class="output-value cat-value" id="outTransport">--</td>
+        </tr>
+        <tr>
+            <td class="output-label cat-label">Healthcare</td>
+            <td class="output-value cat-value" id="outHealthcare">--</td>
+        </tr>
+        <tr>
+            <td class="output-label cat-label">Utilities</td>
+            <td class="output-value cat-value" id="outUtilities">--</td>
+        </tr>
+        <tr>
+            <td class="output-label cat-label">Miscellaneous</td>
+            <td class="output-value cat-value" id="outMisc">--</td>
+        </tr>
+    </table>
+
+    <div id="errorDisplay" class="error-msg" style="text-align:center; margin-bottom: 16px; display: none;"></div>
+
+    <div class="seo-section">
+
+        <h2>What is a Cost of Living Calculator?</h2>
+        <p>
+            A cost of living calculator is a tool that compares the cost of goods and services between two cities. It helps you understand how much more or less expensive one city is compared to another and calculates the equivalent salary you would need to maintain your current standard of living. This cost of living calculator covers 30 major US cities and breaks down expenses by category including housing, food, transportation, healthcare, and utilities.
+        </p>
+
+        <h2>How the Cost of Living Calculator Works</h2>
+        <p>
+            The cost of living calculator uses a composite index where 100 represents the national average. Each city has an overall index as well as category-specific indexes. The equivalent salary is calculated by comparing the indexes of the two cities.
+        </p>
+
+        <div class="formula-box">Equivalent Salary =
+  Current Salary &times; (Target City Index / Current City Index)
+
+Cost Difference =
+  (Target City Index / Current City Index - 1) &times; 100%
+
+Example: Moving from Dallas (98) to San Francisco (179)
+  Equivalent = $80,000 &times; (179 / 98) = $146,122
+  Cost Difference = +82.7%</div>
+
+        <p>
+            The cost of living calculator first looks up the overall index and category-specific indexes for both cities. It then calculates the equivalent salary and the percentage difference. The category breakdown shows which specific expenses drive the difference, with housing typically being the largest factor.
+        </p>
+
+        <h2>Key Factors in the Cost of Living</h2>
+
+        <h3>Housing Costs</h3>
+        <p>
+            Housing is usually the largest expense and the biggest driver of cost of living differences between cities. The cost of living calculator includes housing index data that reflects both rental and home purchase prices. Cities like San Francisco and New York have housing indexes more than double the national average.
+        </p>
+
+        <h3>Food and Groceries</h3>
+        <p>
+            Food costs vary by city due to differences in distribution costs, local wages, and market competition. The cost of living calculator breaks out food and grocery indexes separately so you can see how your grocery bill might change after a move.
+        </p>
+
+        <h3>Transportation</h3>
+        <p>
+            Transportation costs include gas prices, public transit fares, and vehicle maintenance. Cities with robust public transit systems like New York and Chicago may have higher overall costs but lower transportation expenses if you do not need a car. The cost of living calculator accounts for these differences.
+        </p>
+
+        <h3>Healthcare and Utilities</h3>
+        <p>
+            Healthcare costs vary significantly by region due to differences in provider availability and insurance market dynamics. Utility costs depend on climate, energy sources, and local regulations. The cost of living calculator includes separate indexes for both healthcare and utilities.
+        </p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>How is the cost of living calculated?</h3>
+        <p>
+            The cost of living is calculated using a composite index based on the prices of housing, food, transportation, healthcare, utilities, and miscellaneous goods and services. A score of 100 represents the national average. A city with a score of 120 is 20% more expensive than average. This cost of living calculator uses these indexes to compare cities.
+        </p>
+
+        <h3>How do I calculate the equivalent salary in another city?</h3>
+        <p>
+            Equivalent Salary = Current Salary &times; (Target City COL Index / Current City COL Index). For example, if you earn $80,000 in Dallas (COL 98) and are moving to San Francisco (COL 179), you need $80,000 &times; (179/98) = $146,122 to maintain the same standard of living.
+        </p>
+
+        <h3>What is the most expensive city in the US?</h3>
+        <p>
+            San Francisco and New York City (Manhattan) are consistently the most expensive cities in the United States, with overall cost of living indexes roughly 70-80% above the national average. Housing costs are the primary driver, with housing indexes more than double the national average in both cities.
+        </p>
+
+        <h3>Does this calculator include state income tax differences?</h3>
+        <p>
+            This cost of living calculator focuses on the cost of goods and services including housing, food, transportation, healthcare, and utilities. State income tax is not included in the index, so you should consider tax differences separately when comparing two cities in different states such as Texas (no income tax) and California.
+        </p>
+
+    </div>
+
+    <div class="footer">
+        &copy; 2026 <a href="https://smarttools.run">SmartTools.run</a> &mdash; Free Online Calculators
+    </div>
+
+</div>
+
+<script>
+    // Cost of Living Index data (National Average = 100)
+    // Each city has: overall index, housing, food, transportation, healthcare, utilities, misc
+    var cityData = {
+        'New York, NY':       { overall: 168, housing: 245, food: 120, transport: 135, healthcare: 115, utilities: 130, misc: 125 },
+        'San Francisco, CA':  { overall: 179, housing: 280, food: 118, transport: 130, healthcare: 125, utilities: 120, misc: 128 },
+        'Los Angeles, CA':    { overall: 148, housing: 210, food: 110, transport: 128, healthcare: 108, utilities: 115, misc: 112 },
+        'Chicago, IL':        { overall: 106, housing: 120, food: 102, transport: 108, healthcare: 102, utilities: 98, misc: 104 },
+        'Houston, TX':        { overall: 95, housing: 88, food: 96, transport: 95, healthcare: 95, utilities: 100, misc: 98 },
+        'Phoenix, AZ':        { overall: 103, housing: 108, food: 100, transport: 100, healthcare: 98, utilities: 105, misc: 102 },
+        'Philadelphia, PA':   { overall: 105, housing: 108, food: 104, transport: 106, healthcare: 102, utilities: 108, misc: 103 },
+        'San Diego, CA':      { overall: 147, housing: 215, food: 108, transport: 120, healthcare: 105, utilities: 118, misc: 110 },
+        'Dallas, TX':         { overall: 98, housing: 95, food: 98, transport: 97, healthcare: 100, utilities: 102, misc: 99 },
+        'Austin, TX':         { overall: 108, housing: 125, food: 100, transport: 98, healthcare: 100, utilities: 100, misc: 105 },
+        'Seattle, WA':        { overall: 145, housing: 210, food: 112, transport: 115, healthcare: 118, utilities: 95, misc: 115 },
+        'Boston, MA':         { overall: 148, housing: 210, food: 115, transport: 110, healthcare: 115, utilities: 125, misc: 118 },
+        'Miami, FL':          { overall: 113, housing: 135, food: 108, transport: 105, healthcare: 102, utilities: 105, misc: 106 },
+        'Atlanta, GA':        { overall: 99, housing: 100, food: 98, transport: 100, healthcare: 100, utilities: 95, misc: 100 },
+        'Denver, CO':         { overall: 116, housing: 142, food: 104, transport: 102, healthcare: 100, utilities: 98, misc: 108 },
+        'Portland, OR':       { overall: 122, housing: 152, food: 105, transport: 108, healthcare: 105, utilities: 92, misc: 110 },
+        'Nashville, TN':      { overall: 96, housing: 100, food: 96, transport: 92, healthcare: 92, utilities: 98, misc: 96 },
+        'Charlotte, NC':      { overall: 95, housing: 96, food: 96, transport: 93, healthcare: 100, utilities: 96, misc: 95 },
+        'Minneapolis, MN':    { overall: 102, housing: 105, food: 102, transport: 100, healthcare: 105, utilities: 100, misc: 102 },
+        'Tampa, FL':          { overall: 97, housing: 100, food: 100, transport: 95, healthcare: 96, utilities: 100, misc: 96 },
+        'Orlando, FL':        { overall: 98, housing: 102, food: 100, transport: 96, healthcare: 96, utilities: 100, misc: 97 },
+        'Las Vegas, NV':      { overall: 103, housing: 112, food: 102, transport: 105, healthcare: 95, utilities: 108, misc: 100 },
+        'Detroit, MI':        { overall: 91, housing: 78, food: 95, transport: 98, healthcare: 98, utilities: 100, misc: 95 },
+        'Pittsburgh, PA':     { overall: 93, housing: 85, food: 98, transport: 98, healthcare: 95, utilities: 102, misc: 95 },
+        'St. Louis, MO':      { overall: 88, housing: 72, food: 96, transport: 92, healthcare: 95, utilities: 98, misc: 94 },
+        'Kansas City, MO':    { overall: 90, housing: 78, food: 96, transport: 92, healthcare: 98, utilities: 100, misc: 95 },
+        'Cleveland, OH':      { overall: 85, housing: 62, food: 95, transport: 92, healthcare: 92, utilities: 100, misc: 94 },
+        'Indianapolis, IN':   { overall: 89, housing: 76, food: 94, transport: 92, healthcare: 95, utilities: 98, misc: 94 },
+        'Columbus, OH':       { overall: 91, housing: 82, food: 96, transport: 94, healthcare: 95, utilities: 100, misc: 95 },
+        'Washington, DC':     { overall: 142, housing: 200, food: 112, transport: 112, healthcare: 102, utilities: 110, misc: 115 }
+    };
+
+    function fmtCurrency(amount) {
+        return '$' + amount.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    }
+
+    function initCityDropdowns() {
+        var cities = Object.keys(cityData).sort();
+
+        var fromSelect = document.getElementById('fromCity');
+        var toSelect = document.getElementById('toCity');
+
+        for (var i = 0; i < cities.length; i++) {
+            var opt1 = document.createElement('option');
+            opt1.value = cities[i];
+            opt1.textContent = cities[i];
+            fromSelect.appendChild(opt1);
+
+            var opt2 = document.createElement('option');
+            opt2.value = cities[i];
+            opt2.textContent = cities[i];
+            toSelect.appendChild(opt2);
+        }
+
+        fromSelect.value = 'Dallas, TX';
+        toSelect.value = 'San Francisco, CA';
+    }
+
+    function recalc() {
+        var salary = parseFloat(document.getElementById('salary').value);
+        var fromCity = document.getElementById('fromCity').value;
+        var toCity = document.getElementById('toCity').value;
+
+        var errorDiv = document.getElementById('errorDisplay');
+        errorDiv.style.display = 'none';
+        errorDiv.textContent = '';
+
+        var mainIds = ['outIndex', 'outEquivalent', 'outDifference'];
+        var catIds = ['outHousing', 'outFood', 'outTransport', 'outHealthcare', 'outUtilities', 'outMisc'];
+        for (var i = 0; i < mainIds.length; i++) {
+            document.getElementById(mainIds[i]).textContent = '--';
+        }
+        for (var j = 0; j < catIds.length; j++) {
+            document.getElementById(catIds[j]).textContent = '--';
+        }
+
+        if (isNaN(salary) || salary <= 0) {
+            errorDiv.textContent = 'Please enter a valid positive salary amount.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        if (fromCity === toCity) {
+            errorDiv.textContent = 'Please select two different cities to compare.';
+            errorDiv.style.display = 'block';
+            return;
+        }
+
+        var fromData = cityData[fromCity];
+        var toData = cityData[toCity];
+
+        var fromIndex = fromData.overall;
+        var toIndex = toData.overall;
+
+        var equivalentSalary = salary * (toIndex / fromIndex);
+        var costDifference = ((toIndex / fromIndex) - 1) * 100;
+
+        document.getElementById('outIndex').textContent =
+            fromCity + ': ' + fromIndex + '  |  ' + toCity + ': ' + toIndex + '  (National Avg = 100)';
+
+        document.getElementById('outEquivalent').textContent = fmtCurrency(equivalentSalary);
+
+        if (costDifference > 0) {
+            document.getElementById('outDifference').textContent =
+                toCity + ' is ' + costDifference.toFixed(1) + '% more expensive than ' + fromCity;
+        } else if (costDifference < 0) {
+            document.getElementById('outDifference').textContent =
+                toCity + ' is ' + Math.abs(costDifference).toFixed(1) + '% cheaper than ' + fromCity;
+        } else {
+            document.getElementById('outDifference').textContent = 'Both cities have the same cost of living';
+        }
+
+        // Category breakdown
+        var categories = [
+            { id: 'outHousing', key: 'housing', label: 'Housing' },
+            { id: 'outFood', key: 'food', label: 'Food & Groceries' },
+            { id: 'outTransport', key: 'transport', label: 'Transportation' },
+            { id: 'outHealthcare', key: 'healthcare', label: 'Healthcare' },
+            { id: 'outUtilities', key: 'utilities', label: 'Utilities' },
+            { id: 'outMisc', key: 'misc', label: 'Miscellaneous' }
+        ];
+
+        for (var k = 0; k < categories.length; k++) {
+            var cat = categories[k];
+            var fromVal = fromData[cat.key];
+            var toVal = toData[cat.key];
+            var arrow = toVal > fromVal ? ' &#9650;' : (toVal < fromVal ? ' &#9660;' : '');
+            document.getElementById(cat.id).innerHTML =
+                fromCity + ': <b>' + fromVal + '</b> &rarr; ' + toCity + ': <b>' + toVal + '</b>' + arrow;
+        }
+    }
+
+    initCityDropdowns();
+    recalc();
+</script>
+
+</body>
+</html>
