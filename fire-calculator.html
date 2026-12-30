@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIRE Number Calculator | SmartTools</title>
+  <meta name="description" content="Find how much you need to invest to cover your annual expenses using the 4% rule, and estimate your years to freedom.">
+  <link rel="canonical" href="https://smarttools.run/fire-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://smarttools.run/fire-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://smarttools.run/fire-calculator.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-tool="fire-calculator">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">🧮</span><span>Smart<span style="color:var(--cta-hover)">Tools</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="index.html#tax-pricing">Tax &amp; Pricing</a>
+        <a href="index.html#loans-housing">Loans</a>
+        <a href="index.html#investing">Investing</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#tool">Calculate Now →</a>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true"></button>
+        <div class="lang-menu" id="lang-menu"></div>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>FIRE Number Calculator (Financial Independence)</h1>
+      <p class="hero-sub">Find how much you need to invest to cover your annual expenses using the 4% rule, and estimate your years to freedom.</p>
+      <div class="hero-badges-row">
+        <span class="hero-badge">Classic 4% rule</span>
+        <span class="hero-badge">Lean FIRE</span>
+        <span class="hero-badge">Fat FIRE</span>
+      </div>
+      <div class="hero-cta-wrap">
+        <a class="btn btn-primary btn-lg" href="#tool">Open Calculator →</a>
+      </div>
+      <div class="hero-checks"><span>100% Free</span><span>100% On-Device</span><span>Instant Result</span><span>No Sign-Up</span></div>
+    </div>
+    <div class="hero-ad">Advertisement</div>
+    <svg class="hero-wave" viewBox="0 0 1440 46" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46L360 12C720 -22 1080 34 1440 8V46H0Z" fill="#FFFDF2"/></svg>
+  </section>
+
+  <main class="wrap">
+    <section class="tool-section" id="tool">
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <h2 class="tool-card-title"><span class="dot"></span>FIRE Number Calculator</h2>
+        </div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div class="step-titles">
+              <h3>Select a Preset</h3>
+              <p>Choose a ready-made scenario, then fine-tune the values below.</p>
+            </div>
+          </div>
+          <div class="preset-grid" id="tool-presets"></div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div class="step-titles">
+              <h3>Enter Your Numbers</h3>
+              <p>Results update instantly as you type. All calculations stay on your device.</p>
+            </div>
+          </div>
+          <div class="tool-grid">
+            <div>
+              <h4 class="panel-title">Your Inputs</h4>
+              <div id="tool-fields"></div>
+            </div>
+            <div>
+              <h4 class="panel-title">Result</h4>
+              <div class="result-panel">
+                <div class="hero-result">
+                  <div class="label">Result</div>
+                  <div class="value" id="res-value">--</div>
+                  <div class="sub" id="res-sub">--</div>
+                </div>
+                <table class="result-table"><tbody id="res-table"></tbody></table>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-sm" id="act-sample">Load Sample</button>
+            <button type="button" class="btn btn-sm" id="act-copy">Copy Summary</button>
+            <button type="button" class="btn btn-sm" id="act-share">Share Link</button>
+            <button type="button" class="btn btn-sm" id="act-clear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="728x90">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/5dbef5c2dcb5e44f3daa48cd0acdc19d"></script>
+      <div id="container-5dbef5c2dcb5e44f3daa48cd0acdc19d"></div></div>
+    </div>
+
+    <section class="section" id="scenarios">
+      <h2 class="section-title">Common Scenarios &amp; Quick Reference</h2>
+      <p class="section-sub">Ready-to-use examples for this calculator. Tap any card to load it straight into the tool above.</p>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🔥</span><div><div class="sc-name">Classic 4% rule</div><div class="sc-sub">expense · 4% · 1500 · 7%</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Expense</span> 40000</li>
+            <li><span class="spec-k">Swr</span> 4%</li>
+            <li><span class="spec-k">Saving</span> 1500</li>
+            <li><span class="spec-k">Ret</span> 7%</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="0" data-label="Classic 4% rule">Use this preset <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">⚡</span><div><div class="sc-name">Lean FIRE · $25k/yr</div><div class="sc-sub">expense · 4% · 1000 · 7%</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Expense</span> 25000</li>
+            <li><span class="spec-k">Swr</span> 4%</li>
+            <li><span class="spec-k">Saving</span> 1000</li>
+            <li><span class="spec-k">Ret</span> 7%</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="1" data-label="Lean FIRE · $25k/yr">Use this preset <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🎯</span><div><div class="sc-name">Fat FIRE · $100k/yr</div><div class="sc-sub">expense · 3.5% · 4000 · 7%</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Expense</span> 100000</li>
+            <li><span class="spec-k">Swr</span> 3.5%</li>
+            <li><span class="spec-k">Saving</span> 4000</li>
+            <li><span class="spec-k">Ret</span> 7%</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="2" data-label="Fat FIRE · $100k/yr">Use this preset <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step"><span class="step-num-sm">1</span><h4>Pick a preset</h4><p>Start from a real example or tap a scenario card below the tool.</p></div>
+        <div class="step"><span class="step-num-sm">2</span><h4>Adjust your numbers</h4><p>Enter your own values — the result recalculates instantly as you type.</p></div>
+        <div class="step"><span class="step-num-sm">3</span><h4>Copy or share</h4><p>Grab a plain-text summary or a shareable link with your inputs baked in.</p></div>
+      </div>
+      <div class="info-box">
+        <h4>Formula &amp; notes</h4>
+        <div class="formula">FIRE number = Annual expenses ÷ Safe withdrawal rate
+Then project portfolio growth month by month until target is reached.</div>
+        <ul><li>All calculations run locally in your browser. Nothing you type is uploaded or stored.</li></ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Related Tools</h2>
+      <p class="section-sub">More investing calculators — explore without leaving SmartTools.</p>
+      <div class="related-grid">
+        <a class="tool-mini" href="compound-interest-calculator.html"><span class="mini-ico">🌱</span><span class="mini-name">Compound Interest</span><span class="mini-desc">Investing</span></a>
+        <a class="tool-mini" href="roi-calculator.html"><span class="mini-ico">📊</span><span class="mini-name">ROI</span><span class="mini-desc">Investing</span></a>
+        <a class="tool-mini" href="future-value-calculator.html"><span class="mini-ico">📅</span><span class="mini-name">Future Value</span><span class="mini-desc">Investing</span></a>
+        <a class="tool-mini" href="final-price-calculator.html"><span class="mini-ico">🧮</span><span class="mini-name">Final Price After Discount &amp; Tax</span><span class="mini-desc">Tax &amp; Pricing</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">What is the 4% rule? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">A guideline suggesting you can withdraw 4% of your portfolio in the first year of retirement and adjust for inflation thereafter, with a high chance of the money lasting 30 years.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">What is Lean / Fat FIRE? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Lean FIRE aims for a frugal lifestyle with lower annual expenses; Fat FIRE targets a higher spending level and therefore a larger portfolio.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="300x250">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script>
+  atOptions = {
+    'key' : '85e52c201d8156ecc9d894ae62779705',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+      <script data-cfasync="false" src="https://bauval.org/22/85e52c201d8156ecc9d894ae62779705"></script></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 SmartTools.run · Simple, fast, free calculators.</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="#tool">Tool</a>
+        <a href="final-price-calculator.html">Final Price</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-ad-pop>Support us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/tool-defs.js"></script>
+  <script src="assets/js/tool-engine.js"></script>
+  <script src="assets/js/ads.js"></script>
+</body>
+</html>

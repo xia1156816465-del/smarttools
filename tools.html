@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartTools — Free Instant Calculators for Tax, Loans, Investing &amp; Math</title>
+  <meta name="description" content="Fast, free, privacy-first calculators for discount & tax, loans, mortgages, compound interest, FIRE, salary, averages and everyday math. Pre-filled examples, no sign-up.">
+  <link rel="canonical" href="https://smarttools.run/">
+  <link rel="alternate" hreflang="x-default" href="https://smarttools.run/">
+  <link rel="alternate" hreflang="en" href="https://smarttools.run/">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">🧮</span><span>Smart<span style="color:var(--cta-hover)">Tools</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="index.html#tax-pricing">Tax &amp; Pricing</a>
+        <a href="index.html#loans-housing">Loans</a>
+        <a href="index.html#investing">Investing</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#tool">Calculate Now →</a>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true"></button>
+        <div class="lang-menu" id="lang-menu"></div>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Free Calculators That Give You the Answer Instantly</h1>
+      <p class="hero-sub">Pick a tool, see a real example right away, and get a clear breakdown. Everything runs in your browser — no sign-up, no data collected.</p>
+      <div class="hero-badges-row">
+        <span class="hero-badge">Final Price</span>
+        <span class="hero-badge">Split Bill</span>
+        <span class="hero-badge">Salary</span>
+        <span class="hero-badge">Compound Interest</span>
+        <span class="hero-badge">FIRE</span>
+        <span class="hero-badge">Loans</span>
+        <span class="hero-badge">Mortgage</span>
+        <span class="hero-badge">Average</span>
+      </div>
+      <div class="hero-cta-wrap">
+        <a class="btn btn-primary btn-lg" href="final-price-calculator.html#tool">Try Final Price Calculator →</a>
+      </div>
+      <div class="hero-checks"><span>100% Free</span><span>100% On-Device</span><span>Instant Result</span><span>No Sign-Up</span></div>
+    </div>
+    <div class="hero-ad">Advertisement</div>
+    <svg class="hero-wave" viewBox="0 0 1440 46" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46L360 12C720 -22 1080 34 1440 8V46H0Z" fill="#FFFDF2"/></svg>
+  </section>
+
+  <main class="wrap">
+    <div class="filter-bar">
+      <div class="cat-tabs" id="cat-tabs">
+        <button type="button" class="cat-tab active" data-cat="all">All</button>
+        <button type="button" class="cat-tab" data-cat="tax-pricing">Tax &amp; Pricing</button>
+        <button type="button" class="cat-tab" data-cat="loans-housing">Loans &amp; Housing</button>
+        <button type="button" class="cat-tab" data-cat="investing">Investing</button>
+        <button type="button" class="cat-tab" data-cat="everyday-math">Everyday Math</button>
+      </div>
+      <div class="search-box">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="tool-search" placeholder="Search tools..." aria-label="Search tools">
+      </div>
+    </div>
+
+    <div id="popular" data-category="popular">
+      <div class="group-heading">⭐ Most Popular <span class="pill">8</span></div>
+      <div class="tool-grid-cards">
+        <a class="tool-card-link featured" href="final-price-calculator.html" data-slug="final-price-calculator" data-cat="tax-pricing" data-name="final price after discount &amp; tax" data-desc="exact checkout price with discount + sales tax breakdown.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🧮</span>
+          <span class="card-name">Final Price After Discount &amp; Tax</span>
+          <span class="card-desc">Exact checkout price with discount + sales tax breakdown.</span>
+        </a>
+        <a class="tool-card-link featured" href="split-bill-calculator.html" data-slug="split-bill-calculator" data-cat="everyday-math" data-name="split bill calculator" data-desc="split any bill evenly across people, including tip and tax, with exact per-person amounts and rounding.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🧾</span>
+          <span class="card-name">Split Bill</span>
+          <span class="card-desc">Split any bill evenly across people, including tip and tax, with exact per-person amounts and rounding.</span>
+        </a>
+        <a class="tool-card-link featured" href="salary-calculator.html" data-slug="salary-calculator" data-cat="everyday-math" data-name="salary take-home calculator" data-desc="convert an annual salary into monthly gross, estimated tax and net take-home pay. ideal for offers and job comparisons.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">💼</span>
+          <span class="card-name">Salary Take-Home</span>
+          <span class="card-desc">Convert an annual salary into monthly gross, estimated tax and net take-home pay.</span>
+        </a>
+        <a class="tool-card-link featured" href="compound-interest-calculator.html" data-slug="compound-interest-calculator" data-cat="investing" data-name="compound interest calculator" data-desc="see how your money grows with monthly compounding and recurring contributions. includes a ready-to-run fire-style example.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🌱</span>
+          <span class="card-name">Compound Interest</span>
+          <span class="card-desc">See how your money grows with monthly compounding and recurring contributions.</span>
+        </a>
+        <a class="tool-card-link featured" href="fire-calculator.html" data-slug="fire-calculator" data-cat="investing" data-name="fire number calculator" data-desc="find how much you need to invest to cover your annual expenses using the 4% rule, and estimate your years to freedom.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🔥</span>
+          <span class="card-name">FIRE Number</span>
+          <span class="card-desc">Find how much you need to invest to cover your annual expenses using the 4% rule, and estimate your years to freedom.</span>
+        </a>
+        <a class="tool-card-link featured" href="tax-exclusive-calculator.html" data-slug="tax-exclusive-calculator" data-cat="tax-pricing" data-name="tax exclusive price calculator" data-desc="reverse a tax-inclusive price to find the amount before sales tax and the exact tax portion. instant, private, pre-filled.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🧾</span>
+          <span class="card-name">Tax Exclusive Price</span>
+          <span class="card-desc">Reverse a tax-inclusive price to find the amount before sales tax and the exact tax portion.</span>
+        </a>
+        <a class="tool-card-link featured" href="average-calculator.html" data-slug="average-calculator" data-cat="everyday-math" data-name="average calculator" data-desc="paste any list of numbers to get the mean, median, sum, min and max instantly. pre-loaded with sample data.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">📐</span>
+          <span class="card-name">Average</span>
+          <span class="card-desc">Paste any list of numbers to get the mean, median, sum, min and max instantly.</span>
+        </a>
+        <a class="tool-card-link featured" href="loan-payment-calculator.html" data-slug="loan-payment-calculator" data-cat="loans-housing" data-name="loan payment calculator" data-desc="estimate monthly payments, total interest and payoff cost for any personal, auto or student loan. pre-filled example.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🏦</span>
+          <span class="card-name">Loan Payment</span>
+          <span class="card-desc">Estimate monthly payments, total interest and payoff cost for any personal, auto or student loan.</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="tax-pricing" data-category="tax-pricing">
+      <div class="group-heading">🏷️ Tax & Pricing <span class="pill">8</span></div>
+      <div class="tool-grid-cards">
+        <a class="tool-card-link featured" href="final-price-calculator.html" data-slug="final-price-calculator" data-cat="tax-pricing" data-name="final price after discount &amp; tax" data-desc="exact checkout price with discount + sales tax breakdown.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🧮</span>
+          <span class="card-name">Final Price After Discount &amp; Tax</span>
+          <span class="card-desc">Exact checkout price with discount + sales tax breakdown.</span>
+        </a>
+        <a class="tool-card-link featured" href="tax-exclusive-calculator.html" data-slug="tax-exclusive-calculator" data-cat="tax-pricing" data-name="tax exclusive price calculator" data-desc="reverse a tax-inclusive price to find the amount before sales tax and the exact tax portion. instant, private, pre-filled.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🧾</span>
+          <span class="card-name">Tax Exclusive Price</span>
+          <span class="card-desc">Reverse a tax-inclusive price to find the amount before sales tax and the exact tax portion.</span>
+        </a>
+        <a class="tool-card-link" href="additional-tax-calculator.html" data-slug="additional-tax-calculator" data-cat="tax-pricing" data-name="additional tax calculator" data-desc="stack a second tax on top of the first — ideal for combined state + local sales tax or layered fees. pre-filled example included.">
+          
+          <span class="card-ico">➕</span>
+          <span class="card-name">Additional Tax</span>
+          <span class="card-desc">Stack a second tax on top of the first — ideal for combined state + local sales tax or layered fees.</span>
+        </a>
+        <a class="tool-card-link" href="discount-calculator.html" data-slug="discount-calculator" data-cat="tax-pricing" data-name="discount calculator" data-desc="find the sale price, amount saved and effective discount in one click. includes ready-to-use presets and a shareable link.">
+          
+          <span class="card-ico">🏷️</span>
+          <span class="card-name">Discount</span>
+          <span class="card-desc">Find the sale price, amount saved and effective discount in one click.</span>
+        </a>
+        <a class="tool-card-link" href="vat-calculator.html" data-slug="vat-calculator" data-cat="tax-pricing" data-name="vat calculator" data-desc="add vat to a net price or extract vat from a gross price. supports standard, reduced and zero rates with one-click presets.">
+          
+          <span class="card-ico">🇪🇺</span>
+          <span class="card-name">VAT</span>
+          <span class="card-desc">Add VAT to a net price or extract VAT from a gross price.</span>
+        </a>
+        <a class="tool-card-link" href="tip-calculator.html" data-slug="tip-calculator" data-cat="tax-pricing" data-name="tip calculator" data-desc="calculate tip, tax and the exact amount per person in seconds. perfect for restaurants and group dining.">
+          
+          <span class="card-ico">🍽️</span>
+          <span class="card-name">Tip</span>
+          <span class="card-desc">Calculate tip, tax and the exact amount per person in seconds.</span>
+        </a>
+        <a class="tool-card-link" href="profit-margin-calculator.html" data-slug="profit-margin-calculator" data-cat="tax-pricing" data-name="profit margin calculator" data-desc="work out gross profit, margin percentage and markup from cost and selling price. essential for pricing decisions.">
+          
+          <span class="card-ico">📈</span>
+          <span class="card-name">Profit Margin</span>
+          <span class="card-desc">Work out gross profit, margin percentage and markup from cost and selling price.</span>
+        </a>
+        <a class="tool-card-link" href="markup-calculator.html" data-slug="markup-calculator" data-cat="tax-pricing" data-name="markup calculator" data-desc="turn a cost and a target markup into the right selling price, with profit and resulting margin shown live.">
+          
+          <span class="card-ico">💰</span>
+          <span class="card-name">Markup</span>
+          <span class="card-desc">Turn a cost and a target markup into the right selling price, with profit and resulting margin shown live.</span>
+        </a>
+      </div>
+    </div>
+    <div id="loans-housing" data-category="loans-housing">
+      <div class="group-heading">🏠 Loans & Housing <span class="pill">5</span></div>
+      <div class="tool-grid-cards">
+        <a class="tool-card-link featured" href="loan-payment-calculator.html" data-slug="loan-payment-calculator" data-cat="loans-housing" data-name="loan payment calculator" data-desc="estimate monthly payments, total interest and payoff cost for any personal, auto or student loan. pre-filled example.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🏦</span>
+          <span class="card-name">Loan Payment</span>
+          <span class="card-desc">Estimate monthly payments, total interest and payoff cost for any personal, auto or student loan.</span>
+        </a>
+        <a class="tool-card-link" href="mortgage-calculator.html" data-slug="mortgage-calculator" data-cat="loans-housing" data-name="mortgage calculator" data-desc="estimate monthly principal &amp; interest plus property tax and insurance, and see total interest over the loan term.">
+          
+          <span class="card-ico">🏠</span>
+          <span class="card-name">Mortgage</span>
+          <span class="card-desc">Estimate monthly principal &amp; interest plus property tax and insurance, and see total interest over the loan term.</span>
+        </a>
+        <a class="tool-card-link" href="apr-calculator.html" data-slug="apr-calculator" data-cat="loans-housing" data-name="apr calculator" data-desc="reverse a monthly payment back into the true annual percentage rate (apr). useful for verifying lender quotes.">
+          
+          <span class="card-ico">🔍</span>
+          <span class="card-name">APR</span>
+          <span class="card-desc">Reverse a monthly payment back into the true annual percentage rate (APR).</span>
+        </a>
+        <a class="tool-card-link" href="debt-to-income-calculator.html" data-slug="debt-to-income-calculator" data-cat="loans-housing" data-name="debt-to-income ratio calculator" data-desc="see what share of your gross monthly income goes to debt, and how much room you have for a new loan. lenders commonly look for ≤ 43%.">
+          
+          <span class="card-ico">⚖️</span>
+          <span class="card-name">Debt-to-Income Ratio</span>
+          <span class="card-desc">See what share of your gross monthly income goes to debt, and how much room you have for a new loan.</span>
+        </a>
+        <a class="tool-card-link" href="refinance-calculator.html" data-slug="refinance-calculator" data-cat="loans-housing" data-name="refinance calculator" data-desc="compare your current loan against a new rate and term, including closing costs and break-even time.">
+          
+          <span class="card-ico">🔄</span>
+          <span class="card-name">Refinance</span>
+          <span class="card-desc">Compare your current loan against a new rate and term, including closing costs and break-even time.</span>
+        </a>
+      </div>
+    </div>
+    <div id="investing" data-category="investing">
+      <div class="group-heading">📈 Investing <span class="pill">5</span></div>
+      <div class="tool-grid-cards">
+        <a class="tool-card-link featured" href="compound-interest-calculator.html" data-slug="compound-interest-calculator" data-cat="investing" data-name="compound interest calculator" data-desc="see how your money grows with monthly compounding and recurring contributions. includes a ready-to-run fire-style example.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🌱</span>
+          <span class="card-name">Compound Interest</span>
+          <span class="card-desc">See how your money grows with monthly compounding and recurring contributions.</span>
+        </a>
+        <a class="tool-card-link featured" href="fire-calculator.html" data-slug="fire-calculator" data-cat="investing" data-name="fire number calculator" data-desc="find how much you need to invest to cover your annual expenses using the 4% rule, and estimate your years to freedom.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🔥</span>
+          <span class="card-name">FIRE Number</span>
+          <span class="card-desc">Find how much you need to invest to cover your annual expenses using the 4% rule, and estimate your years to freedom.</span>
+        </a>
+        <a class="tool-card-link" href="roi-calculator.html" data-slug="roi-calculator" data-cat="investing" data-name="roi calculator" data-desc="measure the profitability of an investment including extra contributions and income. clear percentage and dollar gain.">
+          
+          <span class="card-ico">📊</span>
+          <span class="card-name">ROI</span>
+          <span class="card-desc">Measure the profitability of an investment including extra contributions and income.</span>
+        </a>
+        <a class="tool-card-link" href="future-value-calculator.html" data-slug="future-value-calculator" data-cat="investing" data-name="future value calculator" data-desc="project what a lump sum plus annual contributions will be worth at a given rate over time.">
+          
+          <span class="card-ico">📅</span>
+          <span class="card-name">Future Value</span>
+          <span class="card-desc">Project what a lump sum plus annual contributions will be worth at a given rate over time.</span>
+        </a>
+        <a class="tool-card-link" href="dividend-yield-calculator.html" data-slug="dividend-yield-calculator" data-cat="investing" data-name="dividend yield calculator" data-desc="calculate dividend yield from share price and annual dividend per share, plus your annual income from shares owned.">
+          
+          <span class="card-ico">💵</span>
+          <span class="card-name">Dividend Yield</span>
+          <span class="card-desc">Calculate dividend yield from share price and annual dividend per share, plus your annual income from shares owned.</span>
+        </a>
+      </div>
+    </div>
+    <div id="everyday-math" data-category="everyday-math">
+      <div class="group-heading">📐 Everyday Math <span class="pill">5</span></div>
+      <div class="tool-grid-cards">
+        <a class="tool-card-link featured" href="salary-calculator.html" data-slug="salary-calculator" data-cat="everyday-math" data-name="salary take-home calculator" data-desc="convert an annual salary into monthly gross, estimated tax and net take-home pay. ideal for offers and job comparisons.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">💼</span>
+          <span class="card-name">Salary Take-Home</span>
+          <span class="card-desc">Convert an annual salary into monthly gross, estimated tax and net take-home pay.</span>
+        </a>
+        <a class="tool-card-link featured" href="average-calculator.html" data-slug="average-calculator" data-cat="everyday-math" data-name="average calculator" data-desc="paste any list of numbers to get the mean, median, sum, min and max instantly. pre-loaded with sample data.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">📐</span>
+          <span class="card-name">Average</span>
+          <span class="card-desc">Paste any list of numbers to get the mean, median, sum, min and max instantly.</span>
+        </a>
+        <a class="tool-card-link featured" href="split-bill-calculator.html" data-slug="split-bill-calculator" data-cat="everyday-math" data-name="split bill calculator" data-desc="split any bill evenly across people, including tip and tax, with exact per-person amounts and rounding.">
+          <span class="card-flag">Popular</span>
+          <span class="card-ico">🧾</span>
+          <span class="card-name">Split Bill</span>
+          <span class="card-desc">Split any bill evenly across people, including tip and tax, with exact per-person amounts and rounding.</span>
+        </a>
+        <a class="tool-card-link" href="percentage-calculator.html" data-slug="percentage-calculator" data-cat="everyday-math" data-name="percentage calculator" data-desc="quickly find x% of a number, or what percent one number is of another. two everyday modes in one clean tool.">
+          
+          <span class="card-ico">％</span>
+          <span class="card-name">Percentage</span>
+          <span class="card-desc">Quickly find X% of a number, or what percent one number is of another.</span>
+        </a>
+        <a class="tool-card-link" href="unit-price-calculator.html" data-slug="unit-price-calculator" data-cat="everyday-math" data-name="unit price comparison calculator" data-desc="find the better deal by comparing price per unit (per ounce, per kg, per item) between two options.">
+          
+          <span class="card-ico">🛒</span>
+          <span class="card-name">Unit Price Comparison</span>
+          <span class="card-desc">Find the better deal by comparing price per unit (per ounce, per kg, per item) between two options.</span>
+        </a>
+      </div>
+    </div>
+    <div class="empty-state" id="empty-state">No tools match your search.</div>
+
+    <div class="ad-slot" data-ad="728x90">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/5dbef5c2dcb5e44f3daa48cd0acdc19d"></script>
+      <div id="container-5dbef5c2dcb5e44f3daa48cd0acdc19d"></div></div>
+    </div>
+
+    <div class="ad-slot" data-ad="300x250">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script>
+  atOptions = {
+    'key' : '85e52c201d8156ecc9d894ae62779705',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+      <script data-cfasync="false" src="https://bauval.org/22/85e52c201d8156ecc9d894ae62779705"></script></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 SmartTools.run · Simple, fast, free calculators.</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="#tool">Tool</a>
+        <a href="final-price-calculator.html">Final Price</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-ad-pop>Support us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll("#cat-tabs .cat-tab");
+      var search = document.getElementById("tool-search");
+      var groups = document.querySelectorAll("[data-category]");
+      var empty = document.getElementById("empty-state");
+      var activeCat = "all";
+
+      function apply() {
+        var q = (search.value || "").trim().toLowerCase();
+        var anyVisible = false;
+        groups.forEach(function (g) {
+          var cat = g.getAttribute("data-category");
+          var visibleCards = 0;
+          g.querySelectorAll(".tool-card-link").forEach(function (c) {
+            var matchCat = activeCat === "all" || c.getAttribute("data-cat") === activeCat;
+            var matchQ = !q || (c.getAttribute("data-name") + " " + c.getAttribute("data-desc")).indexOf(q) !== -1;
+            var show = matchCat && matchQ;
+            c.style.display = show ? "" : "none";
+            if (show) visibleCards++;
+          });
+          var showGroup = visibleCards > 0 && !(cat === "popular" && activeCat !== "all");
+          g.style.display = showGroup ? "" : "none";
+          if (showGroup) anyVisible = true;
+        });
+        empty.classList.toggle("show", !anyVisible);
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () {
+          tabs.forEach(function (x) { x.classList.remove("active"); });
+          t.classList.add("active");
+          activeCat = t.getAttribute("data-cat");
+          apply();
+        });
+      });
+      search.addEventListener("input", apply);
+    })();
+  </script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/ads.js"></script>
+</body>
+</html>

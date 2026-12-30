@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignResizer — Free Photo &amp; Signature Resizer for Govt Forms | SmartTools</title>
+  <meta name="description" content="Resize photo to 20KB–50KB and signature to 10KB–20KB for SSC, UPSC, Railway, Banking and all government exam forms. Free, instant, on-device, no registration.">
+  <link rel="canonical" href="https://smarttools.run/">
+  <link rel="alternate" hreflang="x-default" href="https://smarttools.run/">
+  <link rel="alternate" hreflang="en" href="https://smarttools.run/">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="resizer">
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">🧮</span><span>Smart<span style="color:var(--cta-hover)">Tools</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#tool">Resize Tool</a>
+        <a href="#exams">Exam Guide</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a href="tools.html">All Tools</a>
+        <a class="nav-cta" href="#tool">Resize Now →</a>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true"></button>
+        <div class="lang-menu" id="lang-menu"></div>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Dark Focus Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Resize Photo &amp; Signature for Government Job Forms in Seconds</h1>
+      <p class="hero-sub">SSC, UPSC, Railway, CET, Police &amp; Banking exams supported. Hit your exact KB or pixel size — 100% in your browser.</p>
+      <div class="hero-badges-row">
+        <span class="hero-badge">SSC</span>
+        <span class="hero-badge">UPSC</span>
+        <span class="hero-badge">Railway</span>
+        <span class="hero-badge">CET</span>
+        <span class="hero-badge">Police</span>
+        <span class="hero-badge">Banking</span>
+        <span class="hero-badge">IB</span>
+        <span class="hero-badge">NTA</span>
+      </div>
+      <div class="hero-cta-wrap">
+        <a class="btn btn-primary btn-lg" href="#tool">Upload &amp; Resize Now →</a>
+      </div>
+      <div class="hero-checks">
+        <span>100% Free</span><span>100% On-Device</span><span>Instant Download</span><span>JPG / PNG / WEBP / PDF</span>
+      </div>
+    </div>
+    <div class="hero-ad">Advertisement</div>
+    <svg class="hero-wave" viewBox="0 0 1440 46" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 46L360 12C720 -22 1080 34 1440 8V46H0Z" fill="#FFFDF2"/>
+    </svg>
+  </section>
+
+  <main class="wrap">
+    <!-- #tool: numbered-step workspace -->
+    <section class="tool-section" id="tool">
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <h2 class="tool-card-title"><span class="dot"></span>Photo &amp; Signature Resizer</h2>
+        </div>
+
+        <!-- Step 1: Upload Image -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div class="step-titles">
+              <h3>Upload Image</h3>
+              <p>Drag &amp; drop or click to select. JPG / PNG / WEBP, max 5MB.</p>
+            </div>
+          </div>
+          <div class="dropzone" id="dropzone">
+            <div class="dz-ico">📤</div>
+            <div class="dz-title">Drop image here or browse</div>
+            <div class="dz-sub">JPG, JPEG, PNG, WEBP · Max 5MB · Stays on your device</div>
+            <input type="file" id="rz-file" accept="image/jpeg,image/png,image/webp">
+          </div>
+          <div class="uploaded-bar" id="uploaded-bar">
+            <span>📎</span>
+            <span class="ub-name" id="ub-name">—</span>
+            <span class="ub-size" id="ub-size">—</span>
+            <button type="button" class="ub-clear" id="ub-clear">Reset sample</button>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- Step 2: Select Preset -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div class="step-titles">
+              <h3>Select Preset</h3>
+              <p>Choose the exam type or set custom size.</p>
+            </div>
+          </div>
+          <div class="photo-preset-grid" id="rz-presets">
+            <button type="button" class="photo-preset" data-preset="ssc_photo">
+              <span class="pp-ico">📷</span><span class="pp-name">SSC Photo</span><span class="pp-spec">20–50 KB</span>
+            </button>
+            <button type="button" class="photo-preset" data-preset="ssc_signature">
+              <span class="pp-ico">✍️</span><span class="pp-name">SSC Signature</span><span class="pp-spec">10–20 KB</span>
+            </button>
+            <button type="button" class="photo-preset" data-preset="passport">
+              <span class="pp-ico">🪪</span><span class="pp-name">Passport Size</span><span class="pp-spec">413×531px</span>
+            </button>
+            <button type="button" class="photo-preset" data-preset="upsc_photo">
+              <span class="pp-ico">🏛️</span><span class="pp-name">UPSC Photo</span><span class="pp-spec">200×230px</span>
+            </button>
+            <button type="button" class="photo-preset" data-preset="railway_photo">
+              <span class="pp-ico">🚂</span><span class="pp-name">Railway Photo</span><span class="pp-spec">20–50 KB</span>
+            </button>
+            <button type="button" class="photo-preset" data-preset="banking_exam">
+              <span class="pp-ico">🏦</span><span class="pp-name">Banking Exam</span><span class="pp-spec">20–50 KB</span>
+            </button>
+            <button type="button" class="photo-preset" data-preset="custom">
+              <span class="pp-ico">⚙️</span><span class="pp-name">Custom Size</span><span class="pp-spec">Set your KB</span>
+            </button>
+          </div>
+
+          <div class="custom-size-row" id="custom-size-row">
+            <div class="field"><label for="cw">Width (px)</label><div class="input-wrap"><input type="number" id="cw" min="1" value="200"></div></div>
+            <div class="field"><label for="ch">Height (px)</label><div class="input-wrap"><input type="number" id="ch" min="1" value="230"></div></div>
+            <div class="field"><label for="ckb">Target size (KB)</label><div class="input-wrap has-suffix"><input type="number" id="ckb" min="1" value="30"><span class="input-suffix">KB</span></div></div>
+          </div>
+
+          <div class="step-divider"></div>
+
+          <!-- Download format -->
+          <div class="step-block">
+            <h4 class="sub-label">Download Format</h4>
+            <div class="format-row" id="rz-formats">
+              <button type="button" class="format-btn active" data-format="JPG">JPG</button>
+              <button type="button" class="format-btn" data-format="PNG">PNG</button>
+              <button type="button" class="format-btn" data-format="WEBP">WEBP</button>
+              <button type="button" class="format-btn" data-format="PDF">PDF</button>
+            </div>
+          </div>
+
+          <div class="step-divider"></div>
+
+          <!-- Advanced options -->
+          <div class="step-block">
+            <h4 class="sub-label">Advanced Options</h4>
+            <div class="adv-checks">
+              <label class="adv-check"><input type="checkbox" id="opt-white" checked> White Background</label>
+              <label class="adv-check"><input type="checkbox" id="opt-trim"> Trim Whitespace (Signature)</label>
+              <label class="adv-check"><input type="checkbox" id="opt-dpi"> Set DPI to 300</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- Step 3: Preview & Download -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <div class="step-titles">
+              <h3>Preview &amp; Download</h3>
+              <p>Check your compressed result, then download in your chosen format.</p>
+            </div>
+          </div>
+          <div class="resize-grid">
+            <div class="preview-box" id="rz-preview"></div>
+            <div>
+              <div class="result-metrics">
+                <div class="rm-row"><span class="rm-k">Original</span><span class="rm-v" id="m-orig">—</span></div>
+                <div class="rm-row"><span class="rm-k">Resized output</span><span class="rm-v" id="m-out">—</span></div>
+                <div class="rm-row"><span class="rm-k">Format</span><span class="rm-v" id="m-fmt">—</span></div>
+                <div class="rm-row"><span class="rm-k">Size change</span><span class="rm-v" id="m-save">—</span></div>
+              </div>
+              <button type="button" class="btn btn-primary download-btn" id="rz-download">Download JPG</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adsterra slot A -->
+    <div class="ad-slot" data-ad="728x90">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/5dbef5c2dcb5e44f3daa48cd0acdc19d"></script>
+      <div id="container-5dbef5c2dcb5e44f3daa48cd0acdc19d"></div></div>
+    </div>
+
+    <!-- Exam size quick-reference matrix -->
+    <section class="section" id="exams">
+      <h2 class="section-title">Photo Size Requirements by Exam</h2>
+      <p class="section-sub">Quick reference guide for major government examinations. Tap any card to load its preset straight into the tool.</p>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">📷</span><div><div class="sc-name">SSC</div><div class="sc-sub">Staff Selection Commission</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">📷 Photo</span> 20–50 KB, JPEG, White BG</li>
+            <li><span class="spec-k">✍️ Signature</span> 10–20 KB, JPEG</li>
+            <li><span class="spec-k">📐 Size</span> 3.5×4.5 cm</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="ssc_photo" data-label="SSC Photo">Resize for SSC <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🏛️</span><div><div class="sc-name">UPSC</div><div class="sc-sub">Union Public Service Commission</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">📷 Photo</span> 20–300 KB, JPEG</li>
+            <li><span class="spec-k">✍️ Signature</span> 20–300 KB, JPEG</li>
+            <li><span class="spec-k">📐 Size</span> 200×230 px</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="upsc_photo" data-label="UPSC Photo">Resize for UPSC <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🚂</span><div><div class="sc-name">Railway</div><div class="sc-sub">RRB / RRC Exams</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">📷 Photo</span> 20–50 KB, JPEG</li>
+            <li><span class="spec-k">✍️ Signature</span> 10–20 KB, JPEG</li>
+            <li><span class="spec-k">📐 Size</span> 3.5×4.5 cm</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="railway_photo" data-label="Railway Photo">Resize for Railway <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🏦</span><div><div class="sc-name">Banking</div><div class="sc-sub">IBPS / SBI / RBI</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">📷 Photo</span> 20–50 KB, JPEG</li>
+            <li><span class="spec-k">✍️ Signature</span> 10–20 KB, JPEG</li>
+            <li><span class="spec-k">📐 Size</span> 200×230 px</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="banking_exam" data-label="Banking Exam">Resize for Banking <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🪪</span><div><div class="sc-name">Passport</div><div class="sc-sub">Passport / Visa Photos</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">📐 Size</span> 413×531 px</li>
+            <li><span class="spec-k">🎨 Format</span> JPEG, White BG</li>
+            <li><span class="spec-k">🖨️ Print</span> 35×45 mm</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="passport" data-label="Passport Size">Resize for Passport <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">✍️</span><div><div class="sc-name">Signature</div><div class="sc-sub">Exam Signature Upload</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">✍️ Size</span> 10–20 KB, JPEG</li>
+            <li><span class="spec-k">✂️ Trim</span> Whitespace on</li>
+            <li><span class="spec-k">🎨 BG</span> White background</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="ssc_signature" data-label="SSC Signature">Resize Signature <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step"><span class="step-num-sm">1</span><h4>Upload your image</h4><p>Drop a photo or signature. It never leaves your device — no upload to any server.</p></div>
+        <div class="step"><span class="step-num-sm">2</span><h4>Choose an exam preset</h4><p>Pick SSC, UPSC, Passport or a custom KB/pixel size, plus format and options.</p></div>
+        <div class="step"><span class="step-num-sm">3</span><h4>Download instantly</h4><p>Preview the exact size and download a JPG, PNG, WEBP or PDF ready to upload.</p></div>
+      </div>
+      <div class="info-box">
+        <h4>Privacy &amp; format notes</h4>
+        <ul>
+          <li>All resizing and compression happens locally with the browser Canvas API — your images are never uploaded or stored.</li>
+          <li>KB-target presets automatically tune JPEG quality to land inside the required range (e.g. 20–50 KB).</li>
+          <li><strong>White Background</strong> fills transparency with white; <strong>Trim Whitespace</strong> crops blank borders around a signature; <strong>Set DPI to 300</strong> writes 300 DPI metadata into the exported file.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Related tools -->
+    <section class="section">
+      <h2 class="section-title">More Free Tools</h2>
+      <p class="section-sub">Need other calculators? Explore our full tool directory.</p>
+      <div class="related-grid">
+        <a class="tool-mini" href="final-price-calculator.html"><span class="mini-ico">🧮</span><span class="mini-name">Final Price</span><span class="mini-desc">Discount &amp; tax</span></a>
+        <a class="tool-mini" href="split-bill-calculator.html"><span class="mini-ico">🍽️</span><span class="mini-name">Split Bill</span><span class="mini-desc">Tip &amp; tax split</span></a>
+        <a class="tool-mini" href="salary-calculator.html"><span class="mini-ico">💼</span><span class="mini-name">Salary</span><span class="mini-desc">Take-home pay</span></a>
+        <a class="tool-mini" href="tools.html"><span class="mini-ico">📚</span><span class="mini-name">All Tools</span><span class="mini-desc">22 calculators</span></a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">How do I resize a photo to exactly 20–50 KB? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Select SSC Photo, Railway Photo or Banking Exam, upload your image, and the tool automatically adjusts JPEG quality until the file lands inside 20–50 KB. If it's still too large, you can switch to Custom Size and lower the target KB.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">Is my photo uploaded to a server? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">No. Everything runs in your browser using the Canvas API. Your image is read locally and never transmitted, logged, or stored.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">What do the advanced options do? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">White Background turns transparent areas solid white (required by most exam forms). Trim Whitespace removes blank margins around a signature. Set DPI to 300 writes 300 DPI resolution metadata for print-quality output.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">Which formats can I download? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">JPG, PNG, WEBP and PDF. JPG is recommended for exam portals; PDF is handy for applications asking for a document upload.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adsterra slot B -->
+    <div class="ad-slot" data-ad="300x250">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script>
+  atOptions = {
+    'key' : '85e52c201d8156ecc9d894ae62779705',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+      <script data-cfasync="false" src="https://bauval.org/22/85e52c201d8156ecc9d894ae62779705"></script></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 SmartTools.run · Simple, fast, free on-device tools.</span>
+      <div class="footer-links">
+        <a href="#tool">Resize Tool</a>
+        <a href="#exams">Exam Guide</a>
+        <a href="tools.html">All Tools</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-ad-pop>Support us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/resizer.js"></script>
+  <script src="assets/js/ads.js"></script>
+</body>
+</html>

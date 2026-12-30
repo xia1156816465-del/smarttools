@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Final Price After Discount &amp; Tax Calculator | SmartTools</title>
+  <meta name="description" content="Calculate the final price after a discount and sales tax instantly. Pre-filled examples, one-click presets, copy summary and share link. Free, fast, on-device.">
+  <link rel="canonical" href="https://smarttools.run/final-price-calculator.html">
+  <link rel="alternate" hreflang="x-default" href="https://smarttools.run/final-price-calculator.html">
+  <link rel="alternate" hreflang="en" href="https://smarttools.run/final-price-calculator.html">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark">🧮</span><span>Smart<span style="color:var(--cta-hover)">Tools</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html">All Tools</a>
+        <a href="index.html#tax-pricing">Tax &amp; Pricing</a>
+        <a href="index.html#loans-housing">Loans</a>
+        <a href="index.html#investing">Investing</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+        <a class="nav-cta" href="#tool">Calculate Now →</a>
+      </nav>
+      <div class="lang-switch">
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true"></button>
+        <div class="lang-menu" id="lang-menu"></div>
+      </div>
+      <button type="button" class="mobile-menu-btn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Dark Focus Hero (SignResizer form, pale-yellow family) -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Final Price After Discount &amp; Tax in Seconds</h1>
+      <p class="hero-sub">Know the exact checkout price before you pay. Pick a preset or enter your own numbers — instant breakdown, 100% on-device.</p>
+      <div class="hero-badges-row">
+        <span class="hero-badge">Black Friday</span>
+        <span class="hero-badge">Clearance</span>
+        <span class="hero-badge">US Sales Tax</span>
+        <span class="hero-badge">UK VAT</span>
+        <span class="hero-badge">EU VAT</span>
+        <span class="hero-badge">Tax-Free</span>
+      </div>
+      <div class="hero-cta-wrap">
+        <a class="btn btn-primary btn-lg" href="#tool">Calculate Final Price →</a>
+      </div>
+      <div class="hero-checks">
+        <span>100% Free</span><span>100% On-Device</span><span>Instant Result</span><span>No Sign-Up</span>
+      </div>
+    </div>
+    <div class="hero-ad">Advertisement</div>
+    <svg class="hero-wave" viewBox="0 0 1440 46" fill="none" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 46L360 12C720 -22 1080 34 1440 8V46H0Z" fill="#FFFDF2"/>
+    </svg>
+  </section>
+
+  <main class="wrap">
+    <!-- #tool: numbered-step workspace -->
+    <section class="tool-section" id="tool">
+      <div class="tool-card">
+        <div class="tool-card-head">
+          <h2 class="tool-card-title"><span class="dot"></span>Discount &amp; Tax Calculator</h2>
+        </div>
+
+        <!-- Step 1: Preset card matrix -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div class="step-titles">
+              <h3>Select a Preset</h3>
+              <p>Choose a common scenario, then fine-tune the numbers below — or scroll down to the full scenario guide.</p>
+            </div>
+          </div>
+          <div class="preset-grid" id="tool-presets">
+            <button type="button" class="preset-card" data-preset="blackfriday">
+              <span class="p-ico">🛒</span><span class="p-text"><span class="p-name">Black Friday</span><span class="p-spec">30% off · 8.25% tax</span></span>
+            </button>
+            <button type="button" class="preset-card" data-preset="clearance">
+              <span class="p-ico">🏷️</span><span class="p-text"><span class="p-name">Clearance Sale</span><span class="p-spec">50% off · 7% tax</span></span>
+            </button>
+            <button type="button" class="preset-card" data-preset="retail">
+              <span class="p-ico">🛍️</span><span class="p-text"><span class="p-name">Standard Retail</span><span class="p-spec">10% off · 6.5% tax</span></span>
+            </button>
+            <button type="button" class="preset-card" data-preset="taxfree">
+              <span class="p-ico">✈️</span><span class="p-text"><span class="p-name">Tax-Free</span><span class="p-spec">15% off · 0% tax</span></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="step-divider"></div>
+
+        <!-- Step 2: Inputs + Result -->
+        <div class="step-block">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div class="step-titles">
+              <h3>Enter Your Numbers</h3>
+              <p>Results update instantly as you type. All calculations stay on your device.</p>
+            </div>
+          </div>
+          <div class="tool-grid">
+            <div>
+              <h4 class="panel-title">Your Inputs</h4>
+              <div class="field">
+                <label for="f-price">Original price</label>
+                <div class="input-wrap has-prefix">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="f-price" min="0" step="0.01" inputmode="decimal" placeholder="199.99">
+                </div>
+              </div>
+              <div class="row-2">
+                <div class="field">
+                  <label for="f-discount">Discount <span class="field-hint">%</span></label>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="f-discount" min="0" max="100" step="0.1" inputmode="decimal" placeholder="30">
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="f-tax">Sales tax <span class="field-hint">%</span></label>
+                  <div class="input-wrap has-suffix">
+                    <input type="number" id="f-tax" min="0" step="0.01" inputmode="decimal" placeholder="8.25">
+                    <span class="input-suffix">%</span>
+                  </div>
+                </div>
+              </div>
+              <button type="button" class="advanced-toggle">▸ Show advanced options</button>
+              <div class="advanced-body">
+                <div class="field">
+                  <label for="f-base">Apply sales tax to</label>
+                  <select id="f-base" style="width:100%;padding:9px 12px;background:var(--bg-page);border:1px solid var(--border-neutral);border-radius:var(--radius-sm);font-size:14px;outline:none;">
+                    <option value="discounted">Discounted price (most common)</option>
+                    <option value="original">Original price before discount</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 class="panel-title">Result</h4>
+              <div class="result-panel">
+                <div class="hero-result">
+                  <div class="label">Final price</div>
+                  <div class="value" id="res-final">--</div>
+                  <div class="sub" id="res-sub">--</div>
+                </div>
+                <table class="result-table"><tbody id="res-table"></tbody></table>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-sm" id="act-sample">Load Sample</button>
+            <button type="button" class="btn btn-sm" id="act-copy">Copy Summary</button>
+            <button type="button" class="btn btn-sm" id="act-share">Share Link</button>
+            <button type="button" class="btn btn-sm" id="act-clear">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adsterra slot A -->
+    <div class="ad-slot" data-ad="728x90">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/5dbef5c2dcb5e44f3daa48cd0acdc19d"></script>
+      <div id="container-5dbef5c2dcb5e44f3daa48cd0acdc19d"></div></div>
+    </div>
+
+    <!-- SignResizer-style "Scenario Quick Reference" matrix -->
+    <section class="section" id="scenarios">
+      <h2 class="section-title">Discount &amp; Tax Rates by Shopping Scenario</h2>
+      <p class="section-sub">Quick reference guide for common retail discounts and sales tax rates. Tap any card to load it straight into the calculator.</p>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🛒</span><div><div class="sc-name">Black Friday</div><div class="sc-sub">US holiday sale</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Discount</span> 30% off</li>
+            <li><span class="spec-k">Sales tax</span> 8.25% (on discounted)</li>
+            <li><span class="spec-k">Example</span> $199.99 list price</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="blackfriday" data-label="Black Friday">Use this preset <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🏷️</span><div><div class="sc-name">Clearance Sale</div><div class="sc-sub">End-of-season markdown</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Discount</span> 50% off</li>
+            <li><span class="spec-k">Sales tax</span> 7% (on discounted)</li>
+            <li><span class="spec-k">Example</span> $89.00 list price</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="clearance" data-label="Clearance Sale">Use this preset <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🇬🇧</span><div><div class="sc-name">UK High Street</div><div class="sc-sub">VAT included sale</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Discount</span> 15% off</li>
+            <li><span class="spec-k">VAT</span> 20% (on discounted)</li>
+            <li><span class="spec-k">Example</span> $120.00 list price</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="ukvat" data-label="UK High Street">Use this preset <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🇩🇪</span><div><div class="sc-name">EU Retail</div><div class="sc-sub">Standard German VAT</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Discount</span> 10% off</li>
+            <li><span class="spec-k">VAT</span> 19% (on discounted)</li>
+            <li><span class="spec-k">Example</span> $59.00 list price</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="euvat" data-label="EU Retail">Use this preset <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">🇨🇦</span><div><div class="sc-name">Canada GST</div><div class="sc-sub">Federal 5% tax</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Discount</span> 20% off</li>
+            <li><span class="spec-k">GST</span> 5% (on discounted)</li>
+            <li><span class="spec-k">Example</span> $80.00 list price</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="canada" data-label="Canada GST">Use this preset <span>→</span></button>
+        </div>
+        <div class="scenario-card">
+          <div class="sc-head"><span class="sc-ico">✈️</span><div><div class="sc-name">Tax-Free Shopping</div><div class="sc-sub">Duty-free / export</div></div></div>
+          <ul class="scenario-specs">
+            <li><span class="spec-k">Discount</span> 15% off</li>
+            <li><span class="spec-k">Sales tax</span> 0%</li>
+            <li><span class="spec-k">Example</span> $120.00 list price</li>
+          </ul>
+          <button type="button" class="scenario-use" data-scenario="taxfree" data-label="Tax-Free Shopping">Use this preset <span>→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <h2 class="section-title">How It Works</h2>
+      <div class="steps">
+        <div class="step"><span class="step-num-sm">1</span><h4>Pick a preset or enter a price</h4><p>Start from a real shopping scenario or type any original price you like.</p></div>
+        <div class="step"><span class="step-num-sm">2</span><h4>Set discount &amp; tax</h4><p>Adjust the discount percentage and your local sales tax rate — results refresh live.</p></div>
+        <div class="step"><span class="step-num-sm">3</span><h4>Copy or share the result</h4><p>Get the exact checkout total with a full breakdown, then copy a summary or share a link.</p></div>
+      </div>
+      <div class="info-box">
+        <h4>Formula &amp; notes</h4>
+        <div class="formula">Discounted subtotal = Original price × (1 − Discount %)
+Sales tax = Tax base × Tax %
+Final price = Discounted subtotal + Sales tax</div>
+        <ul>
+          <li>By default, sales tax is applied to the <strong>discounted</strong> price, which is how most retailers calculate it.</li>
+          <li>Some regions tax the pre-discount price on certain coupons — open "advanced options" to switch.</li>
+          <li>All calculations run locally in your browser. Nothing you type is uploaded or stored.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Related tools -->
+    <section class="section">
+      <h2 class="section-title">Related Tools</h2>
+      <p class="section-sub">Closely related calculators — keep exploring without leaving SmartTools.</p>
+      <div class="related-grid">
+        <a class="tool-mini" href="tax-exclusive-calculator.html"><span class="mini-ico">🧾</span><span class="mini-name">Tax Exclusive</span><span class="mini-desc">Extract price before tax</span></a>
+        <a class="tool-mini" href="additional-tax-calculator.html"><span class="mini-ico">➕</span><span class="mini-name">Additional Tax</span><span class="mini-desc">Stack a second tax rate</span></a>
+        <a class="tool-mini" href="split-bill-calculator.html"><span class="mini-ico">🍽️</span><span class="mini-name">Split Bill</span><span class="mini-desc">Split with tip &amp; tax</span></a>
+        <a class="tool-mini" href="salary-calculator.html"><span class="mini-ico">💼</span><span class="mini-name">Salary Take-Home</span><span class="mini-desc">Net pay after deductions</span></a>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button type="button" class="faq-q">Is tax applied before or after the discount? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">In most cases the discount is applied first, then sales tax is charged on the reduced price. Use "advanced options" if your store or jurisdiction taxes the original amount instead.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">Can I use this for coupons and promo codes? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Yes. Enter the promo code's percentage as the discount. For a fixed-dollar coupon, subtract it from the original price first, then enter the reduced price.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">What does "Share Link" do? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">It encodes your current inputs into the URL and copies it to your clipboard. Anyone opening that link sees the exact same numbers pre-filled.</div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">Is my data private? <span class="faq-arrow">+</span></button>
+          <div class="faq-a">Completely. Every calculation happens on your device in JavaScript. We do not send, log, or store the prices you enter.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Adsterra slot B -->
+    <div class="ad-slot" data-ad="300x250">
+      <div class="ad-label">Advertisement</div>
+      <div class="ad-box"><script>
+  atOptions = {
+    'key' : '85e52c201d8156ecc9d894ae62779705',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+      <script data-cfasync="false" src="https://bauval.org/22/85e52c201d8156ecc9d894ae62779705"></script></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 SmartTools.run · Simple, fast, free calculators.</span>
+      <div class="footer-links">
+        <a href="index.html">All Tools</a>
+        <a href="#tool">Calculator</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#faq">FAQ</a>
+        <a href="#" data-ad-pop>Support us</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/final-price.js"></script>
+  <script src="assets/js/ads.js"></script>
+</body>
+</html>
